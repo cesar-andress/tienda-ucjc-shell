@@ -71,9 +71,9 @@ El número del manifest es la **release** del micro-frontend. Los mensajes del b
   "descubrimiento": {
     "defecto": "a",
     "variantes": {
-      "a": { "version": "0.2.8", "url": "https://dani84mol.github.io/tienda-ucjc-descubrimiento/v0.2.8/remote.js" },
-      "b": { "version": "0.1.3", "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.1.3/remote.js" },
-      "c": { "version": "0.1.0", "url": "https://juampee.github.io/descubrimiento-muy-mejorado/v0.1.0/remote.js" }
+      "a": { "version": "0.2.21", "url": "https://dani84mol.github.io/tienda-ucjc-descubrimiento/v0.2.21/remote.js" },
+      "b": { "version": "0.1.5", "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.1.5/remote.js" },
+      "c": { "version": "0.2.0", "url": "https://juampee.github.io/descubrimiento-muy-mejorado/v0.2.0/remote.js" }
     }
   },
   "datos": { "defecto": "b", "variantes": { "a": { "…": "…" }, "b": { "…": "…" } } },
@@ -115,7 +115,7 @@ Un fallo al cargar una URL **no** impide cargar el resto.
 
 Hay varias implementaciones de la misma pieza (Identidad A/B, Descubrimiento A/B/C, Datos A/B, Compra A/B). Todas deben cumplir el mismo contrato de carga (CE fijo, `remote.js`, mismos eventos firmados). El shell tiene un hueco por pieza; el profesor (o la query) elige la variante activa.
 
-Compra **C** (`dani84mol/tienda-ucjc-compra` `v0.3.0`) ya está enchufada. Las «hojas A/B/C» de Semana 1 siguen siendo material de aula.
+Compra **C** (`dani84mol/tienda-ucjc-compra` `v0.4.7`) ya está enchufada. Las «hojas A/B/C» de Semana 1 siguen siendo material de aula.
 
 ## 4. Equipos y repositorios (25/11/2026)
 
