@@ -26,7 +26,7 @@ const VARIANTES = [
   { nombre: 'Descubrimiento A', tag: 'v0.2.8', dir: 'tienda-ucjc-descubrimiento' },
   { nombre: 'Descubrimiento B', tag: 'v0.1.3', dir: 'tienda-ucjc-descubrimiento-B' },
   { nombre: 'Descubrimiento C', tag: 'v0.1.0', dir: 'descubrimiento-muy-mejorado' },
-  { nombre: 'Compra A', tag: 'v0.2.0', dir: 'tienda-ucjc-compra' },
+  { nombre: 'Compra A', tag: 'v0.2.1', dir: 'tienda-ucjc-compra' },
   { nombre: 'Compra B', tag: 'v0.3.0', dir: 'tienda-ucjc-compra-b' },
   { nombre: 'Compra C', tag: 'v0.3.0', dir: 'tienda-ucjc-compra-c' },
   { nombre: 'Datos A', tag: 'v0.2.5', dir: 'tienda-ucjc-datos' },

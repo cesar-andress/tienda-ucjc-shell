@@ -6,11 +6,11 @@
 
 Este repositorio lo mantiene el profesor. Los equipos de alumnos **no** tienen escritura aquí.
 
-## Situación actual (30/11/2026) · tag `v0.3.12`
+## Situación actual (30/11/2026) · tag `v0.3.13`
 
 | Hecho | Estado |
 | --- | --- |
-| Tag / release del shell | **`v0.3.12`** — corte defensa 30/11 + `adoptar()` con `adoptedStyleSheets` |
+| Tag / release del shell | **`v0.3.13`** — Compra A `0.2.1` (Black Friday / `campana`) + corte defensa 30/11 |
 | Shell en GitHub Pages | **Activo** · push a `main` |
 | Repositorio del shell | **Público** |
 | Semana 1 | **Cerrada** |
@@ -27,7 +27,7 @@ Este repositorio lo mantiene el profesor. Los equipos de alumnos **no** tienen e
 | Descubrimiento | **A** (defecto) | `0.2.21` | https://dani84mol.github.io/tienda-ucjc-descubrimiento/v0.2.21/remote.js |
 | Descubrimiento | **B** | `0.1.5` | https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.1.5/remote.js |
 | Descubrimiento | **C** | `0.2.0` | https://juampee.github.io/descubrimiento-muy-mejorado/v0.2.0/remote.js |
-| Compra | **A** (defecto) | `0.2.0` | https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.2.0/remote.js |
+| Compra | **A** (defecto) | `0.2.1` | https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.2.1/remote.js |
 | Compra | **B** | `0.3.1` | https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.3.1/remote.js |
 | Compra | **C** | `0.4.7` | https://dani84mol.github.io/tienda-ucjc-compra/v0.4.7/remote.js |
 | Datos | **A** | `0.3.0` | https://hansjeffas.github.io/tienda-ucjc-datos/v0.3.0/remote.js |
@@ -121,7 +121,7 @@ Compra **C** (`dani84mol/tienda-ucjc-compra` `v0.4.7`) ya está enchufada. Las �
 
 Todos los repositorios de alumnos listados aquí son **públicos** (necesario para Pages).
 
-### Enchufados en el shell (`v0.3.12`)
+### Enchufados en el shell (`v0.3.13`)
 
 | Equipo / variante | Repositorio | Tag en shell | `remote.js` |
 | --- | --- | --- | --- |
@@ -130,7 +130,7 @@ Todos los repositorios de alumnos listados aquí son **públicos** (necesario pa
 | Descubrimiento A | https://github.com/dani84mol/tienda-ucjc-descubrimiento | `v0.2.21` | https://dani84mol.github.io/tienda-ucjc-descubrimiento/v0.2.21/remote.js |
 | Descubrimiento B | https://github.com/tienda-ucjc-compra/tienda-ucjc-descubrimiento-B | `v0.1.5` | https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.1.5/remote.js |
 | Descubrimiento C | https://github.com/Juampee/descubrimiento-muy-mejorado | `v0.2.0` | https://juampee.github.io/descubrimiento-muy-mejorado/v0.2.0/remote.js |
-| Compra A | https://github.com/tienda-ucjc-compra/tienda-ucjc-compra | `v0.2.0` | https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.2.0/remote.js |
+| Compra A | https://github.com/tienda-ucjc-compra/tienda-ucjc-compra | `v0.2.1` | https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.2.1/remote.js |
 | Compra B | https://github.com/ucjc-ecommerce-identidad/tienda-ucjc-compra-b | `v0.3.1` | https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.3.1/remote.js |
 | Compra C | https://github.com/dani84mol/tienda-ucjc-compra | `v0.4.7` | https://dani84mol.github.io/tienda-ucjc-compra/v0.4.7/remote.js |
 | Datos A | https://github.com/HansJeffAS/tienda-ucjc-datos | `v0.3.0` | https://hansjeffas.github.io/tienda-ucjc-datos/v0.3.0/remote.js |
