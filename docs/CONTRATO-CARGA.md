@@ -75,7 +75,7 @@ git push origin v0.1.0
 
 ## Manifest
 
-### A. Estado actual · shell tag `v0.3.10`
+### A. Estado actual · shell tag `v0.3.12`
 
 El `manifest.json` apunta a releases HTTPS de alumnos.  
 `ab` es un **mapa** pieza → `{ defecto, variantes }`. Podéis tener A/B/C en varias piezas a la vez (identidad, descubrimiento, datos, compra).
@@ -85,38 +85,37 @@ El `manifest.json` apunta a releases HTTPS de alumnos.
   "identidad": {
     "defecto": "a",
     "variantes": {
-      "a": { "version": "0.2.7", "url": "https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-identidad/v0.2.7/remote.js" },
-      "b": { "version": "0.3.1", "url": "https://cdn.jsdelivr.net/gh/Juampee/ucjc-identidad-plus@gh-pages/v0.3.1/remote.js" }
+      "a": { "version": "0.2.10", "url": "https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-identidad/v0.2.10/remote.js" },
+      "b": { "version": "0.3.1", "url": "https://juampee.github.io/ucjc-identidad-plus/v0.3.1/remote.js" }
     }
   },
   "descubrimiento": {
     "defecto": "a",
     "variantes": {
-      "a": { "version": "0.2.8", "url": "https://dani84mol.github.io/tienda-ucjc-descubrimiento/v0.2.8/remote.js" },
-      "b": { "version": "0.1.3", "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.1.3/remote.js" },
-      "c": { "version": "0.1.0", "url": "https://juampee.github.io/descubrimiento-muy-mejorado/v0.1.0/remote.js" }
+      "a": { "version": "0.2.21", "url": "https://dani84mol.github.io/tienda-ucjc-descubrimiento/v0.2.21/remote.js" },
+      "b": { "version": "0.1.5", "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.1.5/remote.js" },
+      "c": { "version": "0.2.0", "url": "https://juampee.github.io/descubrimiento-muy-mejorado/v0.2.0/remote.js" }
     }
   },
   "datos": {
     "defecto": "b",
     "variantes": {
-      "a": { "version": "0.2.5", "url": "https://hansjeffas.github.io/tienda-ucjc-datos/v0.2.5/remote.js" },
-      "b": { "version": "0.4.0", "url": "https://juampee.github.io/ucjc-datos-alt2/v0.4.0/remote.js" }
+      "a": { "version": "0.3.0", "url": "https://hansjeffas.github.io/tienda-ucjc-datos/v0.3.0/remote.js" },
+      "b": { "version": "0.4.1", "url": "https://juampee.github.io/ucjc-datos-alt2/v0.4.1/remote.js" }
     }
   },
   "compra": {
     "defecto": "a",
     "variantes": {
       "a": { "version": "0.2.0", "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.2.0/remote.js" },
-      "b": { "version": "0.3.0", "url": "https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.3.0/remote.js" },
-      "c": { "version": "0.3.0", "url": "https://dani84mol.github.io/tienda-ucjc-compra/v0.3.0/remote.js" }
+      "b": { "version": "0.3.1", "url": "https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.3.1/remote.js" },
+      "c": { "version": "0.4.7", "url": "https://dani84mol.github.io/tienda-ucjc-compra/v0.4.7/remote.js" }
     }
   }
 }
 ```
 
-Query: `?identidad=b&descubrimiento=c&datos=a&compra=b`. El formato antiguo (`ab.pieza` + `ab.variantes`) sigue valiendo como un solo slot.  
-Identidad B usa jsDelivr mientras `juampee.github.io/.../remote.js` dé 404 (Pages del repo sirve la demo, no `gh-pages`).
+Query: `?identidad=b&descubrimiento=c&datos=a&compra=b`. El formato antiguo (`ab.pieza` + `ab.variantes`) sigue valiendo como un solo slot.
 
 ### B. Cómo conmutar A/B/C (aula)
 

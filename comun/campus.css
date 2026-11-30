@@ -38,7 +38,7 @@
 }
 .ucjc-btn:hover {
   border-color: var(--ucjc-brand-bright);
-  background: color-mix(in srgb, var(--ucjc-panel) 70%, #fff);
+  background: color-mix(in srgb, var(--ucjc-panel) 55%, var(--ucjc-fog));
 }
 .ucjc-btn:focus-visible {
   outline: 2px solid var(--ucjc-brand-bright);
