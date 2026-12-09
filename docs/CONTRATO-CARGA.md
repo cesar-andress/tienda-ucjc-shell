@@ -75,11 +75,11 @@ git push origin v0.1.0
 
 ## Manifest
 
-### A. Estado actual · shell tag `v0.3.15`
+### A. Estado actual · shell tag `v0.3.16`
 
 El `manifest.json` apunta a releases HTTPS de alumnos.  
 `ab` es un **mapa** pieza → `{ defecto, variantes }`.  
-**Descubrimiento B está fuera** (09/12): el tag `v0.1.5` no cumplía campus en Pages.
+**Descubrimiento B vuelve** con `v0.1.7` (campus + moneda). Compra C pasa a `v0.4.9`: la `v0.4.7` publicada se reescribió y ya no carga. **Una release publicada no se reescribe nunca: se saca otra.**
 
 ```json
 "ab": {
@@ -94,6 +94,7 @@ El `manifest.json` apunta a releases HTTPS de alumnos.
     "defecto": "a",
     "variantes": {
       "a": { "version": "0.2.21", "url": "https://dani84mol.github.io/tienda-ucjc-descubrimiento/v0.2.21/remote.js" },
+      "b": { "version": "0.1.7", "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.1.7/remote.js" },
       "c": { "version": "0.3.0", "url": "https://juampee.github.io/descubrimiento-muy-mejorado/v0.3.0/remote.js" }
     }
   },
@@ -109,14 +110,14 @@ El `manifest.json` apunta a releases HTTPS de alumnos.
     "variantes": {
       "a": { "version": "0.2.2", "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.2.2/remote.js" },
       "b": { "version": "0.3.2", "url": "https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.3.2/remote.js" },
-      "c": { "version": "0.4.7", "url": "https://dani84mol.github.io/tienda-ucjc-compra/v0.4.7/remote.js" }
+      "c": { "version": "0.4.9", "url": "https://dani84mol.github.io/tienda-ucjc-compra/v0.4.9/remote.js" }
     }
   }
 }
 ```
 
 Query: `?identidad=b&descubrimiento=c&datos=a&compra=b`.  
-Permanencia y firmados: contratos tag **`v0.2.13`** · [`PRACTICA-FINAL.md`](https://github.com/cesar-andress/tienda-ucjc-contratos/blob/main/eventos/PRACTICA-FINAL.md).
+Permanencia y firmados: contratos tag **`v0.2.14`** · [`PRACTICA-FINAL.md`](https://github.com/cesar-andress/tienda-ucjc-contratos/blob/main/eventos/PRACTICA-FINAL.md).
 
 ### B. Cómo conmutar A/B/C (aula)
 
@@ -170,5 +171,6 @@ Cada viernes a las 14:00 se revisan las versiones etiquetadas. El historial de `
 | 30/11 | A `0.2.21` · B `0.1.5` · C `0.2.0` | A `0.2.1` · B `0.3.1` · C `0.4.7` | A `0.2.10` · B plus `0.3.1` | A `0.3.0` · B `0.4.1` | Shell **`v0.3.13`** · Compra A BF etiquetada; `presentacion-campus@1` propuesto |
 | 09/12 | A `0.2.21` · B `0.1.5` · C `0.3.0` | A `0.2.2` · B `0.3.2` · C `0.4.7` | A `0.2.11` · B plus `0.4.0` | A `0.3.0` · B `0.6.0` | Shell **`v0.3.14`** · firma campus Identidad A + Compra B (PR #16); Compra A emite `@1`+`@2` |
 | 09/12 (tarde) | A `0.2.21` · **sin B** · C `0.3.0` | A `0.2.2` · B `0.3.2` · C `0.4.7` | A `0.2.11` · B plus `0.4.0` | A `0.3.0` · B `0.6.0` | Shell **`v0.3.15`** · retira Desc B · contratos **`v0.2.13`** (firmados `@2`/moneda/carrito/campus + 4 propuestos) |
+| 09/12 (corrección) | A `0.2.21` · B `0.1.7` · C `0.3.0` | A `0.2.2` · B `0.3.2` · C `0.4.9` | A `0.2.11` · B plus `0.4.0` | A `0.3.0` · B `0.6.0` | Shell **`v0.3.16`** · vuelve Desc B (cumple desde 09:51); Compra C `0.4.9` (`0.4.7` reescrita y rota) · contratos **`v0.2.14`** (carrito vuelve a propuesto) |
 
 Las hojas A/B/C de Semana 1 son material de aula, no variantes del micro-frontend.

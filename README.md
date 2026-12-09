@@ -6,18 +6,18 @@
 
 Este repositorio lo mantiene el profesor. Los equipos de alumnos **no** tienen escritura aquí.
 
-## Situación actual (09/12/2026) · tag `v0.3.15`
+## Situación actual (09/12/2026) · tag `v0.3.16`
 
 | Hecho | Estado |
 | --- | --- |
-| Tag / release del shell | **`v0.3.15`** — **Descubrimiento B retirado** (sin campus en Pages) |
+| Tag / release del shell | **`v0.3.16`** — **Descubrimiento B vuelve** (`0.1.7`, campus + moneda + tests) · **Compra C a `0.4.9`** (emite `@2`; la `0.4.7` publicada se reescribió el 09/12 y ya no carga) |
 | Shell en GitHub Pages | **Activo** · push a `main` |
 | Repositorio del shell | **Público** |
 | Regla | Quien no cumple contratos firmados + campus en el tag HTTPS **sale del manifest** |
-| `manifest.json` | Identidad A/B · Descubrimiento **A/C** · Compra A/B/C · Datos A/B (defecto **B**) |
-| Aviso 14/12 12:00 | Sin firmados de rol + campus en Pages → fuera (Id B, Desc C, Datos B, Compra B/C, Datos A en riesgo) |
-| Contratos | Tag **`v0.2.13`** · [`PRACTICA-FINAL.md`](https://github.com/cesar-andress/tienda-ucjc-contratos/blob/main/eventos/PRACTICA-FINAL.md) · firmados: `@2`, moneda, carrito, campus · propuestos: preferencias, selección, checkout, lista-pedidos |
-| A/B multi | Query `?identidad=a\|b&descubrimiento=a\|c&datos=a\|b&compra=a\|b\|c` |
+| `manifest.json` | Identidad A/B · Descubrimiento A/B/C · Compra A/B/C · Datos A/B (defecto **B**) |
+| Aviso 14/12 12:00 | Sin firmados de rol + campus en Pages → fuera. En riesgo: Compra B (moneda + `@2`), Datos A (moneda); firma de equipo pendiente en Id B, Desc C, Datos B, Compra B |
+| Contratos | Tag **`v0.2.14`** · [`PRACTICA-FINAL.md`](https://github.com/cesar-andress/tienda-ucjc-contratos/blob/main/eventos/PRACTICA-FINAL.md) · firmados: flujo `@1`, campaña, `@2`, moneda, campus · propuestos: carrito, preferencias, selección, checkout, lista-pedidos |
+| A/B multi | Query `?identidad=a\|b&descubrimiento=a\|b\|c&datos=a\|b&compra=a\|b\|c` |
 
 ### Releases enchufadas ahora
 
@@ -26,20 +26,21 @@ Este repositorio lo mantiene el profesor. Los equipos de alumnos **no** tienen e
 | Identidad | **A** (defecto) | `0.2.11` | https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-identidad/v0.2.11/remote.js |
 | Identidad | **B** | `0.4.0` | https://juampee.github.io/ucjc-identidad-plus/v0.4.0/remote.js |
 | Descubrimiento | **A** (defecto) | `0.2.21` | https://dani84mol.github.io/tienda-ucjc-descubrimiento/v0.2.21/remote.js |
+| Descubrimiento | **B** | `0.1.7` | https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.1.7/remote.js |
 | Descubrimiento | **C** | `0.3.0` | https://juampee.github.io/descubrimiento-muy-mejorado/v0.3.0/remote.js |
 | Compra | **A** (defecto) | `0.2.2` | https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.2.2/remote.js |
 | Compra | **B** | `0.3.2` | https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.3.2/remote.js |
-| Compra | **C** | `0.4.7` | https://dani84mol.github.io/tienda-ucjc-compra/v0.4.7/remote.js |
+| Compra | **C** | `0.4.9` | https://dani84mol.github.io/tienda-ucjc-compra/v0.4.9/remote.js |
 | Datos | **A** | `0.3.0` | https://hansjeffas.github.io/tienda-ucjc-datos/v0.3.0/remote.js |
 | Datos | **B** (defecto) | `0.6.0` | https://juampee.github.io/ucjc-datos-alt2/v0.6.0/remote.js |
 
-**Retirada:** Descubrimiento B `v0.1.5` (09/12) — `remote.js` sin `ucjcCampus` / `--ucjc-*`.
+**Reentrada:** Descubrimiento B salió en `v0.3.15` mirando `v0.1.5`; su `v0.1.7` (publicada 09/12 09:51) ya cumple campus y moneda. Vuelve en `v0.3.16`.
 
 **Conmutar A/B/C:**
 
 - Sin query: Identidad **A** + Descubrimiento **A** + Datos **B** + Compra **A**
 - Identidad B: `?identidad=b`
-- Descubrimiento C: `?descubrimiento=c` (no hay B)
+- Descubrimiento B / C: `?descubrimiento=b` · `?descubrimiento=c`
 - Datos A: `?datos=a`
 - Compra B / C: `?compra=b` · `?compra=c`
 
@@ -52,7 +53,7 @@ Pages: `https://juampee.github.io/ucjc-identidad-plus/v0.4.0/remote.js`.
 
 ### Compra A `v0.2.2` y Datos
 
-Compra A emite **`pedido-confirmado@1` y `@2`** a la vez. En contratos **`v0.2.13`**, `@2`, `moneda-cambiada@1`, `carrito-cambiado@1` y campus están **`firmado`**.  
+Compra A emite **`pedido-confirmado@1` y `@2`** a la vez. En contratos **`v0.2.14`**, `@2`, `moneda-cambiada@1` y campus están **`firmado`**; `carrito-cambiado@1` vuelve a **`propuesto`** (nadie lo implementa aún).  
 Datos A `v0.3.0` y Datos B `v0.6.0` escuchan `@1` y `@2` (Datos A: deuda moneda en Pages).
 
 El número del manifest es la **release** del micro-frontend. Los mensajes del bus usan el sufijo de contrato **`@1`** / **`@2`** (otro número).
@@ -72,6 +73,7 @@ El número del manifest es la **release** del micro-frontend. Los mensajes del b
     "defecto": "a",
     "variantes": {
       "a": { "version": "0.2.21", "url": "https://dani84mol.github.io/tienda-ucjc-descubrimiento/v0.2.21/remote.js" },
+      "b": { "version": "0.1.7", "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.1.7/remote.js" },
       "c": { "version": "0.3.0", "url": "https://juampee.github.io/descubrimiento-muy-mejorado/v0.3.0/remote.js" }
     }
   },
@@ -112,31 +114,32 @@ Un fallo al cargar una URL **no** impide cargar el resto.
 
 ### Variantes A / B / C
 
-Hay varias implementaciones de la misma pieza (Identidad A/B, Descubrimiento A/C, Datos A/B, Compra A/B/C). Todas deben cumplir el mismo contrato de carga (CE fijo, `remote.js`, mismos eventos firmados). El shell tiene un hueco por pieza; el profesor (o la query) elige la variante activa. Descubrimiento B está **fuera**.
+Hay varias implementaciones de la misma pieza (Identidad A/B, Descubrimiento A/B/C, Datos A/B, Compra A/B/C). Todas deben cumplir el mismo contrato de carga (CE fijo, `remote.js`, mismos eventos firmados). El shell tiene un hueco por pieza; el profesor (o la query) elige la variante activa.
 
-Compra **C** (`dani84mol/tienda-ucjc-compra` `v0.4.7`) ya está enchufada. Las «hojas A/B/C» de Semana 1 siguen siendo material de aula.
+Compra **C** (`dani84mol/tienda-ucjc-compra` `v0.4.9`) está enchufada. Las «hojas A/B/C» de Semana 1 siguen siendo material de aula.
 
 ## 4. Equipos y repositorios (09/12/2026)
 
 Todos los repositorios de alumnos listados aquí son **públicos** (necesario para Pages).
 
-### Enchufados en el shell (`v0.3.15`)
+### Enchufados en el shell (`v0.3.16`)
 
 | Equipo / variante | Repositorio | Tag en shell | `remote.js` |
 | --- | --- | --- | --- |
 | Identidad A | https://github.com/ucjc-ecommerce-identidad/tienda-ucjc-identidad | `v0.2.11` | https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-identidad/v0.2.11/remote.js |
 | Identidad B | https://github.com/Juampee/ucjc-identidad-plus | `v0.4.0` | https://juampee.github.io/ucjc-identidad-plus/v0.4.0/remote.js |
 | Descubrimiento A | https://github.com/dani84mol/tienda-ucjc-descubrimiento | `v0.2.21` | https://dani84mol.github.io/tienda-ucjc-descubrimiento/v0.2.21/remote.js |
+| Descubrimiento B | https://github.com/tienda-ucjc-compra/tienda-ucjc-descubrimiento-B | `v0.1.7` | https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.1.7/remote.js |
 | Descubrimiento C | https://github.com/Juampee/descubrimiento-muy-mejorado | `v0.3.0` | https://juampee.github.io/descubrimiento-muy-mejorado/v0.3.0/remote.js |
 | Compra A | https://github.com/tienda-ucjc-compra/tienda-ucjc-compra | `v0.2.2` | https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.2.2/remote.js |
 | Compra B | https://github.com/ucjc-ecommerce-identidad/tienda-ucjc-compra-b | `v0.3.2` | https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.3.2/remote.js |
-| Compra C | https://github.com/dani84mol/tienda-ucjc-compra | `v0.4.7` | https://dani84mol.github.io/tienda-ucjc-compra/v0.4.7/remote.js |
+| Compra C | https://github.com/dani84mol/tienda-ucjc-compra | `v0.4.9` | https://dani84mol.github.io/tienda-ucjc-compra/v0.4.9/remote.js |
 | Datos A | https://github.com/HansJeffAS/tienda-ucjc-datos | `v0.3.0` | https://hansjeffas.github.io/tienda-ucjc-datos/v0.3.0/remote.js |
 | Datos B | https://github.com/Juampee/ucjc-datos-alt2 | `v0.6.0` | https://juampee.github.io/ucjc-datos-alt2/v0.6.0/remote.js |
 
-**Fuera:** Descubrimiento B (retirada 09/12).
+**Nota:** Descubrimiento B estuvo fuera en `v0.3.15` y vuelve en `v0.3.16` con `v0.1.7`.
 
-**Contratos:** https://github.com/cesar-andress/tienda-ucjc-contratos · tag **`v0.2.13`** — firmados: flujo `@1`, campaña, pedido `@2`, moneda, carrito, campus. Propuestos (4 equipos): preferencias, selección, checkout, lista-pedidos.
+**Contratos:** https://github.com/cesar-andress/tienda-ucjc-contratos · tag **`v0.2.14`** — firmados: flujo `@1`, campaña, pedido `@2`, moneda, campus. Propuestos: carrito y los 4 multi-equipo (preferencias, selección, checkout, lista-pedidos).
 
 ## 5. Contrato técnico de carga
 
