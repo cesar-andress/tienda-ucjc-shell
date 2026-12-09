@@ -115,7 +115,8 @@ El `manifest.json` apunta a releases HTTPS de alumnos.
 }
 ```
 
-Query: `?identidad=b&descubrimiento=c&datos=a&compra=b`. Permanencia: ver contratos [`PRACTICA-FINAL.md`](https://github.com/cesar-andress/tienda-ucjc-contratos/blob/main/eventos/PRACTICA-FINAL.md).
+Query: `?identidad=b&descubrimiento=c&datos=a&compra=b`.  
+Permanencia y firmados: contratos tag **`v0.2.13`** · [`PRACTICA-FINAL.md`](https://github.com/cesar-andress/tienda-ucjc-contratos/blob/main/eventos/PRACTICA-FINAL.md).
 
 ### B. Cómo conmutar A/B/C (aula)
 
@@ -168,6 +169,6 @@ Cada viernes a las 14:00 se revisan las versiones etiquetadas. El historial de `
 | 25/11 | A `0.2.7` · B `0.1.3` · C `0.1.0` | A `0.2.0` · B `0.3.0` · C `0.2.0` | A `0.2.7` · B plus `0.3.1` | A `0.2.5` · B `0.4.0` | Shell **`v0.3.5`** · entrega + lienzo único + Compra C |
 | 30/11 | A `0.2.21` · B `0.1.5` · C `0.2.0` | A `0.2.1` · B `0.3.1` · C `0.4.7` | A `0.2.10` · B plus `0.3.1` | A `0.3.0` · B `0.4.1` | Shell **`v0.3.13`** · Compra A BF etiquetada; `presentacion-campus@1` propuesto |
 | 09/12 | A `0.2.21` · B `0.1.5` · C `0.3.0` | A `0.2.2` · B `0.3.2` · C `0.4.7` | A `0.2.11` · B plus `0.4.0` | A `0.3.0` · B `0.6.0` | Shell **`v0.3.14`** · firma campus Identidad A + Compra B (PR #16); Compra A emite `@1`+`@2` |
-| 09/12 (tarde) | A `0.2.21` · **sin B** · C `0.3.0` | A `0.2.2` · B `0.3.2` · C `0.4.7` | A `0.2.11` · B plus `0.4.0` | A `0.3.0` · B `0.6.0` | Shell **`v0.3.15`** · retira Descubrimiento B (sin campus); práctica final en contratos |
+| 09/12 (tarde) | A `0.2.21` · **sin B** · C `0.3.0` | A `0.2.2` · B `0.3.2` · C `0.4.7` | A `0.2.11` · B plus `0.4.0` | A `0.3.0` · B `0.6.0` | Shell **`v0.3.15`** · retira Desc B · contratos **`v0.2.13`** (firmados `@2`/moneda/carrito/campus + 4 propuestos) |
 
 Las hojas A/B/C de Semana 1 son material de aula, no variantes del micro-frontend.

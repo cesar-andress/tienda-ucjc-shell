@@ -15,8 +15,8 @@ Este repositorio lo mantiene el profesor. Los equipos de alumnos **no** tienen e
 | Repositorio del shell | **Público** |
 | Regla | Quien no cumple contratos firmados + campus en el tag HTTPS **sale del manifest** |
 | `manifest.json` | Identidad A/B · Descubrimiento **A/C** · Compra A/B/C · Datos A/B (defecto **B**) |
-| Aviso 14/12 12:00 | Sin PR firma campus: Identidad B, Descubrimiento C, Datos B → fuera |
-| Contratos | [`PRACTICA-FINAL.md`](https://github.com/cesar-andress/tienda-ucjc-contratos/blob/main/eventos/PRACTICA-FINAL.md) · tag contratos **`v0.2.13`** · nuevo propuesto: `carrito-cambiado@1` |
+| Aviso 14/12 12:00 | Sin firmados de rol + campus en Pages → fuera (Id B, Desc C, Datos B, Compra B/C, Datos A en riesgo) |
+| Contratos | Tag **`v0.2.13`** · [`PRACTICA-FINAL.md`](https://github.com/cesar-andress/tienda-ucjc-contratos/blob/main/eventos/PRACTICA-FINAL.md) · firmados: `@2`, moneda, carrito, campus · propuestos: preferencias, selección, checkout, lista-pedidos |
 | A/B multi | Query `?identidad=a\|b&descubrimiento=a\|c&datos=a\|b&compra=a\|b\|c` |
 
 ### Releases enchufadas ahora
@@ -52,8 +52,8 @@ Pages: `https://juampee.github.io/ucjc-identidad-plus/v0.4.0/remote.js`.
 
 ### Compra A `v0.2.2` y Datos
 
-Compra A emite **`pedido-confirmado@1` y `@2`** a la vez (sigue compatible con el flujo mínimo). `@2` y `moneda-cambiada@1` siguen **`propuesto`** en contratos.  
-Datos A `v0.3.0` y Datos B `v0.6.0` escuchan `@1` y `@2`.
+Compra A emite **`pedido-confirmado@1` y `@2`** a la vez. En contratos **`v0.2.13`**, `@2`, `moneda-cambiada@1`, `carrito-cambiado@1` y campus están **`firmado`**.  
+Datos A `v0.3.0` y Datos B `v0.6.0` escuchan `@1` y `@2` (Datos A: deuda moneda en Pages).
 
 El número del manifest es la **release** del micro-frontend. Los mensajes del bus usan el sufijo de contrato **`@1`** / **`@2`** (otro número).
 
@@ -112,11 +112,11 @@ Un fallo al cargar una URL **no** impide cargar el resto.
 
 ### Variantes A / B / C
 
-Hay varias implementaciones de la misma pieza (Identidad A/B, Descubrimiento A/B/C, Datos A/B, Compra A/B). Todas deben cumplir el mismo contrato de carga (CE fijo, `remote.js`, mismos eventos firmados). El shell tiene un hueco por pieza; el profesor (o la query) elige la variante activa.
+Hay varias implementaciones de la misma pieza (Identidad A/B, Descubrimiento A/C, Datos A/B, Compra A/B/C). Todas deben cumplir el mismo contrato de carga (CE fijo, `remote.js`, mismos eventos firmados). El shell tiene un hueco por pieza; el profesor (o la query) elige la variante activa. Descubrimiento B está **fuera**.
 
 Compra **C** (`dani84mol/tienda-ucjc-compra` `v0.4.7`) ya está enchufada. Las «hojas A/B/C» de Semana 1 siguen siendo material de aula.
 
-## 4. Equipos y repositorios (25/11/2026)
+## 4. Equipos y repositorios (09/12/2026)
 
 Todos los repositorios de alumnos listados aquí son **públicos** (necesario para Pages).
 
@@ -136,7 +136,7 @@ Todos los repositorios de alumnos listados aquí son **públicos** (necesario pa
 
 **Fuera:** Descubrimiento B (retirada 09/12).
 
-**Contratos:** https://github.com/cesar-andress/tienda-ucjc-contratos — flujo mínimo + `campana` **firmados**; `presentacion-campus@1`, `pedido-confirmado@2` y `moneda-cambiada@1` en **`propuesto`**.
+**Contratos:** https://github.com/cesar-andress/tienda-ucjc-contratos · tag **`v0.2.13`** — firmados: flujo `@1`, campaña, pedido `@2`, moneda, carrito, campus. Propuestos (4 equipos): preferencias, selección, checkout, lista-pedidos.
 
 ## 5. Contrato técnico de carga
 
