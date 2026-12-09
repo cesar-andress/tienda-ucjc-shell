@@ -16,7 +16,7 @@ Este repositorio lo mantiene el profesor. Los equipos de alumnos **no** tienen e
 | Regla | Quien no cumple contratos firmados + campus en el tag HTTPS **sale del manifest** |
 | `manifest.json` | Identidad A/B · Descubrimiento **A/C** · Compra A/B/C · Datos A/B (defecto **B**) |
 | Aviso 14/12 12:00 | Sin PR firma campus: Identidad B, Descubrimiento C, Datos B → fuera |
-| Contratos | [`PRACTICA-FINAL.md`](https://github.com/cesar-andress/tienda-ucjc-contratos/blob/main/eventos/PRACTICA-FINAL.md) · tag contratos **`v0.2.12`** · nuevo propuesto: `carrito-cambiado@1` |
+| Contratos | [`PRACTICA-FINAL.md`](https://github.com/cesar-andress/tienda-ucjc-contratos/blob/main/eventos/PRACTICA-FINAL.md) · tag contratos **`v0.2.13`** · nuevo propuesto: `carrito-cambiado@1` |
 | A/B multi | Query `?identidad=a\|b&descubrimiento=a\|c&datos=a\|b&compra=a\|b\|c` |
 
 ### Releases enchufadas ahora
