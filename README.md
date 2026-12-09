@@ -16,7 +16,7 @@ Este repositorio lo mantiene el profesor. Los equipos de alumnos **no** tienen e
 | Regla | Quien no cumple contratos firmados + campus en el tag HTTPS **sale del manifest** |
 | `manifest.json` | Identidad A/B · Descubrimiento A/B/C · Compra A/B/C · Datos A/B (defecto **B**) |
 | Aviso 14/12 12:00 | Sin firmados de rol + campus en Pages → fuera. En riesgo: Compra B (moneda + `@2`), Datos A (moneda); firma de equipo pendiente en Id B, Desc C, Datos B, Compra B |
-| Contratos | Tag **`v0.2.14`** · [`PRACTICA-FINAL.md`](https://github.com/cesar-andress/tienda-ucjc-contratos/blob/main/eventos/PRACTICA-FINAL.md) · firmados: flujo `@1`, campaña, `@2`, moneda, campus · propuestos: carrito, preferencias, selección, checkout, lista-pedidos |
+| Contratos | Tag **`v0.2.15`** · [`PRACTICA-FINAL.md`](https://github.com/cesar-andress/tienda-ucjc-contratos/blob/main/eventos/PRACTICA-FINAL.md) · firmados: flujo `@1`, campaña, `@2`, moneda, campus · propuestos: carrito, preferencias, selección, checkout, lista-pedidos |
 | A/B multi | Query `?identidad=a\|b&descubrimiento=a\|b\|c&datos=a\|b&compra=a\|b\|c` |
 
 ### Releases enchufadas ahora
@@ -53,7 +53,7 @@ Pages: `https://juampee.github.io/ucjc-identidad-plus/v0.4.0/remote.js`.
 
 ### Compra A `v0.2.2` y Datos
 
-Compra A emite **`pedido-confirmado@1` y `@2`** a la vez. En contratos **`v0.2.14`**, `@2`, `moneda-cambiada@1` y campus están **`firmado`**; `carrito-cambiado@1` vuelve a **`propuesto`** (nadie lo implementa aún).  
+Compra A emite **`pedido-confirmado@1` y `@2`** a la vez. En contratos **`v0.2.15`**, `@2`, `moneda-cambiada@1` y campus están **`firmado`**; `carrito-cambiado@1` vuelve a **`propuesto`** (nadie lo implementa aún).  
 Datos A `v0.3.0` y Datos B `v0.6.0` escuchan `@1` y `@2` (Datos A: deuda moneda en Pages).
 
 El número del manifest es la **release** del micro-frontend. Los mensajes del bus usan el sufijo de contrato **`@1`** / **`@2`** (otro número).
@@ -139,7 +139,7 @@ Todos los repositorios de alumnos listados aquí son **públicos** (necesario pa
 
 **Nota:** Descubrimiento B estuvo fuera en `v0.3.15` y vuelve en `v0.3.16` con `v0.1.7`.
 
-**Contratos:** https://github.com/cesar-andress/tienda-ucjc-contratos · tag **`v0.2.14`** — firmados: flujo `@1`, campaña, pedido `@2`, moneda, campus. Propuestos: carrito y los 4 multi-equipo (preferencias, selección, checkout, lista-pedidos).
+**Contratos:** https://github.com/cesar-andress/tienda-ucjc-contratos · tag **`v0.2.15`** — firmados: flujo `@1`, campaña, pedido `@2`, moneda, campus. Propuestos: carrito y los 4 multi-equipo (preferencias, selección, checkout, lista-pedidos).
 
 ## 5. Contrato técnico de carga
 
