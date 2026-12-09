@@ -57,8 +57,9 @@
   /**
    * Entrega campus.css dentro del ShadowRoot para que .ucjc-* funcionen.
    * Las variables --ucjc-* se heredan solas; las clases no.
-   * Usa adoptedStyleSheets: la hoja no es un nodo del árbol, así que sobrevive
-   * a this.shadowRoot.innerHTML = ... en cada repintado. Una sola hoja compartida.
+   * Obligatorio: adoptedStyleSheets (NO un <link> en el árbol).
+   * Ocho de diez piezas repintan con this.shadowRoot.innerHTML = ...;
+   * un <link> se borraría en el primer repintado y las clases dejarían de aplicar.
    */
   let hojaCampus = null;
   let cargandoHoja = null;

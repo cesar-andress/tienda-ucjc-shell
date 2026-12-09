@@ -19,18 +19,18 @@ const ALUMNOS = resolve(
   process.env.ALUMNOS || join(SHELL, '..', '..', 'alumnos'),
 );
 
-/** Variantes del corte 25/11 (tag = release publicada en el shell). */
+/** Variantes del corte 09/12 · shell v0.3.16 (tag = release publicada en el shell). */
 const VARIANTES = [
-  { nombre: 'Identidad A', tag: 'v0.2.7', dir: 'tienda-ucjc-identidad' },
-  { nombre: 'Identidad B', tag: 'v0.3.1', dir: 'ucjc-identidad-plus' },
-  { nombre: 'Descubrimiento A', tag: 'v0.2.8', dir: 'tienda-ucjc-descubrimiento' },
-  { nombre: 'Descubrimiento B', tag: 'v0.1.3', dir: 'tienda-ucjc-descubrimiento-B' },
-  { nombre: 'Descubrimiento C', tag: 'v0.1.0', dir: 'descubrimiento-muy-mejorado' },
-  { nombre: 'Compra A', tag: 'v0.2.0', dir: 'tienda-ucjc-compra' },
-  { nombre: 'Compra B', tag: 'v0.3.0', dir: 'tienda-ucjc-compra-b' },
-  { nombre: 'Compra C', tag: 'v0.3.0', dir: 'tienda-ucjc-compra-c' },
-  { nombre: 'Datos A', tag: 'v0.2.5', dir: 'tienda-ucjc-datos' },
-  { nombre: 'Datos B', tag: 'v0.4.0', dir: 'ucjc-datos-alt2' },
+  { nombre: 'Identidad A', tag: 'v0.2.11', dir: 'tienda-ucjc-identidad' },
+  { nombre: 'Identidad B', tag: 'v0.4.0', dir: 'ucjc-identidad-plus' },
+  { nombre: 'Descubrimiento A', tag: 'v0.2.21', dir: 'tienda-ucjc-descubrimiento' },
+  { nombre: 'Descubrimiento B', tag: 'v0.1.7', dir: 'tienda-ucjc-descubrimiento-B' },
+  { nombre: 'Descubrimiento C', tag: 'v0.3.0', dir: 'descubrimiento-muy-mejorado' },
+  { nombre: 'Compra A', tag: 'v0.2.2', dir: 'tienda-ucjc-compra' },
+  { nombre: 'Compra B', tag: 'v0.3.2', dir: 'tienda-ucjc-compra-b' },
+  { nombre: 'Compra C', tag: 'v0.4.9', dir: 'tienda-ucjc-compra-c' },
+  { nombre: 'Datos A', tag: 'v0.3.0', dir: 'tienda-ucjc-datos' },
+  { nombre: 'Datos B', tag: 'v0.6.0', dir: 'ucjc-datos-alt2' },
 ];
 
 const HEX = /#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/g;

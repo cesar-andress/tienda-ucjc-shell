@@ -75,48 +75,49 @@ git push origin v0.1.0
 
 ## Manifest
 
-### A. Estado actual · shell tag `v0.3.10`
+### A. Estado actual · shell tag `v0.3.16`
 
 El `manifest.json` apunta a releases HTTPS de alumnos.  
-`ab` es un **mapa** pieza → `{ defecto, variantes }`. Podéis tener A/B/C en varias piezas a la vez (identidad, descubrimiento, datos, compra).
+`ab` es un **mapa** pieza → `{ defecto, variantes }`.  
+**Descubrimiento B vuelve** con `v0.1.7` (campus + moneda). Compra C pasa a `v0.4.9`: la `v0.4.7` publicada se reescribió y ya no carga. **Una release publicada no se reescribe nunca: se saca otra.**
 
 ```json
 "ab": {
   "identidad": {
     "defecto": "a",
     "variantes": {
-      "a": { "version": "0.2.7", "url": "https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-identidad/v0.2.7/remote.js" },
-      "b": { "version": "0.3.1", "url": "https://cdn.jsdelivr.net/gh/Juampee/ucjc-identidad-plus@gh-pages/v0.3.1/remote.js" }
+      "a": { "version": "0.2.11", "url": "https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-identidad/v0.2.11/remote.js" },
+      "b": { "version": "0.4.0", "url": "https://juampee.github.io/ucjc-identidad-plus/v0.4.0/remote.js" }
     }
   },
   "descubrimiento": {
     "defecto": "a",
     "variantes": {
-      "a": { "version": "0.2.8", "url": "https://dani84mol.github.io/tienda-ucjc-descubrimiento/v0.2.8/remote.js" },
-      "b": { "version": "0.1.3", "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.1.3/remote.js" },
-      "c": { "version": "0.1.0", "url": "https://juampee.github.io/descubrimiento-muy-mejorado/v0.1.0/remote.js" }
+      "a": { "version": "0.2.21", "url": "https://dani84mol.github.io/tienda-ucjc-descubrimiento/v0.2.21/remote.js" },
+      "b": { "version": "0.1.7", "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.1.7/remote.js" },
+      "c": { "version": "0.3.0", "url": "https://juampee.github.io/descubrimiento-muy-mejorado/v0.3.0/remote.js" }
     }
   },
   "datos": {
     "defecto": "b",
     "variantes": {
-      "a": { "version": "0.2.5", "url": "https://hansjeffas.github.io/tienda-ucjc-datos/v0.2.5/remote.js" },
-      "b": { "version": "0.4.0", "url": "https://juampee.github.io/ucjc-datos-alt2/v0.4.0/remote.js" }
+      "a": { "version": "0.3.0", "url": "https://hansjeffas.github.io/tienda-ucjc-datos/v0.3.0/remote.js" },
+      "b": { "version": "0.6.0", "url": "https://juampee.github.io/ucjc-datos-alt2/v0.6.0/remote.js" }
     }
   },
   "compra": {
     "defecto": "a",
     "variantes": {
-      "a": { "version": "0.2.0", "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.2.0/remote.js" },
-      "b": { "version": "0.3.0", "url": "https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.3.0/remote.js" },
-      "c": { "version": "0.3.0", "url": "https://dani84mol.github.io/tienda-ucjc-compra/v0.3.0/remote.js" }
+      "a": { "version": "0.2.2", "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.2.2/remote.js" },
+      "b": { "version": "0.3.2", "url": "https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.3.2/remote.js" },
+      "c": { "version": "0.4.9", "url": "https://dani84mol.github.io/tienda-ucjc-compra/v0.4.9/remote.js" }
     }
   }
 }
 ```
 
-Query: `?identidad=b&descubrimiento=c&datos=a&compra=b`. El formato antiguo (`ab.pieza` + `ab.variantes`) sigue valiendo como un solo slot.  
-Identidad B usa jsDelivr mientras `juampee.github.io/.../remote.js` dé 404 (Pages del repo sirve la demo, no `gh-pages`).
+Query: `?identidad=b&descubrimiento=c&datos=a&compra=b`.  
+Permanencia y firmados: contratos tag **`v0.2.14`** · [`PRACTICA-FINAL.md`](https://github.com/cesar-andress/tienda-ucjc-contratos/blob/main/eventos/PRACTICA-FINAL.md).
 
 ### B. Cómo conmutar A/B/C (aula)
 
@@ -167,5 +168,9 @@ Cada viernes a las 14:00 se revisan las versiones etiquetadas. El historial de `
 | 23/11 (noche+) | A `0.2.3` · B `0.1.1` · C `0.1.0` | A `0.2.0` · B `0.2.0` | A `0.2.5` · B plus `0.3.0` | A `0.2.4` · B `0.2.1` | Shell **`v0.3.3`** · `ab.descubrimiento` A/B/C; Compra C sigue fuera |
 | 23/11 (UI) | = | = | = | = | Shell **`v0.3.4`** · Pages scroll continuo (mismo manifest) |
 | 25/11 | A `0.2.7` · B `0.1.3` · C `0.1.0` | A `0.2.0` · B `0.3.0` · C `0.2.0` | A `0.2.7` · B plus `0.3.1` | A `0.2.5` · B `0.4.0` | Shell **`v0.3.5`** · entrega + lienzo único + Compra C |
+| 30/11 | A `0.2.21` · B `0.1.5` · C `0.2.0` | A `0.2.1` · B `0.3.1` · C `0.4.7` | A `0.2.10` · B plus `0.3.1` | A `0.3.0` · B `0.4.1` | Shell **`v0.3.13`** · Compra A BF etiquetada; `presentacion-campus@1` propuesto |
+| 09/12 | A `0.2.21` · B `0.1.5` · C `0.3.0` | A `0.2.2` · B `0.3.2` · C `0.4.7` | A `0.2.11` · B plus `0.4.0` | A `0.3.0` · B `0.6.0` | Shell **`v0.3.14`** · firma campus Identidad A + Compra B (PR #16); Compra A emite `@1`+`@2` |
+| 09/12 (tarde) | A `0.2.21` · **sin B** · C `0.3.0` | A `0.2.2` · B `0.3.2` · C `0.4.7` | A `0.2.11` · B plus `0.4.0` | A `0.3.0` · B `0.6.0` | Shell **`v0.3.15`** · retira Desc B · contratos **`v0.2.13`** (firmados `@2`/moneda/carrito/campus + 4 propuestos) |
+| 09/12 (corrección) | A `0.2.21` · B `0.1.7` · C `0.3.0` | A `0.2.2` · B `0.3.2` · C `0.4.9` | A `0.2.11` · B plus `0.4.0` | A `0.3.0` · B `0.6.0` | Shell **`v0.3.16`** · vuelve Desc B (cumple desde 09:51); Compra C `0.4.9` (`0.4.7` reescrita y rota) · contratos **`v0.2.14`** (carrito vuelve a propuesto) |
 
 Las hojas A/B/C de Semana 1 son material de aula, no variantes del micro-frontend.
