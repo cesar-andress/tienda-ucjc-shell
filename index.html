@@ -288,7 +288,7 @@
     </header>
 
     <p id="aviso-incidente">
-      <strong>Shell v0.3.14 · 09/12</strong>
+      <strong>Shell v0.3.15 · 09/12</strong>
       Ahora mismo: <span id="etiqueta-ab-resumen">…</span>.
       Sin parámetros: Identidad A (<code>0.2.11</code>), Descubrimiento A (<code>0.2.21</code>), Compra A (<code>0.2.2</code>) y Datos B (<code>0.6.0</code>).
       Variantes A/B/C con los enlaces de arriba.
@@ -481,7 +481,7 @@
     document.getElementById('estado').textContent =
       entradas.map(([p, { version }]) => `${TITULO[p] || p} v${version}`).join(' · ');
 
-    console.info('[shell v0.3.14]', elegidas, 'ucjcCampus', window.ucjcCampus?.version);
+    console.info('[shell v0.3.15]', elegidas, 'ucjcCampus', window.ucjcCampus?.version);
 
     for (const [pieza, { version, url }] of entradas) {
       const seccion = document.getElementById(pieza);

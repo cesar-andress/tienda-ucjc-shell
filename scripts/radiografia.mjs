@@ -19,12 +19,11 @@ const ALUMNOS = resolve(
   process.env.ALUMNOS || join(SHELL, '..', '..', 'alumnos'),
 );
 
-/** Variantes del corte 09/12 (tag = release publicada en el shell). */
+/** Variantes del corte 09/12 · sin Desc B (tag = release publicada en el shell). */
 const VARIANTES = [
   { nombre: 'Identidad A', tag: 'v0.2.11', dir: 'tienda-ucjc-identidad' },
   { nombre: 'Identidad B', tag: 'v0.4.0', dir: 'ucjc-identidad-plus' },
   { nombre: 'Descubrimiento A', tag: 'v0.2.21', dir: 'tienda-ucjc-descubrimiento' },
-  { nombre: 'Descubrimiento B', tag: 'v0.1.5', dir: 'tienda-ucjc-descubrimiento-B' },
   { nombre: 'Descubrimiento C', tag: 'v0.3.0', dir: 'descubrimiento-muy-mejorado' },
   { nombre: 'Compra A', tag: 'v0.2.2', dir: 'tienda-ucjc-compra' },
   { nombre: 'Compra B', tag: 'v0.3.2', dir: 'tienda-ucjc-compra-b' },

@@ -75,10 +75,11 @@ git push origin v0.1.0
 
 ## Manifest
 
-### A. Estado actual · shell tag `v0.3.14`
+### A. Estado actual · shell tag `v0.3.15`
 
 El `manifest.json` apunta a releases HTTPS de alumnos.  
-`ab` es un **mapa** pieza → `{ defecto, variantes }`. Podéis tener A/B/C en varias piezas a la vez (identidad, descubrimiento, datos, compra).
+`ab` es un **mapa** pieza → `{ defecto, variantes }`.  
+**Descubrimiento B está fuera** (09/12): el tag `v0.1.5` no cumplía campus en Pages.
 
 ```json
 "ab": {
@@ -93,7 +94,6 @@ El `manifest.json` apunta a releases HTTPS de alumnos.
     "defecto": "a",
     "variantes": {
       "a": { "version": "0.2.21", "url": "https://dani84mol.github.io/tienda-ucjc-descubrimiento/v0.2.21/remote.js" },
-      "b": { "version": "0.1.5", "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.1.5/remote.js" },
       "c": { "version": "0.3.0", "url": "https://juampee.github.io/descubrimiento-muy-mejorado/v0.3.0/remote.js" }
     }
   },
@@ -115,7 +115,7 @@ El `manifest.json` apunta a releases HTTPS de alumnos.
 }
 ```
 
-Query: `?identidad=b&descubrimiento=c&datos=a&compra=b`. El formato antiguo (`ab.pieza` + `ab.variantes`) sigue valiendo como un solo slot.
+Query: `?identidad=b&descubrimiento=c&datos=a&compra=b`. Permanencia: ver contratos [`PRACTICA-FINAL.md`](https://github.com/cesar-andress/tienda-ucjc-contratos/blob/main/eventos/PRACTICA-FINAL.md).
 
 ### B. Cómo conmutar A/B/C (aula)
 
@@ -168,5 +168,6 @@ Cada viernes a las 14:00 se revisan las versiones etiquetadas. El historial de `
 | 25/11 | A `0.2.7` · B `0.1.3` · C `0.1.0` | A `0.2.0` · B `0.3.0` · C `0.2.0` | A `0.2.7` · B plus `0.3.1` | A `0.2.5` · B `0.4.0` | Shell **`v0.3.5`** · entrega + lienzo único + Compra C |
 | 30/11 | A `0.2.21` · B `0.1.5` · C `0.2.0` | A `0.2.1` · B `0.3.1` · C `0.4.7` | A `0.2.10` · B plus `0.3.1` | A `0.3.0` · B `0.4.1` | Shell **`v0.3.13`** · Compra A BF etiquetada; `presentacion-campus@1` propuesto |
 | 09/12 | A `0.2.21` · B `0.1.5` · C `0.3.0` | A `0.2.2` · B `0.3.2` · C `0.4.7` | A `0.2.11` · B plus `0.4.0` | A `0.3.0` · B `0.6.0` | Shell **`v0.3.14`** · firma campus Identidad A + Compra B (PR #16); Compra A emite `@1`+`@2` |
+| 09/12 (tarde) | A `0.2.21` · **sin B** · C `0.3.0` | A `0.2.2` · B `0.3.2` · C `0.4.7` | A `0.2.11` · B plus `0.4.0` | A `0.3.0` · B `0.6.0` | Shell **`v0.3.15`** · retira Descubrimiento B (sin campus); práctica final en contratos |
 
 Las hojas A/B/C de Semana 1 son material de aula, no variantes del micro-frontend.
