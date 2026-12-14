@@ -6,6 +6,26 @@
 
 Este repositorio lo mantiene el profesor. Los equipos de alumnos **no** tienen escritura aquí.
 
+## Demo de aula · test Compra A / B / C (publicado)
+
+Probadlo en el navegador (GitHub Pages):
+
+**https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-compra-c.html**
+
+| Parte | Variante | Resultado hoy |
+| --- | --- | --- |
+| **A** | Compra A `0.3.1` | **OK** — escucha selección · reemite `carrito-cambiado@1` al cambiar moneda |
+| **B** | Compra B `0.4.1` | **FAIL** — pinta al cambiar moneda, **no** reemite el carrito |
+| **C** | Compra C `0.4.15` | **FAIL** — **no** escucha `seleccion-cambiada@1` |
+
+Misma prueba en terminal (sale con código **1** mientras B o C fallen):
+
+```bash
+node scripts/test-compra-c-seleccion.mjs
+```
+
+En la tienda: [`/?compra=b`](https://cesar-andress.github.io/tienda-ucjc-shell/?compra=b) · [`/?compra=c`](https://cesar-andress.github.io/tienda-ucjc-shell/?compra=c).
+
 ## Situación actual (14/12/2026) · tag shell `v0.3.18`
 
 | Hecho | Estado |
@@ -15,7 +35,7 @@ Este repositorio lo mantiene el profesor. Los equipos de alumnos **no** tienen e
 | Repositorio del shell | **Público** |
 | Regla | Firmados de rol + campus en el tag HTTPS + release inmutable · contratos **`v0.2.17`** · firmas impostas 14/12 donde faltaba PR |
 | `manifest.json` | Identidad A/B · Descubrimiento A/B/C · Compra A/B/C · Datos **solo B** (defecto) |
-| Compra C | Enchufada `0.4.15`. Sigue **sin** `seleccion-cambiada@1` (hueco conocido; decisión de aula) |
+| Compra B / C | B no reemite carrito al cambiar moneda · C sin `seleccion-cambiada@1` · [demo publicada](https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-compra-c.html) |
 | Corte 14/12 | Datos A `0.4.0` sin emitir `lista-pedidos-cambiada@1` → **sigue fuera** |
 | Mesa carrito/moneda | `@2` carrito/lista **firmados** (impuestos) · deadline Pages **16/12** |
 | Contratos | Tag **`v0.2.17`** · [`PRACTICA-FINAL.md`](https://github.com/cesar-andress/tienda-ucjc-contratos/blob/main/eventos/PRACTICA-FINAL.md) |
@@ -36,7 +56,7 @@ Este repositorio lo mantiene el profesor. Los equipos de alumnos **no** tienen e
 | Datos | **B** (defecto, única) | `0.7.0` | https://juampee.github.io/ucjc-datos-alt2/v0.7.0/remote.js |
 
 **Fuera del shell (14/12):** Datos A (`0.4.0`, no emite `lista-pedidos-cambiada@1`).  
-**Hueco conocido:** Compra C no escucha `seleccion-cambiada@1`; está en el manifest igual (`?compra=c`).
+**Huecos en Compra (demo):** B no reemite carrito al cambiar moneda · C no escucha selección — [aula/test-compra-c.html](https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-compra-c.html).
 
 **Conmutar A/B/C:**
 
@@ -146,10 +166,10 @@ Compra C está enchufada y no escucha `seleccion-cambiada@1`.
 
 → [`docs/CONTRATO-CARGA.md`](docs/CONTRATO-CARGA.md)
 
-### Scripts de comprobación (profesor)
+### Scripts de comprobación
 
-→ [`scripts/`](scripts/) — `test-campus.mjs`, `test-contratos-pages.mjs`, **`test-compra-c-seleccion.mjs`** (demo: Parte A OK · **B FAIL** moneda/carrito · **C FAIL** selección · exit 1) y `radiografia.mjs`.  
-Demo en el navegador: [`aula/test-compra-c.html`](https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-compra-c.html).
+→ [`scripts/`](scripts/) — `test-campus.mjs`, `test-contratos-pages.mjs`, **`test-compra-c-seleccion.mjs`** (A OK · **B FAIL** · **C FAIL**) y `radiografia.mjs`.  
+**Publicado en Pages:** [aula/test-compra-c.html](https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-compra-c.html).
 
 ## 6. Cuatro conceptos que no se mezclan
 
