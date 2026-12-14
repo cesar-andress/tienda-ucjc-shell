@@ -143,7 +143,7 @@ Todos los repositorios de alumnos listados aquí son **públicos** (necesario pa
 
 ### Scripts de comprobación (profesor)
 
-→ [`scripts/`](scripts/) — `test-campus.mjs` (API `ucjcCampus`) y `radiografia.mjs` (colores / tokens / listeners en los clones de alumnos). No van a Pages.
+→ [`scripts/`](scripts/) — `test-campus.mjs`, `test-contratos-pages.mjs` (eventos firmados en cada `remote.js` HTTPS; muestra por qué Compra C y Datos A están fuera) y `radiografia.mjs`. No van a Pages.
 
 ## 6. Cuatro conceptos que no se mezclan
 
