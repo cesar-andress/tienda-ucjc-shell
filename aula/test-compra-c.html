@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Test Compra C · selección</title>
+  <style>
+    :root {
+      --ink: #1a242c;
+      --ok: #1b6b3a;
+      --fail: #9b1c1c;
+      --panel: #f7f4ef;
+      --line: #d9d2c5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(160deg, #f7f4ef 0%, #e8eef1 100%);
+      min-height: 100vh;
+      padding: 2rem 1.25rem 3rem;
+    }
+    main {
+      max-width: 42rem;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      margin: 0 0 0.4rem;
+      letter-spacing: -0.02em;
+    }
+    .lead { margin: 0 0 1.5rem; opacity: 0.85; line-height: 1.45; }
+    code {
+      font-family: ui-monospace, "Cascadia Code", Menlo, monospace;
+      font-size: 0.92em;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      margin: 0 0 0.75rem;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: baseline;
+    }
+    .badge {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 0.85rem;
+    }
+    .badge.ok { color: var(--ok); }
+    .badge.fail { color: var(--fail); }
+    .badge.wait { color: #666; }
+    .veredicto {
+      margin-top: 1.25rem;
+      padding: 1rem 1.1rem;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      border: 2px solid transparent;
+    }
+    .veredicto.fail {
+      background: #fdeceb;
+      border-color: #e8a0a0;
+      color: var(--fail);
+    }
+    .veredicto.ok {
+      background: #e8f6ee;
+      border-color: #9dceb0;
+      color: var(--ok);
+    }
+    .howto {
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    a { color: #0b3d4a; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Test Compra C</h1>
+    <p class="lead">
+      Compra debe escuchar <code>ucjc:descubrimiento:seleccion-cambiada@1</code>.
+      A y B lo hacen. C <strong>no</strong> (tag <code>v0.4.15</code>).
+    </p>
+
+    <div id="lista"></div>
+    <div id="veredicto" class="veredicto" hidden></div>
+
+    <div class="howto">
+      <p><strong>En terminal</strong> (mismo fallo, exit 1):</p>
+      <pre style="white-space:pre-wrap;background:#fff;border:1px solid var(--line);padding:0.75rem 1rem;border-radius:8px;overflow:auto">node scripts/test-compra-c-seleccion.mjs</pre>
+      <p>
+        Tienda con C:
+        <a href="../?compra=c">/?compra=c</a>
+        · abrir una ficha en Descubrimiento y mirar Compra.
+      </p>
+    </div>
+  </main>
+
+  <script type="module">
+    const EVT = 'ucjc:descubrimiento:seleccion-cambiada@1';
+    const COMPRAS = [
+      {
+        id: 'Compra A',
+        version: '0.3.1',
+        url: 'https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.3.1/remote.js',
+      },
+      {
+        id: 'Compra B',
+        version: '0.4.1',
+        url: 'https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.4.1/remote.js',
+      },
+      {
+        id: 'Compra C',
+        version: '0.4.15',
+        url: 'https://dani84mol.github.io/tienda-ucjc-compra/v0.4.15/remote.js',
+      },
+    ];
+
+    const lista = document.getElementById('lista');
+    const veredicto = document.getElementById('veredicto');
+
+    function tarjeta(v) {
+      const el = document.createElement('div');
+      el.className = 'card';
+      el.dataset.id = v.id;
+      el.innerHTML = `
+        <div class="row">
+          <div>
+            <strong>${v.id}</strong>
+            <div style="opacity:.75;font-size:.9em;margin-top:.2rem">v${v.version}</div>
+          </div>
+          <span class="badge wait">…</span>
+        </div>`;
+      lista.appendChild(el);
+      return el;
+    }
+
+    function marcar(el, ok, detalle) {
+      const badge = el.querySelector('.badge');
+      badge.className = `badge ${ok ? 'ok' : 'fail'}`;
+      badge.textContent = ok ? 'OK' : 'FAIL';
+      if (detalle) {
+        const p = document.createElement('p');
+        p.style.cssText = 'margin:.65rem 0 0;font-size:.92em;opacity:.9';
+        p.textContent = detalle;
+        el.appendChild(p);
+      }
+    }
+
+    const cards = COMPRAS.map(tarjeta);
+    const resultados = [];
+
+    for (let i = 0; i < COMPRAS.length; i++) {
+      const v = COMPRAS[i];
+      const el = cards[i];
+      try {
+        const res = await fetch(v.url, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const codigo = await res.text();
+        const ok = codigo.includes(EVT);
+        resultados.push({ id: v.id, ok });
+        marcar(
+          el,
+          ok,
+          ok
+            ? `Declara ${EVT}`
+            : `No declara ${EVT} en remote.js`,
+        );
+      } catch (err) {
+        resultados.push({ id: v.id, ok: false });
+        marcar(el, false, `No se pudo bajar: ${err.message}`);
+      }
+    }
+
+    const a = resultados.find((r) => r.id === 'Compra A')?.ok;
+    const b = resultados.find((r) => r.id === 'Compra B')?.ok;
+    const c = resultados.find((r) => r.id === 'Compra C')?.ok;
+
+    veredicto.hidden = false;
+    if (a && b && !c) {
+      veredicto.className = 'veredicto fail';
+      veredicto.innerHTML =
+        '<strong>FAIL · Compra C está mal.</strong> A y B escuchan la selección; C no. ' +
+        'Abrir una ficha en Descubrimiento no mueve Compra C.';
+    } else if (a && b && c) {
+      veredicto.className = 'veredicto ok';
+      veredicto.innerHTML =
+        '<strong>OK · Compra C ya declara la selección.</strong> Revisar el tag y este test.';
+    } else {
+      veredicto.className = 'veredicto fail';
+      veredicto.innerHTML =
+        '<strong>FAIL · control positivo roto.</strong> A o B también fallan; revisar red o URLs.';
+    }
+  </script>
+</body>
+</html>
