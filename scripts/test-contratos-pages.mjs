@@ -8,8 +8,8 @@
  *
  *   node scripts/test-contratos-pages.mjs
  *
- * Incluye a propósito las variantes fuera del shell (Compra C, Datos A)
- * para que el fallo se vea en consola.
+ * Incluye Datos A (fuera del shell) para que el fallo se vea en consola.
+ * Compra C está en el shell (`v0.4.15`) con hueco conocido: no escucha selección.
  */
 import assert from 'node:assert/strict';
 
@@ -58,8 +58,8 @@ const ROL = {
 };
 
 /**
- * Corte 14/12. Las marcadas `enShell: false` están fuera del manifest
- * y deben fallar aquí hasta que publiquen un tag conforme.
+ * Corte 14/12 tarde (`v0.3.18`). `enShell: false` está fuera del manifest.
+ * `hueco: true` está enchufada y sigue fallando un firmado (no rompe el proceso).
  */
 const VARIANTES = [
   {
@@ -115,7 +115,8 @@ const VARIANTES = [
     id: 'compra-c',
     rol: 'compra',
     version: '0.4.15',
-    enShell: false,
+    enShell: true,
+    hueco: true,
     url: 'https://dani84mol.github.io/tienda-ucjc-compra/v0.4.15/remote.js',
   },
   {
@@ -212,26 +213,38 @@ async function main() {
     );
   }
 
-  // Las del manifest deben pasar. Las fuera deben fallar (si pasan, avisar).
-  const enShell = VARIANTES.filter((v) => v.enShell);
+  // Las del manifest deben pasar, salvo hueco conocido (Compra C).
+  const enShell = VARIANTES.filter((v) => v.enShell && !v.hueco);
   for (const v of enShell) {
-    // re-check already done; assert none of enShell are in fallos
     assert.ok(
       !fallos.includes(v.id),
       `${v.id} está en el shell y ha fallado la prueba estática`,
     );
   }
 
-  for (const id of ['compra-c', 'datos-a']) {
+  for (const id of ['datos-a']) {
     assert.ok(
       fallos.includes(id),
       `${id} debería fallar en esta batería (motivo del corte). Si pasa, revisar el test o el tag.`,
     );
   }
 
+  const huecos = VARIANTES.filter((v) => v.hueco);
+  for (const v of huecos) {
+    if (fallos.includes(v.id)) {
+      console.log(
+        `Hueco conocido en shell: ${v.id} v${v.version} sigue sin el firmado (enchufada igual).`,
+      );
+    } else {
+      console.log(
+        `AVISO: ${v.id} ya declara lo que faltaba; se puede quitar hueco: true.`,
+      );
+    }
+  }
+
   const esperados = new Set(['compra-c', 'datos-a']);
   const inesperados = fallos.filter((id) => !esperados.has(id));
-  const fueraQuePasan = ['compra-c', 'datos-a'].filter((id) => !fallos.includes(id));
+  const fueraQuePasan = ['datos-a'].filter((id) => !fallos.includes(id));
 
   console.log(
     `\nResumen: ${VARIANTES.length - fallos.length} OK · ${fallos.length} FAIL`,

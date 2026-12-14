@@ -65,6 +65,10 @@
         "b": {
           "version": "0.4.1",
           "url": "https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.4.1/remote.js"
+        },
+        "c": {
+          "version": "0.4.15",
+          "url": "https://dani84mol.github.io/tienda-ucjc-compra/v0.4.15/remote.js"
         }
       }
     }

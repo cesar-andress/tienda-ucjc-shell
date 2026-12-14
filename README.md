@@ -6,21 +6,22 @@
 
 Este repositorio lo mantiene el profesor. Los equipos de alumnos **no** tienen escritura aquí.
 
-## Situación actual (14/12/2026) · tag shell `v0.3.17`
+## Situación actual (14/12/2026) · tag shell `v0.3.18`
 
 | Hecho | Estado |
 | --- | --- |
-| Tag / release del shell | **`v0.3.17`** — pins latest conformes; **fuera** Compra C y Datos A |
+| Tag / release del shell | **`v0.3.18`** — Compra C reentra (`0.4.15`); **fuera** Datos A |
 | Shell en GitHub Pages | **Activo** · push a `main` |
 | Repositorio del shell | **Público** |
-| Regla | Firmados de rol + campus en el tag HTTPS + release inmutable · contratos **`v0.2.16`** · firmas impostas 14/12 donde faltaba PR |
-| `manifest.json` | Identidad A/B · Descubrimiento A/B/C · Compra A/B · Datos **solo B** (defecto) |
-| Corte 14/12 | Verificación estática Pages: Compra C `0.4.15` sin `seleccion-cambiada@1` · Datos A `0.4.0` sin emitir `lista-pedidos-cambiada@1` → **salen** |
-| Mesa carrito/moneda | Propuestos `anadir-al-carrito@2` · `carrito-cambiado@2` (Opción A) — **siguen propuestos**, no firman permanencia |
-| Contratos | Tag **`v0.2.16`** · [`PRACTICA-FINAL.md`](https://github.com/cesar-andress/tienda-ucjc-contratos/blob/main/eventos/PRACTICA-FINAL.md) |
-| A/B multi | Query `?identidad=a\|b&descubrimiento=a\|b\|c&compra=a\|b` (sin `compra=c` ni `datos=a`) |
+| Regla | Firmados de rol + campus en el tag HTTPS + release inmutable · contratos **`v0.2.17`** · firmas impostas 14/12 donde faltaba PR |
+| `manifest.json` | Identidad A/B · Descubrimiento A/B/C · Compra A/B/C · Datos **solo B** (defecto) |
+| Compra C | Enchufada `0.4.15`. Sigue **sin** `seleccion-cambiada@1` (hueco conocido; decisión de aula) |
+| Corte 14/12 | Datos A `0.4.0` sin emitir `lista-pedidos-cambiada@1` → **sigue fuera** |
+| Mesa carrito/moneda | `@2` carrito/lista **firmados** (impuestos) · deadline Pages **16/12** |
+| Contratos | Tag **`v0.2.17`** · [`PRACTICA-FINAL.md`](https://github.com/cesar-andress/tienda-ucjc-contratos/blob/main/eventos/PRACTICA-FINAL.md) |
+| A/B multi | Query `?identidad=a\|b&descubrimiento=a\|b\|c&compra=a\|b\|c` (sin `datos=a`) |
 
-### Releases enchufadas ahora (`v0.3.17`)
+### Releases enchufadas ahora (`v0.3.18`)
 
 | Pieza | Variante | Versión | URL activa |
 | --- | --- | --- | --- |
@@ -31,16 +32,18 @@ Este repositorio lo mantiene el profesor. Los equipos de alumnos **no** tienen e
 | Descubrimiento | **C** | `0.4.0` | https://juampee.github.io/descubrimiento-muy-mejorado/v0.4.0/remote.js |
 | Compra | **A** (defecto) | `0.3.1` | https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.3.1/remote.js |
 | Compra | **B** | `0.4.1` | https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.4.1/remote.js |
+| Compra | **C** | `0.4.15` | https://dani84mol.github.io/tienda-ucjc-compra/v0.4.15/remote.js |
 | Datos | **B** (defecto, única) | `0.7.0` | https://juampee.github.io/ucjc-datos-alt2/v0.7.0/remote.js |
 
-**Fuera del shell (14/12):** Compra C (`0.4.15`, sin listener `seleccion-cambiada@1`) · Datos A (`0.4.0`, no emite `lista-pedidos-cambiada@1`).
+**Fuera del shell (14/12):** Datos A (`0.4.0`, no emite `lista-pedidos-cambiada@1`).  
+**Hueco conocido:** Compra C no escucha `seleccion-cambiada@1`; está en el manifest igual (`?compra=c`).
 
 **Conmutar A/B/C:**
 
 - Sin query: Identidad **A** + Descubrimiento **A** + Datos **B** + Compra **A**
 - Identidad B: `?identidad=b`
 - Descubrimiento B / C: `?descubrimiento=b` · `?descubrimiento=c`
-- Compra B: `?compra=b`
+- Compra B / C: `?compra=b` · `?compra=c`
 
 Recargar al cambiar. Cada pieza con entrada en `ab` tiene su propio conmutador arriba.
 
@@ -49,10 +52,10 @@ Recargar al cambiar. Cada pieza con entrada en `ab` tiene su propio conmutador a
 Repo: https://github.com/Juampee/ucjc-identidad-plus · tag **`v0.5.0`** · CE `ucjc-identidad`.  
 Pages: `https://juampee.github.io/ucjc-identidad-plus/v0.5.0/remote.js`.
 
-### Compra y Datos en `v0.3.17`
+### Compra y Datos en `v0.3.18`
 
-Compra A `0.3.1` emite **`pedido-confirmado@1` y `@2`**. Compra B `0.4.1` cubre `@2`+moneda. Datos solo **B** `0.7.0` (emite lista-pedidos).  
-Contratos **`v0.2.16`**: firmados de base + cinco del 09/12. Propuestos carrito/moneda `@2` **no** obligan permanencia.
+Compra A `0.3.1` emite **`pedido-confirmado@1` y `@2`**. Compra B `0.4.1` cubre `@2`+moneda. Compra C `0.4.15` está enchufada y **no** escucha `seleccion-cambiada@1`. Datos solo **B** `0.7.0` (emite lista-pedidos).  
+Contratos **`v0.2.17`**: firmados de base + cinco del 09/12 + `@2` carrito/lista (deadline Pages 16/12).
 
 El número del manifest es la **release** del micro-frontend. Los mensajes del bus usan el sufijo de contrato **`@1`** / **`@2`** (otro número).
 
@@ -76,7 +79,7 @@ El número del manifest es la **release** del micro-frontend. Los mensajes del b
     }
   },
   "datos": { "defecto": "b", "variantes": { "b": { "…": "…" } } },
-  "compra": { "defecto": "a", "variantes": { "a": { "…": "…" }, "b": { "…": "…" } } }
+  "compra": { "defecto": "a", "variantes": { "a": { "…": "…" }, "b": { "…": "…" }, "c": { "…": "…" } } }
 }
 ```
 
@@ -114,13 +117,13 @@ Un fallo al cargar una URL **no** impide cargar el resto.
 
 Hay varias implementaciones de la misma pieza (Identidad A/B, Descubrimiento A/B/C, Datos A/B, Compra A/B/C). Todas deben cumplir el mismo contrato de carga (CE fijo, `remote.js`, mismos eventos firmados). El shell tiene un hueco por pieza; el profesor (o la query) elige la variante activa.
 
-Compra **C** y Datos **A** salieron en `v0.3.17` (no cumplen un firmado de los cinco). Las «hojas A/B/C» de Semana 1 siguen siendo material de aula.
+Compra **C** vuelve en `v0.3.18` (`0.4.15`, sin `seleccion-cambiada@1`). Datos **A** sigue fuera. Las «hojas A/B/C» de Semana 1 siguen siendo material de aula.
 
-## 4. Equipos y repositorios (14/12/2026 · `v0.3.17`)
+## 4. Equipos y repositorios (14/12/2026 · `v0.3.18`)
 
 Todos los repositorios de alumnos listados aquí son **públicos** (necesario para Pages).
 
-### Enchufados en el shell (`v0.3.17`)
+### Enchufados en el shell (`v0.3.18`)
 
 | Equipo / variante | Repositorio | Tag en shell | `remote.js` |
 | --- | --- | --- | --- |
@@ -131,11 +134,13 @@ Todos los repositorios de alumnos listados aquí son **públicos** (necesario pa
 | Descubrimiento C | https://github.com/Juampee/descubrimiento-muy-mejorado | `v0.4.0` | https://juampee.github.io/descubrimiento-muy-mejorado/v0.4.0/remote.js |
 | Compra A | https://github.com/tienda-ucjc-compra/tienda-ucjc-compra | `v0.3.1` | https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.3.1/remote.js |
 | Compra B | https://github.com/ucjc-ecommerce-identidad/tienda-ucjc-compra-b | `v0.4.1` | https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.4.1/remote.js |
+| Compra C | https://github.com/dani84mol/tienda-ucjc-compra | `v0.4.15` | https://dani84mol.github.io/tienda-ucjc-compra/v0.4.15/remote.js |
 | Datos B | https://github.com/Juampee/ucjc-datos-alt2 | `v0.7.0` | https://juampee.github.io/ucjc-datos-alt2/v0.7.0/remote.js |
 
-**Fuera:** Compra C (`dani84mol/tienda-ucjc-compra` `v0.4.15`, sin `seleccion-cambiada@1`) · Datos A (`HansJeffAS/tienda-ucjc-datos` `v0.4.0`, no emite `lista-pedidos-cambiada@1`).
+**Fuera:** Datos A (`HansJeffAS/tienda-ucjc-datos` `v0.4.0`, no emite `lista-pedidos-cambiada@1`).  
+Compra C está enchufada y no escucha `seleccion-cambiada@1`.
 
-**Contratos:** https://github.com/cesar-andress/tienda-ucjc-contratos · tag **`v0.2.16`** — firmados: flujo + cinco del 09/12 + campus. Propuestos mesa 14/12: `anadir-al-carrito@2` · `carrito-cambiado@2`.
+**Contratos:** https://github.com/cesar-andress/tienda-ucjc-contratos · tag **`v0.2.17`** — firmados: flujo + cinco del 09/12 + campus + `@2` carrito/lista (deadline Pages 16/12).
 
 ## 5. Contrato técnico de carga
 
@@ -143,7 +148,7 @@ Todos los repositorios de alumnos listados aquí son **públicos** (necesario pa
 
 ### Scripts de comprobación (profesor)
 
-→ [`scripts/`](scripts/) — `test-campus.mjs`, `test-contratos-pages.mjs` (eventos firmados en cada `remote.js` HTTPS; muestra por qué Compra C y Datos A están fuera) y `radiografia.mjs`. No van a Pages.
+→ [`scripts/`](scripts/) — `test-campus.mjs`, `test-contratos-pages.mjs` (eventos firmados en cada `remote.js` HTTPS; Datos A fuera; Compra C con hueco de selección) y `radiografia.mjs`. No van a Pages.
 
 ## 6. Cuatro conceptos que no se mezclan
 
