@@ -3,13 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Test Compra C · selección</title>
+  <title>Test Compra A / B / C</title>
   <style>
     :root {
       --ink: #1a242c;
       --ok: #1b6b3a;
       --fail: #9b1c1c;
-      --panel: #f7f4ef;
       --line: #d9d2c5;
     }
     * { box-sizing: border-box; }
@@ -21,19 +20,16 @@
       min-height: 100vh;
       padding: 2rem 1.25rem 3rem;
     }
-    main {
-      max-width: 42rem;
-      margin: 0 auto;
-    }
+    main { max-width: 44rem; margin: 0 auto; }
     h1 {
-      font-size: clamp(1.6rem, 4vw, 2.2rem);
-      margin: 0 0 0.4rem;
+      font-size: clamp(1.55rem, 4vw, 2.1rem);
+      margin: 0 0 0.35rem;
       letter-spacing: -0.02em;
     }
-    .lead { margin: 0 0 1.5rem; opacity: 0.85; line-height: 1.45; }
+    .lead { margin: 0 0 1.35rem; opacity: 0.85; line-height: 1.45; }
     code {
       font-family: ui-monospace, "Cascadia Code", Menlo, monospace;
-      font-size: 0.92em;
+      font-size: 0.9em;
       background: #fff;
       border: 1px solid var(--line);
       padding: 0.1em 0.35em;
@@ -61,10 +57,9 @@
     .badge.fail { color: var(--fail); }
     .badge.wait { color: #666; }
     .veredicto {
-      margin-top: 1.25rem;
+      margin-top: 1.1rem;
       padding: 1rem 1.1rem;
       border-radius: 10px;
-      font-size: 1.05rem;
       line-height: 1.45;
       border: 2px solid transparent;
     }
@@ -79,52 +74,78 @@
       color: var(--ok);
     }
     .howto {
-      margin-top: 1.5rem;
+      margin-top: 1.4rem;
       font-size: 0.95rem;
       line-height: 1.5;
     }
+    pre {
+      white-space: pre-wrap;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      overflow: auto;
+    }
     a { color: #0b3d4a; }
+    iframe {
+      width: 0;
+      height: 0;
+      border: 0;
+      position: absolute;
+      visibility: hidden;
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>Test Compra C</h1>
+    <h1>Test Compra A / B / C</h1>
     <p class="lead">
-      Compra debe escuchar <code>ucjc:descubrimiento:seleccion-cambiada@1</code>.
-      A y B lo hacen. C <strong>no</strong> (tag <code>v0.4.15</code>).
+      Tres partes. <strong>A</strong> debe pasar.
+      <strong>B</strong> y <strong>C</strong> fallan hoy (tags en el shell).
     </p>
 
     <div id="lista"></div>
     <div id="veredicto" class="veredicto" hidden></div>
 
     <div class="howto">
-      <p><strong>En terminal</strong> (mismo fallo, exit 1):</p>
-      <pre style="white-space:pre-wrap;background:#fff;border:1px solid var(--line);padding:0.75rem 1rem;border-radius:8px;overflow:auto">node scripts/test-compra-c-seleccion.mjs</pre>
+      <p><strong>Terminal</strong> (exit 1 mientras B o C fallen):</p>
+      <pre>node scripts/test-compra-c-seleccion.mjs</pre>
       <p>
-        Tienda con C:
+        Tienda:
+        <a href="../?compra=b">/?compra=b</a>
+        ·
         <a href="../?compra=c">/?compra=c</a>
-        · abrir una ficha en Descubrimiento y mirar Compra.
       </p>
     </div>
   </main>
 
   <script type="module">
-    const EVT = 'ucjc:descubrimiento:seleccion-cambiada@1';
+    const EVT_SEL = 'ucjc:descubrimiento:seleccion-cambiada@1';
+    const EVT_ADD = 'ucjc:descubrimiento:anadir-al-carrito@1';
+    const EVT_MONEDA = 'ucjc:descubrimiento:moneda-cambiada@1';
+    const EVT_CARRITO = 'ucjc:compra:carrito-cambiado@1';
+
     const COMPRAS = [
       {
+        parte: 'A',
         id: 'Compra A',
         version: '0.3.1',
         url: 'https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.3.1/remote.js',
+        criterio: 'Escucha selección · reemite carrito al cambiar moneda',
       },
       {
+        parte: 'B',
         id: 'Compra B',
         version: '0.4.1',
         url: 'https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.4.1/remote.js',
+        criterio: 'Debe reemitir carrito-cambiado@1 al cambiar moneda',
       },
       {
+        parte: 'C',
         id: 'Compra C',
         version: '0.4.15',
         url: 'https://dani84mol.github.io/tienda-ucjc-compra/v0.4.15/remote.js',
+        criterio: 'Debe escuchar seleccion-cambiada@1',
       },
     ];
 
@@ -134,12 +155,12 @@
     function tarjeta(v) {
       const el = document.createElement('div');
       el.className = 'card';
-      el.dataset.id = v.id;
       el.innerHTML = `
         <div class="row">
           <div>
-            <strong>${v.id}</strong>
-            <div style="opacity:.75;font-size:.9em;margin-top:.2rem">v${v.version}</div>
+            <strong>Parte ${v.parte} · ${v.id}</strong>
+            <div style="opacity:.75;font-size:.9em;margin-top:.25rem">v${v.version}</div>
+            <div style="opacity:.8;font-size:.9em;margin-top:.35rem">${v.criterio}</div>
           </div>
           <span class="badge wait">…</span>
         </div>`;
@@ -151,12 +172,76 @@
       const badge = el.querySelector('.badge');
       badge.className = `badge ${ok ? 'ok' : 'fail'}`;
       badge.textContent = ok ? 'OK' : 'FAIL';
-      if (detalle) {
-        const p = document.createElement('p');
-        p.style.cssText = 'margin:.65rem 0 0;font-size:.92em;opacity:.9';
-        p.textContent = detalle;
-        el.appendChild(p);
-      }
+      const p = document.createElement('p');
+      p.style.cssText = 'margin:.65rem 0 0;font-size:.92em;opacity:.92;line-height:1.4';
+      p.textContent = detalle;
+      el.appendChild(p);
+    }
+
+    function esperar(ms) {
+      return new Promise((r) => setTimeout(r, ms));
+    }
+
+    /** Cada variante define ucjc-compra: se prueba en un iframe aislado. */
+    function probarReemitirCarrito(url) {
+      return new Promise((resolve) => {
+        const iframe = document.createElement('iframe');
+        document.body.appendChild(iframe);
+        const doc = iframe.contentDocument;
+        const win = iframe.contentWindow;
+        const html = `<!doctype html><html><body>
+          <div id="host"></div>
+          <script type="module">
+            const EVT_ADD = ${JSON.stringify(EVT_ADD)};
+            const EVT_MONEDA = ${JSON.stringify(EVT_MONEDA)};
+            const EVT_CARRITO = ${JSON.stringify(EVT_CARRITO)};
+            const url = ${JSON.stringify(url)};
+            let n = 0;
+            window.addEventListener(EVT_CARRITO, () => { n += 1; });
+            try {
+              await import(url);
+              await customElements.whenDefined('ucjc-compra');
+              const el = document.createElement('ucjc-compra');
+              document.getElementById('host').appendChild(el);
+              await new Promise((r) => setTimeout(r, 80));
+              window.dispatchEvent(new CustomEvent(EVT_ADD, {
+                detail: {
+                  productoId: 'p-1',
+                  nombre: 'Camiseta UCJC',
+                  precio: 19.99,
+                  cantidad: 1,
+                  momento: new Date().toISOString(),
+                },
+              }));
+              await new Promise((r) => setTimeout(r, 80));
+              const antes = n;
+              window.dispatchEvent(new CustomEvent(EVT_MONEDA, {
+                detail: { moneda: 'USD', momento: new Date().toISOString() },
+              }));
+              await new Promise((r) => setTimeout(r, 120));
+              window.parent.postMessage({ tipo: 'reemitir', ok: n > antes, antes, despues: n }, '*');
+            } catch (err) {
+              window.parent.postMessage({ tipo: 'reemitir', ok: false, error: String(err) }, '*');
+            }
+          <\/script>
+        </body></html>`;
+
+        const onMsg = (ev) => {
+          if (ev.source !== win || !ev.data || ev.data.tipo !== 'reemitir') return;
+          window.removeEventListener('message', onMsg);
+          iframe.remove();
+          resolve(ev.data);
+        };
+        window.addEventListener('message', onMsg);
+        doc.open();
+        doc.write(html);
+        doc.close();
+        setTimeout(() => {
+          window.removeEventListener('message', onMsg);
+          iframe.remove();
+          resolve({ ok: false, error: 'timeout' });
+        }, 12000);
+      });
     }
 
     const cards = COMPRAS.map(tarjeta);
@@ -169,39 +254,71 @@
         const res = await fetch(v.url, { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const codigo = await res.text();
-        const ok = codigo.includes(EVT);
-        resultados.push({ id: v.id, ok });
-        marcar(
-          el,
-          ok,
-          ok
-            ? `Declara ${EVT}`
-            : `No declara ${EVT} en remote.js`,
-        );
+        const escuchaSel = codigo.includes(EVT_SEL);
+
+        if (v.parte === 'C') {
+          const ok = escuchaSel;
+          resultados.push({ parte: 'C', ok });
+          marcar(
+            el,
+            ok,
+            ok
+              ? `Declara ${EVT_SEL}`
+              : `No declara ${EVT_SEL} en remote.js`,
+          );
+          continue;
+        }
+
+        const runtime = await probarReemitirCarrito(v.url);
+        if (v.parte === 'A') {
+          const ok = escuchaSel && runtime.ok;
+          resultados.push({ parte: 'A', ok });
+          marcar(
+            el,
+            ok,
+            ok
+              ? `Escucha selección · al cambiar a USD reemite ${EVT_CARRITO}`
+              : `Control positivo roto (seleccion=${escuchaSel}, reemitir=${runtime.ok}${runtime.error ? `, ${runtime.error}` : ''})`,
+          );
+        } else {
+          // Parte B: debe FALLAR si no reemite.
+          const ok = escuchaSel && runtime.ok;
+          resultados.push({ parte: 'B', ok });
+          marcar(
+            el,
+            ok,
+            ok
+              ? `Ya reemite ${EVT_CARRITO} al cambiar moneda`
+              : `FAIL: pinta en ${EVT_MONEDA} pero no vuelve a mandar ${EVT_CARRITO}` +
+                (runtime.error ? ` (${runtime.error})` : ''),
+          );
+        }
       } catch (err) {
-        resultados.push({ id: v.id, ok: false });
-        marcar(el, false, `No se pudo bajar: ${err.message}`);
+        resultados.push({ parte: v.parte, ok: false });
+        marcar(el, false, `No se pudo probar: ${err.message}`);
       }
+      await esperar(30);
     }
 
-    const a = resultados.find((r) => r.id === 'Compra A')?.ok;
-    const b = resultados.find((r) => r.id === 'Compra B')?.ok;
-    const c = resultados.find((r) => r.id === 'Compra C')?.ok;
+    const a = resultados.find((r) => r.parte === 'A')?.ok;
+    const b = resultados.find((r) => r.parte === 'B')?.ok;
+    const c = resultados.find((r) => r.parte === 'C')?.ok;
 
     veredicto.hidden = false;
-    if (a && b && !c) {
+    if (a && !b && !c) {
       veredicto.className = 'veredicto fail';
       veredicto.innerHTML =
-        '<strong>FAIL · Compra C está mal.</strong> A y B escuchan la selección; C no. ' +
-        'Abrir una ficha en Descubrimiento no mueve Compra C.';
+        '<strong>FAIL · Parte B y Parte C.</strong> ' +
+        'Compra B no reanuncia el carrito al cambiar la moneda. ' +
+        'Compra C no escucha la selección.';
     } else if (a && b && c) {
       veredicto.className = 'veredicto ok';
       veredicto.innerHTML =
-        '<strong>OK · Compra C ya declara la selección.</strong> Revisar el tag y este test.';
+        '<strong>OK · B y C ya cumplen.</strong> Actualizar tags / este test.';
     } else {
       veredicto.className = 'veredicto fail';
       veredicto.innerHTML =
-        '<strong>FAIL · control positivo roto.</strong> A o B también fallan; revisar red o URLs.';
+        `<strong>Resultado:</strong> A=${a ? 'OK' : 'FAIL'} · B=${b ? 'OK' : 'FAIL'} · C=${c ? 'OK' : 'FAIL'}`;
     }
   </script>
 </body>

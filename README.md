@@ -148,7 +148,7 @@ Compra C está enchufada y no escucha `seleccion-cambiada@1`.
 
 ### Scripts de comprobación (profesor)
 
-→ [`scripts/`](scripts/) — `test-campus.mjs`, `test-contratos-pages.mjs`, **`test-compra-c-seleccion.mjs`** (demo: A/B OK · **C FAIL** · exit 1) y `radiografia.mjs`.  
+→ [`scripts/`](scripts/) — `test-campus.mjs`, `test-contratos-pages.mjs`, **`test-compra-c-seleccion.mjs`** (demo: Parte A OK · **B FAIL** moneda/carrito · **C FAIL** selección · exit 1) y `radiografia.mjs`.  
 Demo en el navegador: [`aula/test-compra-c.html`](https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-compra-c.html).
 
 ## 6. Cuatro conceptos que no se mezclan
