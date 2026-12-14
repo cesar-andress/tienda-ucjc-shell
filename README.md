@@ -74,7 +74,10 @@ Pages: `https://juampee.github.io/ucjc-identidad-plus/v0.5.0/remote.js`.
 
 ### Compra y Datos en `v0.3.18`
 
-Compra A `0.3.1` emite **`pedido-confirmado@1` y `@2`**. Compra B `0.4.1` cubre `@2`+moneda. Compra C `0.4.15` está enchufada y **no** escucha `seleccion-cambiada@1`. Datos solo **B** `0.7.0` (emite lista-pedidos).  
+Compra A `0.3.1` emite **`pedido-confirmado@1` y `@2`** y reemite carrito al cambiar moneda (**OK**).  
+Compra B `0.4.1` **FAIL**: pinta al cambiar moneda y **no** reemite `carrito-cambiado@1` (demo Parte B).  
+Compra C `0.4.15` **FAIL**: **no** escucha `seleccion-cambiada@1` (demo Parte C).  
+Datos solo **B** `0.7.0` (emite lista-pedidos).  
 Contratos **`v0.2.17`**: firmados de base + cinco del 09/12 + `@2` carrito/lista (deadline Pages 16/12).
 
 El número del manifest es la **release** del micro-frontend. Los mensajes del bus usan el sufijo de contrato **`@1`** / **`@2`** (otro número).
@@ -158,7 +161,7 @@ Todos los repositorios de alumnos listados aquí son **públicos** (necesario pa
 | Datos B | https://github.com/Juampee/ucjc-datos-alt2 | `v0.7.0` | https://juampee.github.io/ucjc-datos-alt2/v0.7.0/remote.js |
 
 **Fuera:** Datos A (`HansJeffAS/tienda-ucjc-datos` `v0.4.0`, no emite `lista-pedidos-cambiada@1`).  
-Compra C está enchufada y no escucha `seleccion-cambiada@1`.
+**FAIL en shell:** Compra B (no reemite carrito al cambiar moneda) · Compra C (sin selección) — [demo](https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-compra-c.html).
 
 **Contratos:** https://github.com/cesar-andress/tienda-ucjc-contratos · tag **`v0.2.17`** — firmados: flujo + cinco del 09/12 + campus + `@2` carrito/lista (deadline Pages 16/12).
 
