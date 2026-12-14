@@ -21,14 +21,10 @@
       padding: 2rem 1.25rem 3rem;
     }
     main { max-width: 44rem; margin: 0 auto; }
-    h1 {
-      font-size: clamp(1.55rem, 4vw, 2.1rem);
-      margin: 0 0 0.35rem;
-      letter-spacing: -0.02em;
-    }
+    h1 { font-size: clamp(1.55rem, 4vw, 2.1rem); margin: 0 0 0.35rem; letter-spacing: -0.02em; }
     .lead { margin: 0 0 1.35rem; opacity: 0.85; line-height: 1.45; }
     code {
-      font-family: ui-monospace, "Cascadia Code", Menlo, monospace;
+      font-family: ui-monospace, Menlo, monospace;
       font-size: 0.9em;
       background: #fff;
       border: 1px solid var(--line);
@@ -42,28 +38,12 @@
       padding: 1rem 1.1rem;
       margin: 0 0 0.75rem;
     }
-    .row {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      align-items: baseline;
-    }
-    .badge {
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      font-size: 0.85rem;
-    }
+    .row { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+    .badge { font-weight: 700; letter-spacing: 0.04em; font-size: 0.85rem; }
     .badge.ok { color: var(--ok); }
     .badge.fail { color: var(--fail); }
     .badge.wait { color: #666; }
-    .checks {
-      margin: 0.7rem 0 0;
-      padding: 0;
-      list-style: none;
-      font-size: 0.92em;
-      line-height: 1.45;
-    }
-    .checks li { margin: 0.2rem 0; }
+    .checks { margin: 0.7rem 0 0; padding: 0; list-style: none; font-size: 0.92em; line-height: 1.45; }
     .checks .si { color: var(--ok); font-weight: 600; }
     .checks .no { color: var(--fail); font-weight: 600; }
     .veredicto {
@@ -71,253 +51,128 @@
       padding: 1rem 1.1rem;
       border-radius: 10px;
       line-height: 1.45;
-      border: 2px solid transparent;
-    }
-    .veredicto.fail {
+      border: 2px solid #e8a0a0;
       background: #fdeceb;
-      border-color: #e8a0a0;
       color: var(--fail);
     }
-    .veredicto.ok {
-      background: #e8f6ee;
-      border-color: #9dceb0;
-      color: var(--ok);
-    }
-    .howto {
-      margin-top: 1.4rem;
-      font-size: 0.95rem;
-      line-height: 1.5;
-    }
+    .howto { margin-top: 1.4rem; font-size: 0.95rem; line-height: 1.5; }
     pre {
       white-space: pre-wrap;
       background: #fff;
       border: 1px solid var(--line);
       padding: 0.75rem 1rem;
       border-radius: 8px;
-      overflow: auto;
     }
     a { color: #0b3d4a; }
-    iframe {
-      width: 0;
-      height: 0;
-      border: 0;
-      position: absolute;
-      visibility: hidden;
-    }
+    iframe { width: 0; height: 0; border: 0; position: absolute; visibility: hidden; }
   </style>
 </head>
 <body>
   <main>
     <h1>Test Compra A / B / C</h1>
     <p class="lead">
-      <strong>Mismo criterio</strong> en las tres partes:
-      (1) escuchar <code>seleccion-cambiada@1</code>
-      · (2) reemitir <code>carrito-cambiado@1</code> al cambiar la moneda.
-      Hoy A pasa; B y C fallan.
+      <strong>Mismo criterio</strong> en A, B y C:
+      (1) <code>seleccion-cambiada@1</code>
+      · (2) reemitir <code>carrito-cambiado@1</code> al cambiar moneda.
+      Batería completa:
+      <a href="./test-todas.html">todas las piezas</a>.
     </p>
-
     <div id="lista"></div>
     <div id="veredicto" class="veredicto" hidden></div>
-
     <div class="howto">
-      <p><strong>Terminal</strong> (exit 1 mientras B o C fallen):</p>
-      <pre>node scripts/test-compra-c-seleccion.mjs</pre>
+      <pre>node scripts/test-compra-c-seleccion.mjs
+node scripts/test-todas-variantes.mjs</pre>
       <p>
-        Tienda:
-        <a href="../?compra=a">/?compra=a</a>
-        ·
-        <a href="../?compra=b">/?compra=b</a>
-        ·
+        <a href="../?compra=a">/?compra=a</a> ·
+        <a href="../?compra=b">/?compra=b</a> ·
         <a href="../?compra=c">/?compra=c</a>
       </p>
     </div>
   </main>
-
   <script type="module">
-    const EVT_SEL = 'ucjc:descubrimiento:seleccion-cambiada@1';
-    const EVT_ADD = 'ucjc:descubrimiento:anadir-al-carrito@1';
-    const EVT_MONEDA = 'ucjc:descubrimiento:moneda-cambiada@1';
-    const EVT_CARRITO = 'ucjc:compra:carrito-cambiado@1';
-    const CRITERIO =
-      '1) escucha seleccion-cambiada@1 · 2) reemite carrito-cambiado@1 al cambiar moneda';
-
-    const COMPRAS = [
-      {
-        parte: 'A',
-        id: 'Compra A',
-        version: '0.3.1',
-        url: 'https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.3.1/remote.js',
-      },
-      {
-        parte: 'B',
-        id: 'Compra B',
-        version: '0.4.1',
-        url: 'https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.4.1/remote.js',
-      },
-      {
-        parte: 'C',
-        id: 'Compra C',
-        version: '0.4.15',
-        url: 'https://dani84mol.github.io/tienda-ucjc-compra/v0.4.15/remote.js',
-      },
-    ];
-
+    import { VARIANTES, EVT } from './variantes.js';
+    const CRITERIO = '1) escucha seleccion-cambiada@1 · 2) reemite carrito-cambiado@1 al cambiar moneda';
+    const COMPRAS = VARIANTES.filter((v) => v.rol === 'compra');
     const lista = document.getElementById('lista');
     const veredicto = document.getElementById('veredicto');
 
     function tarjeta(v) {
       const el = document.createElement('div');
       el.className = 'card';
-      el.innerHTML = `
-        <div class="row">
-          <div>
-            <strong>Parte ${v.parte} · ${v.id}</strong>
-            <div style="opacity:.75;font-size:.9em;margin-top:.25rem">v${v.version}</div>
-            <div style="opacity:.8;font-size:.9em;margin-top:.35rem">${CRITERIO}</div>
-          </div>
-          <span class="badge wait">…</span>
-        </div>`;
+      el.innerHTML = `<div class="row"><div><strong>Parte ${v.letra} · Compra ${v.letra}</strong>
+        <div style="opacity:.75;font-size:.9em;margin-top:.25rem">v${v.version}</div>
+        <div style="opacity:.8;font-size:.9em;margin-top:.35rem">${CRITERIO}</div></div>
+        <span class="badge wait">…</span></div>`;
       lista.appendChild(el);
       return el;
     }
 
-    function marcar(el, ok, seleccion, reemite, extra) {
+    function marcar(el, ok, seleccion, reemite) {
       const badge = el.querySelector('.badge');
       badge.className = `badge ${ok ? 'ok' : 'fail'}`;
       badge.textContent = ok ? 'OK' : 'FAIL';
       const ul = document.createElement('ul');
       ul.className = 'checks';
       ul.innerHTML = `
-        <li><span class="${seleccion ? 'si' : 'no'}">${seleccion ? 'OK' : 'FAIL'}</span>
-          · escucha <code>${EVT_SEL}</code></li>
-        <li><span class="${reemite ? 'si' : 'no'}">${reemite ? 'OK' : 'FAIL'}</span>
-          · reemite <code>${EVT_CARRITO}</code> al cambiar moneda</li>`;
+        <li><span class="${seleccion ? 'si' : 'no'}">${seleccion ? 'OK' : 'FAIL'}</span> · escucha <code>${EVT.seleccion}</code></li>
+        <li><span class="${reemite ? 'si' : 'no'}">${reemite ? 'OK' : 'FAIL'}</span> · reemite <code>${EVT.carrito}</code> al cambiar moneda</li>`;
       el.appendChild(ul);
-      if (extra) {
-        const p = document.createElement('p');
-        p.style.cssText = 'margin:.55rem 0 0;font-size:.9em;opacity:.9';
-        p.textContent = extra;
-        el.appendChild(p);
-      }
     }
 
-    function esperar(ms) {
-      return new Promise((r) => setTimeout(r, ms));
-    }
-
-    /** Cada variante define ucjc-compra: se prueba en un iframe aislado. */
-    function probarReemitirCarrito(url) {
+    function probarReemitir(url) {
       return new Promise((resolve) => {
         const iframe = document.createElement('iframe');
         document.body.appendChild(iframe);
         const doc = iframe.contentDocument;
         const win = iframe.contentWindow;
-        const html = `<!doctype html><html><body>
-          <div id="host"></div>
+        const html = `<!doctype html><html><body><div id="h"></div>
           <script type="module">
-            const EVT_ADD = ${JSON.stringify(EVT_ADD)};
-            const EVT_MONEDA = ${JSON.stringify(EVT_MONEDA)};
-            const EVT_CARRITO = ${JSON.stringify(EVT_CARRITO)};
-            const url = ${JSON.stringify(url)};
-            let n = 0;
-            window.addEventListener(EVT_CARRITO, () => { n += 1; });
+            const ADD=${JSON.stringify(EVT.anadir)}, MON=${JSON.stringify(EVT.moneda)}, CAR=${JSON.stringify(EVT.carrito)};
+            let n=0; window.addEventListener(CAR,()=>{n++;});
             try {
-              await import(url);
+              await import(${JSON.stringify(url)});
               await customElements.whenDefined('ucjc-compra');
-              const el = document.createElement('ucjc-compra');
-              document.getElementById('host').appendChild(el);
-              await new Promise((r) => setTimeout(r, 80));
-              window.dispatchEvent(new CustomEvent(EVT_ADD, {
-                detail: {
-                  productoId: 'p-1',
-                  nombre: 'Camiseta UCJC',
-                  precio: 19.99,
-                  cantidad: 1,
-                  momento: new Date().toISOString(),
-                },
-              }));
-              await new Promise((r) => setTimeout(r, 80));
-              const antes = n;
-              window.dispatchEvent(new CustomEvent(EVT_MONEDA, {
-                detail: { moneda: 'USD', momento: new Date().toISOString() },
-              }));
-              await new Promise((r) => setTimeout(r, 120));
-              window.parent.postMessage({ tipo: 'reemitir', ok: n > antes, antes, despues: n }, '*');
-            } catch (err) {
-              window.parent.postMessage({ tipo: 'reemitir', ok: false, error: String(err) }, '*');
-            }
-          <\/script>
-        </body></html>`;
-
+              document.getElementById('h').appendChild(document.createElement('ucjc-compra'));
+              await new Promise(r=>setTimeout(r,80));
+              window.dispatchEvent(new CustomEvent(ADD,{detail:{productoId:'p-1',nombre:'Camiseta',precio:19.99,cantidad:1,momento:new Date().toISOString()}}));
+              await new Promise(r=>setTimeout(r,80));
+              const antes=n;
+              window.dispatchEvent(new CustomEvent(MON,{detail:{moneda:'USD',momento:new Date().toISOString()}}));
+              await new Promise(r=>setTimeout(r,120));
+              window.parent.postMessage({tipo:'re',ok:n>antes},'*');
+            } catch(e){ window.parent.postMessage({tipo:'re',ok:false},'*'); }
+          <\/script></body></html>`;
         const onMsg = (ev) => {
-          if (ev.source !== win || !ev.data || ev.data.tipo !== 'reemitir') return;
+          if (ev.source !== win || ev.data?.tipo !== 're') return;
           window.removeEventListener('message', onMsg);
           iframe.remove();
           resolve(ev.data);
         };
         window.addEventListener('message', onMsg);
-        doc.open();
-        doc.write(html);
-        doc.close();
-        setTimeout(() => {
-          window.removeEventListener('message', onMsg);
-          iframe.remove();
-          resolve({ ok: false, error: 'timeout' });
-        }, 12000);
+        doc.open(); doc.write(html); doc.close();
+        setTimeout(() => { window.removeEventListener('message', onMsg); iframe.remove(); resolve({ ok: false }); }, 12000);
       });
     }
 
     const cards = COMPRAS.map(tarjeta);
     const resultados = [];
-
     for (let i = 0; i < COMPRAS.length; i++) {
       const v = COMPRAS[i];
       const el = cards[i];
-      try {
-        const res = await fetch(v.url, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const codigo = await res.text();
-        const seleccion = codigo.includes(EVT_SEL);
-        const runtime = await probarReemitirCarrito(v.url);
-        const reemite = Boolean(runtime.ok);
-        const ok = seleccion && reemite;
-        resultados.push({ parte: v.parte, ok, seleccion, reemite });
-        marcar(
-          el,
-          ok,
-          seleccion,
-          reemite,
-          runtime.error ? `Runtime: ${runtime.error}` : '',
-        );
-      } catch (err) {
-        resultados.push({ parte: v.parte, ok: false, seleccion: false, reemite: false });
-        marcar(el, false, false, false, `No se pudo probar: ${err.message}`);
-      }
-      await esperar(30);
+      const codigo = await (await fetch(v.url, { cache: 'no-store' })).text();
+      const seleccion = codigo.includes(EVT.seleccion);
+      const reemite = Boolean((await probarReemitir(v.url)).ok);
+      const ok = seleccion && reemite;
+      resultados.push({ letra: v.letra, ok });
+      marcar(el, ok, seleccion, reemite);
     }
-
-    const a = resultados.find((r) => r.parte === 'A');
-    const b = resultados.find((r) => r.parte === 'B');
-    const c = resultados.find((r) => r.parte === 'C');
-
+    const a = resultados.find((r) => r.letra === 'A')?.ok;
+    const b = resultados.find((r) => r.letra === 'B')?.ok;
+    const c = resultados.find((r) => r.letra === 'C')?.ok;
     veredicto.hidden = false;
-    if (a?.ok && !b?.ok && !c?.ok) {
-      veredicto.className = 'veredicto fail';
-      veredicto.innerHTML =
-        '<strong>FAIL · Parte B y Parte C</strong> (mismo criterio que A). ' +
-        'B no reemite el carrito al cambiar moneda. ' +
-        'C no escucha la selección' +
-        (c?.reemite === false ? ' (tampoco reemite el carrito)' : '') +
-        '.';
-    } else if (a?.ok && b?.ok && c?.ok) {
-      veredicto.className = 'veredicto ok';
-      veredicto.innerHTML =
-        '<strong>OK · A, B y C cumplen el mismo criterio.</strong> Actualizar tags / este test.';
-    } else {
-      veredicto.className = 'veredicto fail';
-      veredicto.innerHTML =
-        `<strong>Resultado:</strong> A=${a?.ok ? 'OK' : 'FAIL'} · B=${b?.ok ? 'OK' : 'FAIL'} · C=${c?.ok ? 'OK' : 'FAIL'}`;
-    }
+    veredicto.innerHTML = a && !b && !c
+      ? '<strong>FAIL · Parte B y Parte C</strong> (mismo criterio que A).'
+      : `<strong>Resultado:</strong> A=${a ? 'OK' : 'FAIL'} · B=${b ? 'OK' : 'FAIL'} · C=${c ? 'OK' : 'FAIL'}`;
   </script>
 </body>
 </html>

@@ -1,23 +1,26 @@
 # Scripts del shell
 
+Catálogo compartido: [`variantes-catalogo.mjs`](variantes-catalogo.mjs).
+
 | Script | Qué hace |
 | --- | --- |
-| [`test-campus.mjs`](test-campus.mjs) | Prueba `emitir`, `escuchar`, `leerTokens` y `adoptar` sin navegador. |
-| [`test-contratos-pages.mjs`](test-contratos-pages.mjs) | Baja cada `remote.js` HTTPS y comprueba nombres de eventos firmados (emite/escucha). |
-| [`test-compra-c-seleccion.mjs`](test-compra-c-seleccion.mjs) | **Demo de aula.** Mismo criterio A/B/C (selección + reemitir carrito). A OK · **B FAIL** · **C FAIL**. Exit 1. |
-| [`radiografia.mjs`](radiografia.mjs) | Cuenta colores a mano, `--ucjc-*`, `!important`, listeners y tests en los clones de alumnos. |
+| [`test-todas-variantes.mjs`](test-todas-variantes.mjs) | **Batería completa** Identidad/Descubrimiento/Compra/Datos A/B/C. Exit 1 si fallan Compra B/C o Datos A. |
+| [`test-compra-c-seleccion.mjs`](test-compra-c-seleccion.mjs) | Solo Compra A/B/C (mismo criterio: selección + reemitir carrito). |
+| [`test-contratos-pages.mjs`](test-contratos-pages.mjs) | Nombres emite/escucha en cada `remote.js` HTTPS. |
+| [`test-campus.mjs`](test-campus.mjs) | Prueba `emitir`, `escuchar`, `leerTokens` y `adoptar`. |
+| [`radiografia.mjs`](radiografia.mjs) | Radiografía CSS/JS de clones de alumnos. |
 
-## Demo publicada (alumnos)
+## Publicado en GitHub Pages
 
-Abrir en el navegador:
-
-https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-compra-c.html
-
-Fuente: [`../aula/test-compra-c.html`](../aula/test-compra-c.html).
+| Página | URL |
+| --- | --- |
+| **Todas las variantes** | https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-todas.html |
+| Solo Compra A/B/C | https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-compra-c.html |
+| Índice aula | https://cesar-andress.github.io/tienda-ucjc-shell/aula/ |
 
 ```bash
-node scripts/test-campus.mjs
+node scripts/test-todas-variantes.mjs
+node scripts/test-compra-c-seleccion.mjs
 node scripts/test-contratos-pages.mjs
-node scripts/test-compra-c-seleccion.mjs   # debe fallar: Parte B y Parte C
-ALUMNOS=/home/cesar/tienda-ucjc/alumnos node scripts/radiografia.mjs
+node scripts/test-campus.mjs
 ```

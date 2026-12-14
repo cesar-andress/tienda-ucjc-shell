@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Test todas las variantes A/B/C · Tienda UCJC</title>
+  <style>
+    :root {
+      --ink: #1a242c;
+      --ok: #1b6b3a;
+      --fail: #9b1c1c;
+      --line: #d9d2c5;
+      --muted: #5c6570;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(160deg, #f7f4ef 0%, #e8eef1 100%);
+      min-height: 100vh;
+      padding: 1.75rem 1.1rem 3rem;
+    }
+    main { max-width: 52rem; margin: 0 auto; }
+    h1 {
+      font-size: clamp(1.45rem, 3.5vw, 2rem);
+      margin: 0 0 0.35rem;
+      letter-spacing: -0.02em;
+    }
+    .lead { margin: 0 0 1.1rem; color: var(--muted); line-height: 1.45; }
+    code {
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 0.88em;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 0.05em 0.3em;
+      border-radius: 4px;
+    }
+    .resumen {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 0 0 1.25rem;
+    }
+    .pill {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.9rem;
+    }
+    .pill b.ok { color: var(--ok); }
+    .pill b.fail { color: var(--fail); }
+    h2 {
+      font-size: 1.05rem;
+      margin: 1.35rem 0 0.55rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin: 0 0 0.55rem;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      align-items: baseline;
+    }
+    .badge {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 0.82rem;
+      flex: none;
+    }
+    .badge.ok { color: var(--ok); }
+    .badge.fail { color: var(--fail); }
+    .badge.wait { color: #888; }
+    .meta { opacity: 0.75; font-size: 0.88em; margin-top: 0.2rem; }
+    .checks {
+      margin: 0.55rem 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.9em;
+      line-height: 1.4;
+    }
+    .checks .si { color: var(--ok); font-weight: 600; }
+    .checks .no { color: var(--fail); font-weight: 600; }
+    .veredicto {
+      margin-top: 1.25rem;
+      padding: 1rem 1.1rem;
+      border-radius: 10px;
+      line-height: 1.45;
+      border: 2px solid #e8a0a0;
+      background: #fdeceb;
+      color: var(--fail);
+    }
+    .veredicto.ok {
+      border-color: #9dceb0;
+      background: #e8f6ee;
+      color: var(--ok);
+    }
+    .howto {
+      margin-top: 1.4rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    pre {
+      white-space: pre-wrap;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      color: var(--ink);
+    }
+    a { color: #0b3d4a; }
+    iframe {
+      width: 0; height: 0; border: 0;
+      position: absolute; visibility: hidden;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Test todas las variantes A / B / C</h1>
+    <p class="lead">
+      Misma batería para Identidad, Descubrimiento, Compra y Datos:
+      contratos firmados (emite / escucha).
+      En <strong>Compra</strong>, además el criterio común A=B=C:
+      selección + reemitir carrito al cambiar moneda.
+    </p>
+    <div class="resumen" id="resumen">
+      <span class="pill">Cargando…</span>
+    </div>
+    <div id="bloques"></div>
+    <div id="veredicto" class="veredicto" hidden></div>
+    <div class="howto">
+      <p><strong>Terminal</strong></p>
+      <pre>node scripts/test-todas-variantes.mjs
+node scripts/test-compra-c-seleccion.mjs
+node scripts/test-contratos-pages.mjs</pre>
+      <p>
+        Tienda:
+        <a href="../">shell</a> ·
+        Compra solo:
+        <a href="./test-compra-c.html">test-compra-c.html</a>
+      </p>
+    </div>
+  </main>
+
+  <script type="module">
+    import {
+      VARIANTES,
+      EVT,
+      CRITERIO_COMPRA,
+      informeContratos,
+    } from './variantes.js';
+
+    const bloques = document.getElementById('bloques');
+    const resumen = document.getElementById('resumen');
+    const veredicto = document.getElementById('veredicto');
+
+    const roles = ['identidad', 'descubrimiento', 'compra', 'datos'];
+    const titulo = {
+      identidad: 'Identidad',
+      descubrimiento: 'Descubrimiento',
+      compra: 'Compra',
+      datos: 'Datos',
+    };
+
+    function card(v) {
+      const el = document.createElement('div');
+      el.className = 'card';
+      el.dataset.id = v.id;
+      const fuera = v.enShell ? '' : ' · fuera del shell';
+      el.innerHTML = `
+        <div class="row">
+          <div>
+            <strong>${titulo[v.rol]} ${v.letra}</strong>
+            <div class="meta">v${v.version}${fuera}</div>
+          </div>
+          <span class="badge wait">…</span>
+        </div>`;
+      return el;
+    }
+
+    function marcar(el, ok, htmlExtra) {
+      const badge = el.querySelector('.badge');
+      badge.className = `badge ${ok ? 'ok' : 'fail'}`;
+      badge.textContent = ok ? 'OK' : 'FAIL';
+      if (htmlExtra) {
+        const wrap = document.createElement('div');
+        wrap.innerHTML = htmlExtra;
+        el.appendChild(wrap);
+      }
+    }
+
+    function probarReemitir(url) {
+      return new Promise((resolve) => {
+        const iframe = document.createElement('iframe');
+        document.body.appendChild(iframe);
+        const doc = iframe.contentDocument;
+        const win = iframe.contentWindow;
+        const html = `<!doctype html><html><body><div id="h"></div>
+          <script type="module">
+            const ADD = ${JSON.stringify(EVT.anadir)};
+            const MON = ${JSON.stringify(EVT.moneda)};
+            const CAR = ${JSON.stringify(EVT.carrito)};
+            let n = 0;
+            window.addEventListener(CAR, () => { n++; });
+            try {
+              await import(${JSON.stringify(url)});
+              await customElements.whenDefined('ucjc-compra');
+              document.getElementById('h').appendChild(document.createElement('ucjc-compra'));
+              await new Promise((r) => setTimeout(r, 80));
+              window.dispatchEvent(new CustomEvent(ADD, {
+                detail: { productoId: 'p-1', nombre: 'Camiseta', precio: 19.99, cantidad: 1, momento: new Date().toISOString() },
+              }));
+              await new Promise((r) => setTimeout(r, 80));
+              const antes = n;
+              window.dispatchEvent(new CustomEvent(MON, {
+                detail: { moneda: 'USD', momento: new Date().toISOString() },
+              }));
+              await new Promise((r) => setTimeout(r, 120));
+              window.parent.postMessage({ tipo: 're', ok: n > antes }, '*');
+            } catch (e) {
+              window.parent.postMessage({ tipo: 're', ok: false, error: String(e) }, '*');
+            }
+          <\/script></body></html>`;
+        const onMsg = (ev) => {
+          if (ev.source !== win || ev.data?.tipo !== 're') return;
+          window.removeEventListener('message', onMsg);
+          iframe.remove();
+          resolve(ev.data);
+        };
+        window.addEventListener('message', onMsg);
+        doc.open();
+        doc.write(html);
+        doc.close();
+        setTimeout(() => {
+          window.removeEventListener('message', onMsg);
+          iframe.remove();
+          resolve({ ok: false, error: 'timeout' });
+        }, 12000);
+      });
+    }
+
+    const cards = new Map();
+    for (const rol of roles) {
+      const h = document.createElement('h2');
+      h.textContent = titulo[rol];
+      if (rol === 'compra') {
+        h.textContent += ` · ${CRITERIO_COMPRA}`;
+      }
+      bloques.appendChild(h);
+      for (const v of VARIANTES.filter((x) => x.rol === rol)) {
+        const el = card(v);
+        cards.set(v.id, el);
+        bloques.appendChild(el);
+      }
+    }
+
+    const resultados = [];
+
+    for (const v of VARIANTES) {
+      const el = cards.get(v.id);
+      try {
+        const res = await fetch(v.url, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const codigo = await res.text();
+        const contratos = informeContratos(v, codigo);
+
+        let seleccion = null;
+        let reemite = null;
+        if (v.rol === 'compra') {
+          seleccion = codigo.includes(EVT.seleccion);
+          const rt = await probarReemitir(v.url);
+          reemite = Boolean(rt.ok);
+        }
+
+        const ok =
+          contratos.ok &&
+          (v.rol !== 'compra' || (seleccion && reemite));
+
+        const items = [];
+        items.push(
+          `<li><span class="${contratos.ok ? 'si' : 'no'}">${contratos.ok ? 'OK' : 'FAIL'}</span> · contratos emite/escucha</li>`,
+        );
+        if (!contratos.ok) {
+          for (const e of contratos.faltaEmite) {
+            items.push(`<li><span class="no">·</span> no emite <code>${e}</code></li>`);
+          }
+          for (const e of contratos.faltaEscucha) {
+            items.push(`<li><span class="no">·</span> no escucha <code>${e}</code></li>`);
+          }
+        }
+        if (v.rol === 'compra') {
+          items.push(
+            `<li><span class="${seleccion ? 'si' : 'no'}">${seleccion ? 'OK' : 'FAIL'}</span> · escucha <code>${EVT.seleccion}</code></li>`,
+          );
+          items.push(
+            `<li><span class="${reemite ? 'si' : 'no'}">${reemite ? 'OK' : 'FAIL'}</span> · reemite <code>${EVT.carrito}</code> al cambiar moneda</li>`,
+          );
+        }
+
+        marcar(el, ok, `<ul class="checks">${items.join('')}</ul>`);
+        resultados.push({ id: v.id, ok, rol: v.rol, letra: v.letra });
+      } catch (err) {
+        marcar(
+          el,
+          false,
+          `<ul class="checks"><li><span class="no">FAIL</span> · ${err.message}</li></ul>`,
+        );
+        resultados.push({ id: v.id, ok: false, rol: v.rol, letra: v.letra });
+      }
+    }
+
+    const okN = resultados.filter((r) => r.ok).length;
+    const fail = resultados.filter((r) => !r.ok);
+    resumen.innerHTML = `
+      <span class="pill"><b class="ok">${okN}</b> OK</span>
+      <span class="pill"><b class="fail">${fail.length}</b> FAIL</span>
+      <span class="pill">${VARIANTES.length} variantes</span>`;
+
+    veredicto.hidden = false;
+    if (fail.length) {
+      veredicto.className = 'veredicto';
+      veredicto.innerHTML =
+        '<strong>FAIL · ' +
+        fail.map((f) => f.id).join(', ') +
+        '</strong>. ' +
+        'Compra B/C y Datos A son fallos esperados hoy.';
+    } else {
+      veredicto.className = 'veredicto ok';
+      veredicto.innerHTML = '<strong>OK · todas las variantes cumplen.</strong>';
+    }
+  </script>
+</body>
+</html>
