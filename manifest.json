@@ -50,8 +50,8 @@
       "defecto": "b",
       "variantes": {
         "a": {
-          "version": "0.3.0",
-          "url": "https://hansjeffas.github.io/tienda-ucjc-datos/v0.3.0/remote.js"
+          "version": "0.4.0",
+          "url": "https://hansjeffas.github.io/tienda-ucjc-datos/v0.4.0/remote.js"
         },
         "b": {
           "version": "0.6.0",
