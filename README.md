@@ -12,11 +12,13 @@ Probadlo en el navegador (GitHub Pages):
 
 **https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-compra-c.html**
 
+**Criterio común (A = B = C):** (1) escuchar `seleccion-cambiada@1` · (2) reemitir `carrito-cambiado@1` al cambiar moneda.
+
 | Parte | Variante | Resultado hoy |
 | --- | --- | --- |
-| **A** | Compra A `0.3.1` | **OK** — escucha selección · reemite `carrito-cambiado@1` al cambiar moneda |
-| **B** | Compra B `0.4.1` | **FAIL** — pinta al cambiar moneda, **no** reemite el carrito |
-| **C** | Compra C `0.4.15` | **FAIL** — **no** escucha `seleccion-cambiada@1` |
+| **A** | Compra A `0.3.1` | **OK** — cumple (1) y (2) |
+| **B** | Compra B `0.4.1` | **FAIL** — falla (2): pinta al cambiar moneda, no reemite el carrito |
+| **C** | Compra C `0.4.15` | **FAIL** — falla (1): no escucha selección (tampoco (2)) |
 
 Misma prueba en terminal (sale con código **1** mientras B o C fallen):
 

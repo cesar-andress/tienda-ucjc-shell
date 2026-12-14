@@ -56,6 +56,16 @@
     .badge.ok { color: var(--ok); }
     .badge.fail { color: var(--fail); }
     .badge.wait { color: #666; }
+    .checks {
+      margin: 0.7rem 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.92em;
+      line-height: 1.45;
+    }
+    .checks li { margin: 0.2rem 0; }
+    .checks .si { color: var(--ok); font-weight: 600; }
+    .checks .no { color: var(--fail); font-weight: 600; }
     .veredicto {
       margin-top: 1.1rem;
       padding: 1rem 1.1rem;
@@ -100,8 +110,10 @@
   <main>
     <h1>Test Compra A / B / C</h1>
     <p class="lead">
-      Tres partes. <strong>A</strong> debe pasar.
-      <strong>B</strong> y <strong>C</strong> fallan hoy (tags en el shell).
+      <strong>Mismo criterio</strong> en las tres partes:
+      (1) escuchar <code>seleccion-cambiada@1</code>
+      · (2) reemitir <code>carrito-cambiado@1</code> al cambiar la moneda.
+      Hoy A pasa; B y C fallan.
     </p>
 
     <div id="lista"></div>
@@ -112,6 +124,8 @@
       <pre>node scripts/test-compra-c-seleccion.mjs</pre>
       <p>
         Tienda:
+        <a href="../?compra=a">/?compra=a</a>
+        ·
         <a href="../?compra=b">/?compra=b</a>
         ·
         <a href="../?compra=c">/?compra=c</a>
@@ -124,6 +138,8 @@
     const EVT_ADD = 'ucjc:descubrimiento:anadir-al-carrito@1';
     const EVT_MONEDA = 'ucjc:descubrimiento:moneda-cambiada@1';
     const EVT_CARRITO = 'ucjc:compra:carrito-cambiado@1';
+    const CRITERIO =
+      '1) escucha seleccion-cambiada@1 · 2) reemite carrito-cambiado@1 al cambiar moneda';
 
     const COMPRAS = [
       {
@@ -131,21 +147,18 @@
         id: 'Compra A',
         version: '0.3.1',
         url: 'https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.3.1/remote.js',
-        criterio: 'Escucha selección · reemite carrito al cambiar moneda',
       },
       {
         parte: 'B',
         id: 'Compra B',
         version: '0.4.1',
         url: 'https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.4.1/remote.js',
-        criterio: 'Debe reemitir carrito-cambiado@1 al cambiar moneda',
       },
       {
         parte: 'C',
         id: 'Compra C',
         version: '0.4.15',
         url: 'https://dani84mol.github.io/tienda-ucjc-compra/v0.4.15/remote.js',
-        criterio: 'Debe escuchar seleccion-cambiada@1',
       },
     ];
 
@@ -160,7 +173,7 @@
           <div>
             <strong>Parte ${v.parte} · ${v.id}</strong>
             <div style="opacity:.75;font-size:.9em;margin-top:.25rem">v${v.version}</div>
-            <div style="opacity:.8;font-size:.9em;margin-top:.35rem">${v.criterio}</div>
+            <div style="opacity:.8;font-size:.9em;margin-top:.35rem">${CRITERIO}</div>
           </div>
           <span class="badge wait">…</span>
         </div>`;
@@ -168,14 +181,24 @@
       return el;
     }
 
-    function marcar(el, ok, detalle) {
+    function marcar(el, ok, seleccion, reemite, extra) {
       const badge = el.querySelector('.badge');
       badge.className = `badge ${ok ? 'ok' : 'fail'}`;
       badge.textContent = ok ? 'OK' : 'FAIL';
-      const p = document.createElement('p');
-      p.style.cssText = 'margin:.65rem 0 0;font-size:.92em;opacity:.92;line-height:1.4';
-      p.textContent = detalle;
-      el.appendChild(p);
+      const ul = document.createElement('ul');
+      ul.className = 'checks';
+      ul.innerHTML = `
+        <li><span class="${seleccion ? 'si' : 'no'}">${seleccion ? 'OK' : 'FAIL'}</span>
+          · escucha <code>${EVT_SEL}</code></li>
+        <li><span class="${reemite ? 'si' : 'no'}">${reemite ? 'OK' : 'FAIL'}</span>
+          · reemite <code>${EVT_CARRITO}</code> al cambiar moneda</li>`;
+      el.appendChild(ul);
+      if (extra) {
+        const p = document.createElement('p');
+        p.style.cssText = 'margin:.55rem 0 0;font-size:.9em;opacity:.9';
+        p.textContent = extra;
+        el.appendChild(p);
+      }
     }
 
     function esperar(ms) {
@@ -254,71 +277,46 @@
         const res = await fetch(v.url, { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const codigo = await res.text();
-        const escuchaSel = codigo.includes(EVT_SEL);
-
-        if (v.parte === 'C') {
-          const ok = escuchaSel;
-          resultados.push({ parte: 'C', ok });
-          marcar(
-            el,
-            ok,
-            ok
-              ? `Declara ${EVT_SEL}`
-              : `No declara ${EVT_SEL} en remote.js`,
-          );
-          continue;
-        }
-
+        const seleccion = codigo.includes(EVT_SEL);
         const runtime = await probarReemitirCarrito(v.url);
-        if (v.parte === 'A') {
-          const ok = escuchaSel && runtime.ok;
-          resultados.push({ parte: 'A', ok });
-          marcar(
-            el,
-            ok,
-            ok
-              ? `Escucha selección · al cambiar a USD reemite ${EVT_CARRITO}`
-              : `Control positivo roto (seleccion=${escuchaSel}, reemitir=${runtime.ok}${runtime.error ? `, ${runtime.error}` : ''})`,
-          );
-        } else {
-          // Parte B: debe FALLAR si no reemite.
-          const ok = escuchaSel && runtime.ok;
-          resultados.push({ parte: 'B', ok });
-          marcar(
-            el,
-            ok,
-            ok
-              ? `Ya reemite ${EVT_CARRITO} al cambiar moneda`
-              : `FAIL: pinta en ${EVT_MONEDA} pero no vuelve a mandar ${EVT_CARRITO}` +
-                (runtime.error ? ` (${runtime.error})` : ''),
-          );
-        }
+        const reemite = Boolean(runtime.ok);
+        const ok = seleccion && reemite;
+        resultados.push({ parte: v.parte, ok, seleccion, reemite });
+        marcar(
+          el,
+          ok,
+          seleccion,
+          reemite,
+          runtime.error ? `Runtime: ${runtime.error}` : '',
+        );
       } catch (err) {
-        resultados.push({ parte: v.parte, ok: false });
-        marcar(el, false, `No se pudo probar: ${err.message}`);
+        resultados.push({ parte: v.parte, ok: false, seleccion: false, reemite: false });
+        marcar(el, false, false, false, `No se pudo probar: ${err.message}`);
       }
       await esperar(30);
     }
 
-    const a = resultados.find((r) => r.parte === 'A')?.ok;
-    const b = resultados.find((r) => r.parte === 'B')?.ok;
-    const c = resultados.find((r) => r.parte === 'C')?.ok;
+    const a = resultados.find((r) => r.parte === 'A');
+    const b = resultados.find((r) => r.parte === 'B');
+    const c = resultados.find((r) => r.parte === 'C');
 
     veredicto.hidden = false;
-    if (a && !b && !c) {
+    if (a?.ok && !b?.ok && !c?.ok) {
       veredicto.className = 'veredicto fail';
       veredicto.innerHTML =
-        '<strong>FAIL · Parte B y Parte C.</strong> ' +
-        'Compra B no reanuncia el carrito al cambiar la moneda. ' +
-        'Compra C no escucha la selección.';
-    } else if (a && b && c) {
+        '<strong>FAIL · Parte B y Parte C</strong> (mismo criterio que A). ' +
+        'B no reemite el carrito al cambiar moneda. ' +
+        'C no escucha la selección' +
+        (c?.reemite === false ? ' (tampoco reemite el carrito)' : '') +
+        '.';
+    } else if (a?.ok && b?.ok && c?.ok) {
       veredicto.className = 'veredicto ok';
       veredicto.innerHTML =
-        '<strong>OK · B y C ya cumplen.</strong> Actualizar tags / este test.';
+        '<strong>OK · A, B y C cumplen el mismo criterio.</strong> Actualizar tags / este test.';
     } else {
       veredicto.className = 'veredicto fail';
       veredicto.innerHTML =
-        `<strong>Resultado:</strong> A=${a ? 'OK' : 'FAIL'} · B=${b ? 'OK' : 'FAIL'} · C=${c ? 'OK' : 'FAIL'}`;
+        `<strong>Resultado:</strong> A=${a?.ok ? 'OK' : 'FAIL'} · B=${b?.ok ? 'OK' : 'FAIL'} · C=${c?.ok ? 'OK' : 'FAIL'}`;
     }
   </script>
 </body>

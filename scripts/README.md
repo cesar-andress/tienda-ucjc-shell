@@ -4,7 +4,7 @@
 | --- | --- |
 | [`test-campus.mjs`](test-campus.mjs) | Prueba `emitir`, `escuchar`, `leerTokens` y `adoptar` sin navegador. |
 | [`test-contratos-pages.mjs`](test-contratos-pages.mjs) | Baja cada `remote.js` HTTPS y comprueba nombres de eventos firmados (emite/escucha). |
-| [`test-compra-c-seleccion.mjs`](test-compra-c-seleccion.mjs) | **Demo de aula publicada.** Parte A OK · **Parte B FAIL** · **Parte C FAIL**. Exit 1. |
+| [`test-compra-c-seleccion.mjs`](test-compra-c-seleccion.mjs) | **Demo de aula.** Mismo criterio A/B/C (selección + reemitir carrito). A OK · **B FAIL** · **C FAIL**. Exit 1. |
 | [`radiografia.mjs`](radiografia.mjs) | Cuenta colores a mano, `--ucjc-*`, `!important`, listeners y tests en los clones de alumnos. |
 
 ## Demo publicada (alumnos)

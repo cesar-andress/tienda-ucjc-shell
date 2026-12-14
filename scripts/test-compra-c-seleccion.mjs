@@ -2,19 +2,19 @@
 /**
  * Demo de aula · Compra A/B/C (14/12).
  *
- *   Parte A · Compra A  → OK
- *   Parte B · Compra B  → FAIL (no reanuncia carrito al cambiar moneda)
- *   Parte C · Compra C  → FAIL (no escucha seleccion-cambiada@1)
+ * Mismo criterio para las tres partes:
+ *   1. Escucha `ucjc:descubrimiento:seleccion-cambiada@1`
+ *   2. Reemite `ucjc:compra:carrito-cambiado@1` al cambiar la moneda
+ *
+ * Hoy: A OK · B FAIL (2) · C FAIL (1; también 2)
  *
  *   node scripts/test-compra-c-seleccion.mjs
  *
- * Sale con código 1 mientras B o C fallen.
- * Página equivalente: aula/test-compra-c.html
+ * Página: aula/test-compra-c.html
  */
 import assert from 'node:assert/strict';
 
 const EVT_SELECCION = 'ucjc:descubrimiento:seleccion-cambiada@1';
-const EVT_MONEDA = 'ucjc:descubrimiento:moneda-cambiada@1';
 const EVT_CARRITO = 'ucjc:compra:carrito-cambiado@1';
 
 /** Compra A (v0.3.1): al cambiar moneda llama al método que reemite el carrito. */
@@ -46,6 +46,9 @@ const COMPRAS = [
   },
 ];
 
+const CRITERIO =
+  `1) escucha ${EVT_SELECCION} · 2) reemite ${EVT_CARRITO} al cambiar moneda`;
+
 async function bajar(url) {
   const res = await fetch(url);
   if (!res.ok) {
@@ -54,46 +57,34 @@ async function bajar(url) {
   return res.text();
 }
 
-function informeA(codigo) {
-  const seleccion = codigo.includes(EVT_SELECCION);
-  const reemite = RE_MONEDA_REEMITE.test(codigo);
-  const ok = seleccion && reemite;
-  const detalle = ok
-    ? `escucha ${EVT_SELECCION} · reemite ${EVT_CARRITO} al cambiar moneda`
-    : [
-        !seleccion ? `no escucha ${EVT_SELECCION}` : null,
-        !reemite ? `no reemite ${EVT_CARRITO} al cambiar moneda` : null,
-      ]
-        .filter(Boolean)
-        .join(' · ');
-  return { ok, detalle };
-}
-
-function informeB(codigo) {
+/** Mismo informe para A, B y C. */
+function evaluar(codigo) {
   const seleccion = codigo.includes(EVT_SELECCION);
   const soloPinta = RE_MONEDA_SOLO_PINTA.test(codigo);
-  const reemite = RE_MONEDA_REEMITE.test(codigo);
-  // Debe fallar: pinta al cambiar moneda pero no reanuncia el carrito.
-  const ok = seleccion && reemite && !soloPinta;
-  const detalle = ok
-    ? `ya reemite ${EVT_CARRITO} al cambiar moneda`
-    : `escucha ${EVT_MONEDA} y pinta, pero NO reemite ${EVT_CARRITO}`;
-  return { ok, detalle, esperadoFallar: true };
-}
+  const reemitePatron = RE_MONEDA_REEMITE.test(codigo);
+  const reemite = reemitePatron && !soloPinta;
+  const ok = seleccion && reemite;
 
-function informeC(codigo) {
-  const seleccion = codigo.includes(EVT_SELECCION);
-  return {
-    ok: seleccion,
-    detalle: seleccion
-      ? `escucha ${EVT_SELECCION}`
-      : `NO escucha ${EVT_SELECCION}`,
-    esperadoFallar: true,
-  };
+  const fallos = [];
+  if (!seleccion) fallos.push(`no escucha ${EVT_SELECCION}`);
+  if (!reemite) {
+    fallos.push(
+      soloPinta
+        ? `pinta al cambiar moneda pero NO reemite ${EVT_CARRITO}`
+        : `NO reemite ${EVT_CARRITO} al cambiar moneda`,
+    );
+  }
+
+  const detalle = ok
+    ? `escucha selección · reemite ${EVT_CARRITO} al cambiar moneda`
+    : fallos.join(' · ');
+
+  return { ok, seleccion, reemite, detalle };
 }
 
 async function main() {
-  console.log('test-compras-aula · Parte A / B / C\n');
+  console.log('test-compras-aula · mismo criterio A / B / C\n');
+  console.log(`Criterio: ${CRITERIO}\n`);
 
   const resultados = [];
 
@@ -107,16 +98,9 @@ async function main() {
       continue;
     }
 
-    const r =
-      v.parte === 'A'
-        ? informeA(codigo)
-        : v.parte === 'B'
-          ? informeB(codigo)
-          : informeC(codigo);
-
+    const r = evaluar(codigo);
     resultados.push({ ...v, ...r });
-    const marca = r.ok ? 'OK  ' : 'FAIL';
-    console.log(`${marca} Parte ${v.parte} · ${v.id} v${v.version}`);
+    console.log(`${r.ok ? 'OK  ' : 'FAIL'} Parte ${v.parte} · ${v.id} v${v.version}`);
     console.log(`     · ${r.detalle}`);
     console.log(`     · ${v.url}`);
   }
@@ -127,22 +111,18 @@ async function main() {
   const b = resultados.find((x) => x.parte === 'B');
   const c = resultados.find((x) => x.parte === 'C');
 
-  assert.ok(a?.ok, 'Parte A (Compra A) debería pasar: control positivo');
+  assert.ok(a?.ok, 'Parte A (Compra A) debería cumplir el criterio común');
 
   if (b?.ok && c?.ok) {
-    console.log('Compra B y C ya cumplen. Este test puede actualizarse o retirarse.');
+    console.log('Compra B y C ya cumplen el mismo criterio. Actualizar este test.');
     return;
   }
 
   if (!b?.ok) {
-    console.log(
-      'Parte B FALLA: Compra B no vuelve a anunciar el carrito al cambiar la moneda.',
-    );
+    console.log(`Parte B FALLA: ${b?.detalle || 'criterio común'}`);
   }
   if (!c?.ok) {
-    console.log(
-      'Parte C FALLA: Compra C no escucha la selección de Descubrimiento.',
-    );
+    console.log(`Parte C FALLA: ${c?.detalle || 'criterio común'}`);
   }
   console.log('Tienda: https://cesar-andress.github.io/tienda-ucjc-shell/?compra=b');
   console.log('       https://cesar-andress.github.io/tienda-ucjc-shell/?compra=c');
