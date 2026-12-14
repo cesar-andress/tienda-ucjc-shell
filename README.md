@@ -16,7 +16,8 @@ Este repositorio lo mantiene el profesor. Los equipos de alumnos **no** tienen e
 | Regla | Firmados de rol + campus en el tag HTTPS + release inmutable · contratos **`v0.2.16`** |
 | `manifest.json` | Identidad A/B · Descubrimiento A/B/C · Compra A/B/C · Datos A/B (defecto **B**) — URLs aún 09/12 |
 | Revisión 14/12 12:00 | Equipos publicaron tags nuevos (p. ej. Compra B `0.4.1`, Datos A `0.4.0`, Datos B `0.7.0`, …). Deuda `@2`/moneda cubierta en esos tags; huecos: Datos A sin emitir lista-pedidos · Compra C `0.4.15` sin listener selección |
-| Contratos | Tag **`v0.2.16`** · [`PRACTICA-FINAL.md`](https://github.com/cesar-andress/tienda-ucjc-contratos/blob/main/eventos/PRACTICA-FINAL.md) · los cinco del 09/12 están **firmados** |
+| Mesa carrito/moneda | Compra C (latest) mezcla monedas en el carrito; A/B no. Propuesta: carrito mono-moneda (`anadir-al-carrito@2` · `carrito-cambiado@2`) — **no** cambia el manifest hoy |
+| Contratos | Tag **`v0.2.16`** firmados · propuestos 14/12 en `main` del repo contratos · [`PRACTICA-FINAL.md`](https://github.com/cesar-andress/tienda-ucjc-contratos/blob/main/eventos/PRACTICA-FINAL.md) |
 | A/B multi | Query `?identidad=a\|b&descubrimiento=a\|b\|c&datos=a\|b&compra=a\|b\|c` |
 
 ### Releases enchufadas ahora
