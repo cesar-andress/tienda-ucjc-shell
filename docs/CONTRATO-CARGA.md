@@ -181,3 +181,4 @@ Las hojas A/B/C de Semana 1 son material de aula, no variantes del micro-fronten
 | 15/12 | A `0.2.34` · B `0.2.1` · C `0.4.0` | A `0.3.1` · B `0.5.0` · C `0.4.18` | A `0.3.2` · B plus `0.5.0` | B `0.7.0` (**sin A**) | Shell **`v0.3.20`** · Identidad A `0.3.2` (@2 carrito/lista) |
 | 15/12 (tarde) | A `0.2.34` · B `0.2.1` · **C `0.5.0`** | A `0.3.1` · B `0.5.0` · C `0.4.18` | A `0.3.2` · B plus **`0.6.0`** | B **`0.8.0`** (**sin A**) | Shell **`v0.3.21`** · Id B / Desc C / Datos B con `@2` (Juan Pedro) |
 | 15/12 (noche) | = | = | = | = | Shell **`v0.3.22`** · batería exige `@2` (no conformes previstos: Desc B, Compra A, Datos A) |
+| 15/12 (noche+) | = | A **`0.3.3`** · B **`0.5.1`** · C `0.4.18` | = | = | Shell **`v0.3.23`** · Compra A/B con `@2`; no conformes: Desc B, Datos A |

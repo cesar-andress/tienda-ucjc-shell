@@ -1,5 +1,5 @@
 /**
- * Catálogo único de variantes A/B/C (corte shell v0.3.22 · 15/12).
+ * Catálogo único de variantes A/B/C (corte shell v0.3.23 · 15/12 noche).
  * Usado por test-contratos-pages, test-todas-variantes y la página de aula.
  *
  * Comprueba permanencia (@1 + cinco 09/12) y contratos @2 firmados 14/12
@@ -85,7 +85,7 @@ export const ROL_AT2 = {
 };
 
 /** Variantes en shell que aún no tienen @2 (deben actualizar Pages antes del 16/12). */
-export const FALLAN_AT2_ESPERADO = ['descubrimiento-b', 'compra-a'];
+export const FALLAN_AT2_ESPERADO = ['descubrimiento-b'];
 
 /** Fuera del shell / huecos conocidos. */
 export const FALLAN_BASE_ESPERADO = ['datos-a'];
@@ -108,7 +108,6 @@ export const SITIOS = [
     nombre: 'Defecto (A·A·A·B)',
     query: '',
     piezas: { identidad: 'a', descubrimiento: 'a', compra: 'a', datos: 'b' },
-    pendienteAt2: true,
   },
   {
     id: 'sitio-16-juan-c',
@@ -266,17 +265,17 @@ export const VARIANTES = [
     id: 'compra-a',
     rol: 'compra',
     letra: 'A',
-    version: '0.3.1',
+    version: '0.3.3',
     enShell: true,
-    url: 'https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.3.1/remote.js',
+    url: 'https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.3.3/remote.js',
   },
   {
     id: 'compra-b',
     rol: 'compra',
     letra: 'B',
-    version: '0.5.0',
+    version: '0.5.1',
     enShell: true,
-    url: 'https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.5.0/remote.js',
+    url: 'https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.5.1/remote.js',
   },
   {
     id: 'compra-c',

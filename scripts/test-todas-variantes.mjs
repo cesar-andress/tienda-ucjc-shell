@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Batería completa A/B/C (shell v0.3.22 · 15/12).
+ * Batería completa A/B/C (shell v0.3.23 · 15/12).
  *
  * Por cada variante:
  *   · contratos de permanencia (emite / escucha @1)

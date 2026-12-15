@@ -43,22 +43,22 @@ Combinaciones A/B/C del shell. En cada sitio conforme se cargan las cuatro pieza
 
 Cada punto del [PDF](https://cesar-andress.github.io/tienda-ucjc-shell/aula/Fallos-Encontrados.pdf) se comprueba contra el `remote.js` pinado (estático + DOM). Veredictos: REPRODUCIDO · NO_REPRODUCIDO · MATIZ · MANUAL. Lo reproducido no implica automáticamente fallo de contrato: varios ítems son UX.
 
-## Situación actual (15/12/2026) · tag shell `v0.3.22`
+## Situación actual (15/12/2026) · tag shell `v0.3.23`
 
 | Hecho | Estado |
 | --- | --- |
-| Tag / release del shell | **`v0.3.22`** — batería exige `@2` · Id B `0.6.0` · Desc C `0.5.0` · Datos B `0.8.0` · **fuera** Datos A |
+| Tag / release del shell | **`v0.3.23`** — Compra A `0.3.3` + Compra B `0.5.1` con `@2` · **fuera** Datos A · Desc B pendiente `@2` |
 | Shell en GitHub Pages | **Activo** · push a `main` |
 | Repositorio del shell | **Público** |
 | Regla | Firmados de rol + campus en el tag HTTPS + release inmutable · contratos **`v0.2.17`** |
 | `manifest.json` | Identidad A/B · Descubrimiento A/B/C · Compra A/B/C · Datos **solo B** (defecto) |
-| Demo | Solo **Datos A** FAIL en [test-todas](https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-todas.html) |
+| Demo | No conformes previstos: Desc B + Datos A en [test-todas](https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-todas.html) |
 | Corte | Datos A `0.4.0` sin emitir `lista-pedidos-cambiada@1` → **sigue fuera** |
 | Mesa carrito/moneda | `@2` carrito/lista **firmados** (impuestos) · deadline Pages **16/12** |
 | Contratos | Tag **`v0.2.17`** · [`PRACTICA-FINAL.md`](https://github.com/cesar-andress/tienda-ucjc-contratos/blob/main/eventos/PRACTICA-FINAL.md) |
 | A/B multi | Query `?identidad=a\|b&descubrimiento=a\|b\|c&compra=a\|b\|c` (sin `datos=a`) |
 
-### Releases enchufadas ahora (`v0.3.22`)
+### Releases enchufadas ahora (`v0.3.23`)
 
 | Pieza | Variante | Versión | URL activa |
 | --- | --- | --- | --- |
@@ -67,8 +67,8 @@ Cada punto del [PDF](https://cesar-andress.github.io/tienda-ucjc-shell/aula/Fall
 | Descubrimiento | **A** (defecto) | `0.2.34` | https://dani84mol.github.io/tienda-ucjc-descubrimiento/v0.2.34/remote.js |
 | Descubrimiento | **B** | `0.2.1` | https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.2.1/remote.js |
 | Descubrimiento | **C** | `0.5.0` | https://juampee.github.io/descubrimiento-muy-mejorado/v0.5.0/remote.js |
-| Compra | **A** (defecto) | `0.3.1` | https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.3.1/remote.js |
-| Compra | **B** | `0.5.0` | https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.5.0/remote.js |
+| Compra | **A** (defecto) | `0.3.3` | https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.3.3/remote.js |
+| Compra | **B** | `0.5.1` | https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.5.1/remote.js |
 | Compra | **C** | `0.4.18` | https://dani84mol.github.io/tienda-ucjc-compra/v0.4.18/remote.js |
 | Datos | **B** (defecto, única) | `0.8.0` | https://juampee.github.io/ucjc-datos-alt2/v0.8.0/remote.js |
 
@@ -93,9 +93,10 @@ Recargar al cambiar. Cada pieza con entrada en `ab` tiene su propio conmutador a
 
 Secuencia 16/12 en shell: `?identidad=b&descubrimiento=c&compra=c&datos=b` (también con `compra=b`).
 
-### Compra y Datos en `v0.3.22`
+### Compra y Datos en `v0.3.23`
 
-Compra B/C cumplen permanencia + `@2` + criterio común. Compra A `0.3.1` y Desc B `0.2.1` **fallan `@2`** (deben actualizar Pages antes del 16/12).  
+Compra A `0.3.3`, B `0.5.1` y C `0.4.18` cumplen permanencia + `@2` + criterio común.  
+Desc B `0.2.1` **falla `@2`** (deadline Pages **16/12**).  
 Datos solo **B** `0.8.0` (lista `@1`+`@2`). Datos A sigue fuera.  
 Contratos **`v0.2.17`**. Batería publicada: [test-todas](https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-todas.html) (permanencia + `@2`).
 
@@ -161,11 +162,11 @@ Hay varias implementaciones de la misma pieza (Identidad A/B, Descubrimiento A/B
 
 Identidad A `0.3.2` escucha carrito/lista `@2`. Compra B/C OK. Datos **A** sigue fuera. Las «hojas A/B/C» de Semana 1 siguen siendo material de aula.
 
-## 4. Equipos y repositorios (15/12/2026 · `v0.3.22`)
+## 4. Equipos y repositorios (15/12/2026 · `v0.3.23`)
 
 Todos los repositorios de alumnos listados aquí son **públicos** (necesario para Pages).
 
-### Enchufados en el shell (`v0.3.22`)
+### Enchufados en el shell (`v0.3.23`)
 
 | Equipo / variante | Repositorio | Tag en shell | `remote.js` |
 | --- | --- | --- | --- |
@@ -174,8 +175,8 @@ Todos los repositorios de alumnos listados aquí son **públicos** (necesario pa
 | Descubrimiento A | https://github.com/dani84mol/tienda-ucjc-descubrimiento | `v0.2.34` | https://dani84mol.github.io/tienda-ucjc-descubrimiento/v0.2.34/remote.js |
 | Descubrimiento B | https://github.com/tienda-ucjc-compra/tienda-ucjc-descubrimiento-B | `v0.2.1` | https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.2.1/remote.js |
 | Descubrimiento C | https://github.com/Juampee/descubrimiento-muy-mejorado | `v0.5.0` | https://juampee.github.io/descubrimiento-muy-mejorado/v0.5.0/remote.js |
-| Compra A | https://github.com/tienda-ucjc-compra/tienda-ucjc-compra | `v0.3.1` | https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.3.1/remote.js |
-| Compra B | https://github.com/ucjc-ecommerce-identidad/tienda-ucjc-compra-b | `v0.5.0` | https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.5.0/remote.js |
+| Compra A | https://github.com/tienda-ucjc-compra/tienda-ucjc-compra | `v0.3.3` | https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.3.3/remote.js |
+| Compra B | https://github.com/ucjc-ecommerce-identidad/tienda-ucjc-compra-b | `v0.5.1` | https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.5.1/remote.js |
 | Compra C | https://github.com/dani84mol/tienda-ucjc-compra | `v0.4.18` | https://dani84mol.github.io/tienda-ucjc-compra/v0.4.18/remote.js |
 | Datos B | https://github.com/Juampee/ucjc-datos-alt2 | `v0.8.0` | https://juampee.github.io/ucjc-datos-alt2/v0.8.0/remote.js |
 

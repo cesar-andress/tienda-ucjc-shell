@@ -8,8 +8,8 @@
     "url": "https://dani84mol.github.io/tienda-ucjc-descubrimiento/v0.2.34/remote.js"
   },
   "compra": {
-    "version": "0.3.1",
-    "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.3.1/remote.js"
+    "version": "0.3.3",
+    "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.3.3/remote.js"
   },
   "datos": {
     "version": "0.8.0",
@@ -59,12 +59,12 @@
       "defecto": "a",
       "variantes": {
         "a": {
-          "version": "0.3.1",
-          "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.3.1/remote.js"
+          "version": "0.3.3",
+          "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.3.3/remote.js"
         },
         "b": {
-          "version": "0.5.0",
-          "url": "https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.5.0/remote.js"
+          "version": "0.5.1",
+          "url": "https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.5.1/remote.js"
         },
         "c": {
           "version": "0.4.18",

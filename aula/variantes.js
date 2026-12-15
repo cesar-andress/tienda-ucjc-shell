@@ -110,12 +110,6 @@ export const ROL_AT2 = {
     ]
   }
 };
-export const CE = {
-  "identidad": "ucjc-identidad",
-  "descubrimiento": "ucjc-descubrimiento",
-  "compra": "ucjc-compra",
-  "datos": "ucjc-pedidos"
-};
 export const SITIOS = [
   {
     "id": "sitio-defecto",
@@ -126,8 +120,7 @@ export const SITIOS = [
       "descubrimiento": "a",
       "compra": "a",
       "datos": "b"
-    },
-    "pendienteAt2": true
+    }
   },
   {
     "id": "sitio-16-juan-c",
@@ -197,7 +190,7 @@ export const SITIOS = [
     "pendienteAt2": true
   }
 ];
-export const FALLAN_AT2_ESPERADO = ["descubrimiento-b","compra-a"];
+export const FALLAN_AT2_ESPERADO = ["descubrimiento-b"];
 export const FALLAN_BASE_ESPERADO = ["datos-a"];
 export const CRITERIO_COMPRA = "1) escucha seleccion-cambiada@1 · 2) reemite carrito-cambiado@1 al cambiar moneda";
 export const VARIANTES = [
@@ -245,17 +238,17 @@ export const VARIANTES = [
     "id": "compra-a",
     "rol": "compra",
     "letra": "A",
-    "version": "0.3.1",
+    "version": "0.3.3",
     "enShell": true,
-    "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.3.1/remote.js"
+    "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.3.3/remote.js"
   },
   {
     "id": "compra-b",
     "rol": "compra",
     "letra": "B",
-    "version": "0.5.0",
+    "version": "0.5.1",
     "enShell": true,
-    "url": "https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.5.0/remote.js"
+    "url": "https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.5.1/remote.js"
   },
   {
     "id": "compra-c",
