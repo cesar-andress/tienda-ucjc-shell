@@ -53,8 +53,9 @@ async function main() {
     }
 
     console.log(
-      `${r.ok ? 'OK  ' : 'FAIL'} ${v.id} v${v.version} (${sitio}) · ${partes.join(' · ')}`,
+      `${r.ok ? 'OK  ' : 'FAIL'} ${v.id} · versión testeada v${v.version} (${sitio}) · ${partes.join(' · ')}`,
     );
+    console.log(`     · ${v.url}`);
     if (!r.ok) fallos.push(v.id);
   }
 

@@ -38,7 +38,9 @@ async function main() {
 
     const r = informeCompraExtra(codigo);
     resultados.push({ ...v, ...r });
-    console.log(`${r.ok ? 'OK  ' : 'FAIL'} Parte ${v.letra} · ${v.id} v${v.version}`);
+    console.log(
+      `${r.ok ? 'OK  ' : 'FAIL'} Parte ${v.letra} · ${v.id} · versión testeada v${v.version}`,
+    );
     console.log(`     · ${r.detalle}`);
     console.log(`     · ${v.url}`);
   }

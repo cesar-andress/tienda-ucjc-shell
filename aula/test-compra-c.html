@@ -99,21 +99,24 @@ node scripts/test-todas-variantes.mjs</pre>
     function tarjeta(v) {
       const el = document.createElement('div');
       el.className = 'card';
-      el.innerHTML = `<div class="row"><div><strong>Parte ${v.letra} · Compra ${v.letra}</strong>
-        <div style="opacity:.75;font-size:.9em;margin-top:.25rem">v${v.version}</div>
+      el.dataset.version = v.version;
+      el.innerHTML = `<div class="row"><div><strong>Parte ${v.letra} · Compra ${v.letra} · v${v.version}</strong>
+        <div style="opacity:.75;font-size:.9em;margin-top:.25rem">versión testeada <code>v${v.version}</code></div>
+        <div style="opacity:.8;font-size:.85em;margin-top:.25rem;word-break:break-all"><a href="${v.url}" target="_blank" rel="noopener">${v.url}</a></div>
         <div style="opacity:.8;font-size:.9em;margin-top:.35rem">${CRITERIO}</div></div>
         <span class="badge wait">…</span></div>`;
       lista.appendChild(el);
       return el;
     }
 
-    function marcar(el, ok, seleccion, reemite) {
+    function marcar(el, ok, seleccion, reemite, version) {
       const badge = el.querySelector('.badge');
       badge.className = `badge ${ok ? 'ok' : 'fail'}`;
-      badge.textContent = ok ? 'OK' : 'FAIL';
+      badge.textContent = `${ok ? 'OK' : 'FAIL'} · v${version}`;
       const ul = document.createElement('ul');
       ul.className = 'checks';
       ul.innerHTML = `
+        <li>versión testeada · <code>v${version}</code></li>
         <li><span class="${seleccion ? 'si' : 'no'}">${seleccion ? 'OK' : 'FAIL'}</span> · escucha <code>${EVT.seleccion}</code></li>
         <li><span class="${reemite ? 'si' : 'no'}">${reemite ? 'OK' : 'FAIL'}</span> · reemite <code>${EVT.carrito}</code> al cambiar moneda</li>`;
       el.appendChild(ul);
@@ -164,7 +167,7 @@ node scripts/test-todas-variantes.mjs</pre>
       const reemite = Boolean((await probarReemitir(v.url)).ok);
       const ok = seleccion && reemite;
       resultados.push({ letra: v.letra, ok });
-      marcar(el, ok, seleccion, reemite);
+      marcar(el, ok, seleccion, reemite, v.version);
     }
     const a = resultados.find((r) => r.letra === 'A')?.ok;
     const b = resultados.find((r) => r.letra === 'B')?.ok;

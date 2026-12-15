@@ -65,8 +65,9 @@ async function main() {
 
     const sitio = v.enShell ? 'shell' : 'FUERA';
     console.log(
-      `${r.ok ? 'OK  ' : 'FAIL'} ${v.id} (${v.rol} ${v.letra}) v${v.version} · ${sitio}`,
+      `${r.ok ? 'OK  ' : 'FAIL'} ${v.id} (${v.rol} ${v.letra}) · versión testeada v${v.version} · ${sitio}`,
     );
+    console.log(`     · ${v.url}`);
     console.log(`     · ${partes.join(' · ')}`);
     filas.push({ ...v, ok: r.ok, ...r, detalle: partes.join(' · ') });
   }

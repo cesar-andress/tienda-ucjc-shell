@@ -80,7 +80,8 @@
     .badge.ok { color: var(--ok); }
     .badge.fail { color: var(--fail); }
     .badge.wait { color: #888; }
-    .meta { opacity: 0.75; font-size: 0.88em; margin-top: 0.2rem; }
+    .meta { opacity: 0.75; font-size: 0.88em; margin-top: 0.2rem; word-break: break-all; }
+    .meta a { color: #0b3d4a; }
     .checks {
       margin: 0.55rem 0 0;
       padding: 0;
@@ -179,22 +180,24 @@ node scripts/test-contratos-pages.mjs</pre>
       const el = document.createElement('div');
       el.className = 'card';
       el.dataset.id = v.id;
+      el.dataset.version = v.version;
       const fuera = v.enShell ? '' : ' · fuera del shell';
       el.innerHTML = `
         <div class="row">
           <div>
-            <strong>${titulo[v.rol]} ${v.letra}</strong>
-            <div class="meta">v${v.version}${fuera}</div>
+            <strong>${titulo[v.rol]} ${v.letra} · v${v.version}</strong>
+            <div class="meta">versión testeada <code>v${v.version}</code>${fuera}</div>
+            <div class="meta"><a href="${v.url}" target="_blank" rel="noopener">${v.url}</a></div>
           </div>
           <span class="badge wait">…</span>
         </div>`;
       return el;
     }
 
-    function marcar(el, ok, htmlExtra) {
+    function marcar(el, ok, htmlExtra, version) {
       const badge = el.querySelector('.badge');
       badge.className = `badge ${ok ? 'ok' : 'fail'}`;
-      badge.textContent = ok ? 'OK' : 'FAIL';
+      badge.textContent = `${ok ? 'OK' : 'FAIL'} · v${version}`;
       if (htmlExtra) {
         const wrap = document.createElement('div');
         wrap.innerHTML = htmlExtra;
@@ -293,6 +296,9 @@ node scripts/test-contratos-pages.mjs</pre>
 
         const items = [];
         items.push(
+          `<li>versión testeada · <code>v${v.version}</code></li>`,
+        );
+        items.push(
           `<li><span class="${contratos.ok ? 'si' : 'no'}">${contratos.ok ? 'OK' : 'FAIL'}</span> · permanencia emite/escucha</li>`,
         );
         if (!contratos.ok) {
@@ -320,15 +326,16 @@ node scripts/test-contratos-pages.mjs</pre>
           );
         }
 
-        marcar(el, ok, `<ul class="checks">${items.join('')}</ul>`);
-        resultados.push({ id: v.id, ok, rol: v.rol, letra: v.letra });
+        marcar(el, ok, `<ul class="checks">${items.join('')}</ul>`, v.version);
+        resultados.push({ id: v.id, ok, rol: v.rol, letra: v.letra, version: v.version });
       } catch (err) {
         marcar(
           el,
           false,
-          `<ul class="checks"><li><span class="no">FAIL</span> · ${err.message}</li></ul>`,
+          `<ul class="checks"><li>versión testeada · <code>v${v.version}</code></li><li><span class="no">FAIL</span> · ${err.message}</li></ul>`,
+          v.version,
         );
-        resultados.push({ id: v.id, ok: false, rol: v.rol, letra: v.letra });
+        resultados.push({ id: v.id, ok: false, rol: v.rol, letra: v.letra, version: v.version });
       }
     }
 

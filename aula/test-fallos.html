@@ -229,14 +229,19 @@ node scripts/test-todas-variantes.mjs</pre>
       });
     }
 
-    function card(titulo, meta) {
+    function card(titulo, version, url) {
       const el = document.createElement('div');
       el.className = 'card';
+      el.dataset.version = version || '';
+      const metaUrl = url
+        ? `<div class="meta"><a href="${url}" target="_blank" rel="noopener">${url}</a></div>`
+        : '';
       el.innerHTML = `
         <div class="row">
           <div>
-            <strong>${titulo}</strong>
-            <div class="meta">${meta}</div>
+            <strong>${titulo}${version ? ` · v${version}` : ''}</strong>
+            <div class="meta">${version ? `versión testeada <code>v${version}</code>` : 'manual'}</div>
+            ${metaUrl}
           </div>
           <span class="badge wait">…</span>
         </div>
@@ -247,8 +252,9 @@ node scripts/test-todas-variantes.mjs</pre>
 
     function pintar(el, veredicto, afirmacion, evidencia) {
       const badge = el.querySelector('.badge');
+      const ver = el.dataset.version;
       badge.className = `badge ${veredicto}`;
-      badge.textContent = veredicto;
+      badge.textContent = ver ? `${veredicto} · v${ver}` : veredicto;
       el.querySelector('.afirmacion').textContent = afirmacion;
       el.querySelector('.evidencia').textContent = evidencia;
     }
@@ -268,7 +274,7 @@ node scripts/test-todas-variantes.mjs</pre>
     for (const letra of ['a', 'b', 'c']) {
       const id = `descubrimiento-${letra}`;
       const v = VARIANTES.find((x) => x.id === id);
-      const el = card(`Descubrimiento ${letra.toUpperCase()} · catálogo / idioma`, `v${v.version}`);
+      const el = card(`Descubrimiento ${letra.toUpperCase()} · catálogo / idioma`, v.version, v.url);
       bloques.appendChild(el);
       const afirm =
         'A, B, C: No se envía la traducción del catálogo; la información solo llega en español.';
@@ -334,7 +340,7 @@ node scripts/test-todas-variantes.mjs</pre>
     // Desc B checkout duplicados
     {
       const v = VARIANTES.find((x) => x.id === 'descubrimiento-b');
-      const el = card('Descubrimiento B · añadir durante checkout', `v${v.version}`);
+      const el = card('Descubrimiento B · añadir durante checkout', v.version, v.url);
       bloques.appendChild(el);
       const afirm =
         'B: Al recibir checkout-iniciado@1, el sistema permite añadir productos duplicados en lugar de evitarlo.';
@@ -394,7 +400,8 @@ node scripts/test-todas-variantes.mjs</pre>
 
     // Desc B responsive
     {
-      const el = card('Descubrimiento B · responsive ficha', 'v0.2.1');
+      const vb = VARIANTES.find((x) => x.id === 'descubrimiento-b');
+      const el = card('Descubrimiento B · responsive ficha', vb?.version, vb?.url);
       bloques.appendChild(el);
       pintar(
         el,
@@ -409,7 +416,7 @@ node scripts/test-todas-variantes.mjs</pre>
     seccion('Datos');
     {
       const v = VARIANTES.find((x) => x.id === 'datos-b');
-      const el = card('Datos B · filtro por sesión', `v${v.version}`);
+      const el = card('Datos B · filtro por sesión', v.version, v.url);
       bloques.appendChild(el);
       const afirm = 'B: Los pedidos no se filtran según la sesión del usuario activo.';
 
@@ -488,7 +495,8 @@ node scripts/test-todas-variantes.mjs</pre>
     }
 
     {
-      const el = card('Datos B · F5 con sesión activa', 'v0.8.0');
+      const vb = VARIANTES.find((x) => x.id === 'datos-b');
+      const el = card('Datos B · F5 con sesión activa', vb?.version, vb?.url);
       bloques.appendChild(el);
       pintar(
         el,
@@ -503,7 +511,7 @@ node scripts/test-todas-variantes.mjs</pre>
     seccion('Compra');
     {
       const v = VARIANTES.find((x) => x.id === 'compra-a');
-      const el = card('Compra A · botón en selección', `v${v.version}`);
+      const el = card('Compra A · botón en selección', v.version, v.url);
       bloques.appendChild(el);
       const afirm =
         'A: Al activarse seleccion-cambiada@1, no aparece el botón para añadir el producto al carrito.';
@@ -552,7 +560,7 @@ node scripts/test-todas-variantes.mjs</pre>
     seccion('Identidad');
     {
       const v = VARIANTES.find((x) => x.id === 'identidad-a');
-      const el = card('Identidad A · idioma / preferencias', `v${v.version}`);
+      const el = card('Identidad A · idioma / preferencias', v.version, v.url);
       bloques.appendChild(el);
       const afirm =
         'A: Al cambiar de idioma, solo se dispara el evento, pero la interfaz no se traduce ni se guarda la preferencia.';
@@ -621,7 +629,7 @@ node scripts/test-todas-variantes.mjs</pre>
 
     {
       const v = VARIANTES.find((x) => x.id === 'identidad-a');
-      const el = card('Identidad A · últimos vistos', `v${v.version}`);
+      const el = card('Identidad A · últimos vistos', v.version, v.url);
       bloques.appendChild(el);
       const afirm =
         'A: Al cambiar de producto (seleccion-cambiada@1), no se guarda en «últimos vistos» tras cerrar sesión o recargar.';
@@ -677,7 +685,8 @@ node scripts/test-todas-variantes.mjs</pre>
     }
 
     {
-      const el = card('Identidad A · redirect a login', 'v0.3.2');
+      const vi = VARIANTES.find((x) => x.id === 'identidad-a');
+      const el = card('Identidad A · redirect a login', vi?.version, vi?.url);
       bloques.appendChild(el);
       pintar(
         el,
