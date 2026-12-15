@@ -83,9 +83,9 @@ export const VARIANTES = [
     id: 'identidad-a',
     rol: 'identidad',
     letra: 'A',
-    version: '0.3.1',
+    version: '0.3.2',
     enShell: true,
-    url: 'https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-identidad/v0.3.1/remote.js',
+    url: 'https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-identidad/v0.3.2/remote.js',
   },
   {
     id: 'identidad-b',

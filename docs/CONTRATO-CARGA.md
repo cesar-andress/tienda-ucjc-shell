@@ -177,3 +177,5 @@ Cada viernes a las 14:00 se revisan las versiones etiquetadas. El historial de `
 | 15/12 | A `0.2.34` · B `0.2.1` · C `0.4.0` | A `0.3.1` · B **`0.5.0`** · C **`0.4.18`** | = | B `0.7.0` (**sin A**) | Shell **`v0.3.19`** · Compra B/C cumplen criterio común |
 
 Las hojas A/B/C de Semana 1 son material de aula, no variantes del micro-frontend.
+
+| 15/12 | A `0.2.34` · B `0.2.1` · C `0.4.0` | A `0.3.1` · B `0.5.0` · C `0.4.18` | A `0.3.2` · B plus `0.5.0` | B `0.7.0` (**sin A**) | Shell **`v0.3.20`** · Identidad A `0.3.2` (@2 carrito/lista) |
