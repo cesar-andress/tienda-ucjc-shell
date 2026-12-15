@@ -157,9 +157,19 @@ node scripts/test-todas-variantes.mjs</pre>
     const url = (id) => VARIANTES.find((v) => v.id === id)?.url;
 
     const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+    const momento = () => new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+
+    async function esperarTexto(sr, re, maxMs = 4000) {
+      const t0 = Date.now();
+      while (Date.now() - t0 < maxMs) {
+        if (re.test(sr?.textContent || '')) return true;
+        await espera(80);
+      }
+      return false;
+    }
 
     /** Monta un remote en iframe aislado y ejecuta fn(win, doc, el). */
-    function conPieza({ remoteUrl, tag, attrs = {}, timeoutMs = 14000 }, fn) {
+    function conPieza({ remoteUrl, tag, attrs = {}, timeoutMs = 16000 }, fn) {
       return new Promise((resolve) => {
         const iframe = document.createElement('iframe');
         document.body.appendChild(iframe);
@@ -265,34 +275,38 @@ node scripts/test-todas-variantes.mjs</pre>
 
       const r = await conPieza({ remoteUrl: v.url, tag: 'ucjc-descubrimiento' }, async (win, doc, pieza) => {
         const sr = pieza.shadowRoot;
-        const antes = (sr?.textContent || '').slice(0, 800);
+        await esperarTexto(sr, /Camiseta|Sudadera|Hoodie|Cuaderno|Mochila|product/i, 5000);
+        const teniaEs = /Camiseta Técnica|Sudadera con capucha|Buscar productos|Añadir/.test(sr?.textContent || '');
         win.dispatchEvent(
           new CustomEvent(EVT.preferencias, {
-            detail: { idioma: 'en', densidad: 'comoda', momento: new Date().toISOString() },
+            detail: { idioma: 'en', densidad: 'comoda', momento: momento() },
           }),
         );
-        await espera(200);
-        const despues = (sr?.textContent || '').slice(0, 800);
-        const cambio =
-          despues !== antes &&
-          (/Search|Cart|Clothing|Hoodie|T-shirt|Add|All\b|Sports|Backpack|Mug/i.test(despues) ||
-            (!/Camiseta Técnica|Sudadera con capucha|Buscar productos|Añadir al carrito/.test(despues) &&
-              despues.length > 40));
-        // Payload del bus: forzar un add si hay botón
+        await espera(350);
+        await esperarTexto(
+          sr,
+          /Search|Hoodie|T-shirt|performance|Cart|Clothing|Add to cart|Clear filters|Backpack/i,
+          2500,
+        );
+        const txt = sr?.textContent || '';
+        const tieneEnUi =
+          /Search|Hoodie|UCJC performance|Windbreaker|Cart\b|Clothing|Add to cart|Backpack|Graduation mug/i.test(
+            txt,
+          );
         let nombreBus = null;
         const onAdd = (ev) => {
           nombreBus = ev.detail?.nombre ?? null;
         };
         win.addEventListener(EVT.anadir, onAdd);
-        const btn =
-          sr?.querySelector('[data-accion="anadir"], [data-anadir], button.btn-anadir, button[data-ir-catalogo]') ||
-          [...(sr?.querySelectorAll('button') || [])].find((b) => /añadir|add/i.test(b.textContent || ''));
-        if (btn && /añadir|add/i.test(btn.textContent || btn.getAttribute('aria-label') || '')) {
+        const btn = [...(sr?.querySelectorAll('button') || [])].find((b) =>
+          /añadir|add/i.test(`${b.textContent || ''} ${b.getAttribute('aria-label') || ''}`),
+        );
+        if (btn) {
           btn.click();
-          await espera(80);
+          await espera(100);
         }
         win.removeEventListener(EVT.anadir, onAdd);
-        return { cambioUi: Boolean(cambio), nombreBus, muestra: despues.slice(0, 120) };
+        return { tieneEnUi, teniaEs, nombreBus, muestra: txt.slice(0, 140) };
       });
 
       let veredicto;
@@ -300,16 +314,18 @@ node scripts/test-todas-variantes.mjs</pre>
       if (!r.ok) {
         veredicto = 'MATIZ';
         evidencia = `No se pudo montar: ${r.error}`;
-      } else if (r.cambioUi) {
+      } else if (r.tieneEnUi) {
         veredicto = 'MATIZ';
         evidencia =
-          'La UI del catálogo cambia al recibir preferencias-cambiadas@1 (idioma en). ' +
+          'La UI del catálogo sí cambia al recibir preferencias-cambiadas@1 (idioma en). ' +
           (r.nombreBus
             ? `El evento anadir lleva nombre «${r.nombreBus}» (catálogo ES, contrato).`
-            : 'El bus sigue usando el nombre de catálogo en español (diseño del contrato).');
+            : 'El bus usa el nombre de catálogo en español (diseño del contrato).');
       } else {
         veredicto = 'REPRODUCIDO';
-        evidencia = 'Tras preferencias idioma=en, el texto visible del catálogo no cambió de forma detectable.';
+        evidencia =
+          'Tras preferencias idioma=en no aparecen cadenas EN en el shadow. ' +
+          `teniaEs=${r.teniaEs}. Muestra: «${(r.muestra || '').slice(0, 90)}»`;
       }
       pintar(el, veredicto, afirm, evidencia);
       resultados.push({ id: `desc-${letra}-trad`, veredicto });
@@ -328,6 +344,8 @@ node scripts/test-todas-variantes.mjs</pre>
         win.addEventListener(EVT.anadir, () => {
           n++;
         });
+        const sr = pieza.shadowRoot;
+        await esperarTexto(sr, /Camiseta|Cuaderno|Mochila|Añadir/i, 5000);
         win.dispatchEvent(
           new CustomEvent(EVT.checkout, {
             detail: {
@@ -335,19 +353,25 @@ node scripts/test-todas-variantes.mjs</pre>
               totalLineas: 1,
               totalImporte: 19.99,
               moneda: 'EUR',
-              momento: new Date().toISOString(),
+              momento: momento(),
             },
           }),
         );
-        await espera(100);
-        const sr = pieza.shadowRoot;
-        const botones = [...(sr?.querySelectorAll('button[data-accion="anadir"], .btn-anadir, .btn-anadir-modal') || [])];
+        await espera(150);
+        const botones = [
+          ...(sr?.querySelectorAll('button[data-accion="anadir"], .btn-anadir, .btn-anadir-modal') || []),
+        ];
         const clicables = botones.filter((b) => !b.disabled);
-        if (clicables[0]) {
-          clicables[0].click();
-          await espera(60);
-          clicables[0].click();
-          await espera(60);
+        // Preferir producto sin talla (Cuaderno / Mochila) para que el click emita
+        const candidato =
+          clicables.find((b) => /cuaderno|mochila|taza|llavero|prod-10[5-8]/i.test(
+            `${b.dataset.id || ''} ${b.getAttribute('aria-label') || ''}`,
+          )) || clicables[0];
+        if (candidato) {
+          candidato.click();
+          await espera(80);
+          candidato.click();
+          await espera(80);
         }
         return { emits: n, botonesActivos: clicables.length, totalBotones: botones.length };
       });
@@ -491,7 +515,7 @@ node scripts/test-todas-variantes.mjs</pre>
               productoId: 'prod-101',
               nombre: 'Camiseta Técnica UCJC',
               precio: 19.99,
-              momento: new Date().toISOString(),
+              momento: momento(),
             },
           }),
         );
@@ -539,16 +563,19 @@ node scripts/test-todas-variantes.mjs</pre>
           prefDetail = ev.detail;
         });
         const sr = pieza.shadowRoot;
-        const sel = sr?.querySelector('select[name="idioma"], select#idioma, select[aria-label*="dioma" i]');
-        const selects = [...(sr?.querySelectorAll('select') || [])];
-        const idiomaSel =
-          sel || selects.find((s) => [...s.options].some((o) => o.value === 'en' || o.value === 'es'));
+        // Preferencias solo en perfil: entrar con cuenta demo
+        const demo = sr?.querySelector('[data-a="demo"]');
+        if (demo) {
+          demo.click();
+          await espera(200);
+        }
+        await esperarTexto(sr, /Preferencias|Idioma|Cerrar sesión/i, 3000);
+        const idiomaSel = sr?.querySelector('[data-pref="idioma"]');
         let guardado = null;
         if (idiomaSel) {
           idiomaSel.value = 'en';
           idiomaSel.dispatchEvent(new Event('change', { bubbles: true }));
-          idiomaSel.dispatchEvent(new Event('input', { bubbles: true }));
-          await espera(120);
+          await espera(150);
         }
         try {
           guardado = win.localStorage.getItem('ucjc-identidad:preferencias');
@@ -556,9 +583,16 @@ node scripts/test-todas-variantes.mjs</pre>
           /* ignore */
         }
         const chrome = sr?.textContent || '';
-        const sigueEs = /Iniciar sesión|Idioma|Densidad|Cerrar sesión|Preferencias/.test(chrome);
-        const hayEn = /Sign in|Language|Signed in|Preferences/.test(chrome);
-        return { prefDetail, guardado, sigueEs, hayEn, teniaSelect: Boolean(idiomaSel) };
+        const sigueEs = /Idioma|Densidad|Cerrar sesión|Preferencias|Tu cuenta/.test(chrome);
+        const hayEn = /Language|Signed in|Preferences|Sign out/.test(chrome);
+        return {
+          prefDetail,
+          guardado,
+          sigueEs,
+          hayEn,
+          teniaSelect: Boolean(idiomaSel),
+          entro: /Cerrar sesión|Tu cuenta/.test(chrome),
+        };
       });
 
       let veredicto;
@@ -572,13 +606,13 @@ node scripts/test-todas-variantes.mjs</pre>
         if (guardo && emitio && r.sigueEs && !r.hayEn) {
           veredicto = 'MATIZ';
           evidencia =
-            'Se guarda en localStorage y se emite preferencias-cambiadas@1. El chrome de Identidad sigue en español; Descubrimiento es quien traduce el catálogo al escuchar el evento.';
-        } else if (!guardo) {
+            'Se guarda en localStorage y se emite preferencias-cambiadas@1. El chrome de Identidad sigue en español; Descubrimiento traduce el catálogo al escuchar el evento.';
+        } else if (!guardo && !emitio) {
           veredicto = 'REPRODUCIDO';
-          evidencia = `No quedó idioma=en en localStorage (valor=${r.guardado}). emit=${JSON.stringify(r.prefDetail)}`;
+          evidencia = `No guardó ni emitió idioma=en (select=${r.teniaSelect}, sesión=${r.entro}, ls=${r.guardado}).`;
         } else {
           veredicto = 'MATIZ';
-          evidencia = `guardo=${guardo} emitio=${emitio} chromeES=${r.sigueEs} chromeEN=${r.hayEn}`;
+          evidencia = `guardo=${guardo} emitio=${emitio} chromeES=${r.sigueEs} chromeEN=${r.hayEn} sesión=${r.entro}`;
         }
       }
       pintar(el, veredicto, afirm, evidencia);
@@ -599,7 +633,7 @@ node scripts/test-todas-variantes.mjs</pre>
               productoId: 'prod-101',
               nombre: 'Camiseta Técnica UCJC',
               precio: 19.99,
-              momento: new Date().toISOString(),
+              momento: momento(),
             },
           }),
         );
