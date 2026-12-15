@@ -1,108 +1,81 @@
 #!/usr/bin/env node
 /**
  * Comprueba en cada remote.js HTTPS los eventos firmados (emite/escucha).
+ * Permanencia (@1) + contratos @2 (deadline Pages 16/12).
  *
  *   node scripts/test-contratos-pages.mjs
- *
- * Compra B/C y Datos A pueden fallar (huecos / fuera). Ver también:
  *   node scripts/test-todas-variantes.mjs
  *   https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-todas.html
  */
-import assert from 'node:assert/strict';
 import {
   VARIANTES,
+  FALLAN_BASE_ESPERADO,
+  FALLAN_AT2_ESPERADO,
   bajar,
-  informeContratos,
+  informeCompleto,
 } from './variantes-catalogo.mjs';
 
-function linea(v, r) {
-  const sitio = v.enShell ? (v.hueco ? 'en shell · hueco' : 'en shell') : 'FUERA';
-  if (r.ok) {
-    return `OK   ${v.id} v${v.version} (${sitio}) · ${r.bytes} bytes`;
-  }
-  const partes = [];
-  if (r.faltaEmite.length) {
-    partes.push(`no emite: ${r.faltaEmite.join(', ')}`);
-  }
-  if (r.faltaEscucha.length) {
-    partes.push(`no escucha: ${r.faltaEscucha.join(', ')}`);
-  }
-  return `FAIL ${v.id} v${v.version} (${sitio}) · ${partes.join(' · ')}`;
-}
-
 async function main() {
-  console.log('test-contratos-pages · todas las variantes A/B/C · 14/12\n');
+  console.log('test-contratos-pages · permanencia + @2 · 15/12\n');
 
   const fallos = [];
-  const fueraQueFallan = [];
 
   for (const v of VARIANTES) {
     let codigo;
     try {
       codigo = await bajar(v.url);
     } catch (err) {
-      console.log(`FAIL ${v.id} v${v.version} · no se pudo descargar: ${err.message}`);
+      console.log(`FAIL ${v.id} v${v.version} · descarga: ${err.message}`);
       fallos.push(v.id);
       continue;
     }
 
-    const r = informeContratos(v, codigo);
-    console.log(linea(v, r));
-
-    if (!r.ok) {
-      fallos.push(v.id);
-      if (!v.enShell) fueraQueFallan.push(v.id);
-      for (const e of r.faltaEmite) console.log(`     · falta emitir  ${e}`);
-      for (const e of r.faltaEscucha) console.log(`     · falta escuchar ${e}`);
+    const r = informeCompleto(v, codigo);
+    const sitio = v.enShell ? 'shell' : 'FUERA';
+    const partes = [];
+    if (!r.contratos.ok) {
+      if (r.contratos.faltaEmite.length) {
+        partes.push(`no emite: ${r.contratos.faltaEmite.join(', ')}`);
+      }
+      if (r.contratos.faltaEscucha.length) {
+        partes.push(`no escucha: ${r.contratos.faltaEscucha.join(', ')}`);
+      }
+    } else {
+      partes.push('permanencia OK');
     }
-  }
+    if (!r.at2.ok) {
+      partes.push(`falta @2: ${[...r.at2.faltaEmite, ...r.at2.faltaEscucha].join(', ')}`);
+    } else {
+      partes.push('@2 OK');
+    }
+    if (v.rol === 'compra' && !r.compra.ok) {
+      partes.push(r.compra.detalle);
+    }
 
-  console.log('');
-  if (fueraQueFallan.length) {
     console.log(
-      `Fuera del shell (fallo esperado): ${fueraQueFallan.join(', ')}`,
+      `${r.ok ? 'OK  ' : 'FAIL'} ${v.id} v${v.version} (${sitio}) · ${partes.join(' · ')}`,
     );
+    if (!r.ok) fallos.push(v.id);
   }
 
-  // En shell sin hueco estático deben pasar los nombres de evento.
-  // Compra B pasa estático y falla el criterio extra (reemitir) en test-todas.
-  const enShellEstrictos = VARIANTES.filter((v) => v.enShell && !v.hueco);
-  for (const v of enShellEstrictos) {
-    assert.ok(
-      !fallos.includes(v.id),
-      `${v.id} está en el shell y ha fallado la prueba estática`,
-    );
-  }
-
-  for (const id of ['datos-a']) {
-    assert.ok(
-      fallos.includes(id),
-      `${id} debería fallar en contratos estáticos. Si pasa, revisar tag.`,
-    );
-  }
-
-  for (const v of VARIANTES.filter((x) => x.hueco)) {
-    if (fallos.includes(v.id)) {
-      console.log(`Hueco en shell: ${v.id} v${v.version} (contratos o criterio extra).`);
-    }
-  }
-
-  const esperadosEstaticos = new Set(['datos-a']);
-  const inesperados = fallos.filter((id) => !esperadosEstaticos.has(id));
-
+  const debenFallar = [...FALLAN_BASE_ESPERADO, ...FALLAN_AT2_ESPERADO];
   console.log(
-    `\nResumen estático: ${VARIANTES.length - fallos.length} OK · ${fallos.length} FAIL`,
+    `\nResumen: ${VARIANTES.length - fallos.length} OK · ${fallos.length} FAIL`,
   );
   console.log(
-    'Criterio Compra (selección + reemitir carrito): node scripts/test-todas-variantes.mjs',
+    `FAIL esperado hasta 16/12: ${debenFallar.join(', ')} (actualizar Pages con @2)`,
   );
   console.log(
     'Página: https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-todas.html\n',
   );
 
+  const inesperados = fallos.filter((id) => !debenFallar.includes(id));
   if (inesperados.length) {
+    console.log(`FAIL inesperado: ${inesperados.join(', ')}`);
     process.exitCode = 1;
+    return;
   }
+  if (fallos.length) process.exitCode = 1;
 }
 
 main().catch((err) => {

@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
- * Batería completa A/B/C de todas las piezas (14/12).
+ * Batería completa A/B/C (shell v0.3.22 · 15/12).
  *
  * Por cada variante:
- *   · contratos firmados (emite / escucha) — mismo criterio por rol
+ *   · contratos de permanencia (emite / escucha @1)
+ *   · contratos @2 firmados 14/12 (anadir@2 · carrito@2 · lista@2)
  *   · Compra: además selección + reemitir carrito al cambiar moneda
  *
  *   node scripts/test-todas-variantes.mjs
@@ -13,13 +14,15 @@
 import {
   VARIANTES,
   CRITERIO_COMPRA,
+  FALLAN_BASE_ESPERADO,
+  FALLAN_AT2_ESPERADO,
   bajar,
-  informeContratos,
-  informeCompraExtra,
+  informeCompleto,
 } from './variantes-catalogo.mjs';
 
 async function main() {
   console.log('test-todas-variantes · Identidad / Descubrimiento / Compra / Datos\n');
+  console.log(`Permanencia (@1) + @2 (deadline Pages 16/12)`);
   console.log(`Compra (A=B=C): ${CRITERIO_COMPRA.texto}\n`);
 
   const filas = [];
@@ -34,43 +37,38 @@ async function main() {
       continue;
     }
 
-    const contratos = informeContratos(v, codigo);
-    let extra = null;
-    if (v.rol === 'compra') {
-      extra = informeCompraExtra(codigo);
-    }
-
-    const ok = contratos.ok && (extra ? extra.ok : true);
+    const r = informeCompleto(v, codigo);
     const partes = [];
-    if (v.rol === 'compra') {
-      if (!contratos.ok) {
-        if (contratos.faltaEmite.length) {
-          partes.push(`no emite: ${contratos.faltaEmite.join(', ')}`);
-        }
-        const otras = contratos.faltaEscucha.filter(
-          (e) => e !== CRITERIO_COMPRA.seleccion,
-        );
-        if (otras.length) partes.push(`no escucha: ${otras.join(', ')}`);
+
+    if (!r.contratos.ok) {
+      if (r.contratos.faltaEmite.length) {
+        partes.push(`no emite: ${r.contratos.faltaEmite.join(', ')}`);
       }
-      if (extra && !extra.ok) partes.push(extra.detalle);
-      if (ok) partes.push('contratos OK · criterio Compra OK');
-    } else if (!contratos.ok) {
-      if (contratos.faltaEmite.length) {
-        partes.push(`no emite: ${contratos.faltaEmite.join(', ')}`);
-      }
-      if (contratos.faltaEscucha.length) {
-        partes.push(`no escucha: ${contratos.faltaEscucha.join(', ')}`);
+      if (r.contratos.faltaEscucha.length) {
+        partes.push(`no escucha: ${r.contratos.faltaEscucha.join(', ')}`);
       }
     } else {
-      partes.push('contratos OK');
+      partes.push('permanencia OK');
+    }
+
+    if (!r.at2.ok) {
+      const faltan = [...r.at2.faltaEmite, ...r.at2.faltaEscucha];
+      partes.push(`falta @2: ${faltan.join(', ')}`);
+    } else {
+      partes.push('@2 OK');
+    }
+
+    if (v.rol === 'compra') {
+      if (!r.compra.ok) partes.push(r.compra.detalle);
+      else partes.push('criterio Compra OK');
     }
 
     const sitio = v.enShell ? 'shell' : 'FUERA';
     console.log(
-      `${ok ? 'OK  ' : 'FAIL'} ${v.id} (${v.rol} ${v.letra}) v${v.version} · ${sitio}`,
+      `${r.ok ? 'OK  ' : 'FAIL'} ${v.id} (${v.rol} ${v.letra}) v${v.version} · ${sitio}`,
     );
     console.log(`     · ${partes.join(' · ')}`);
-    filas.push({ ...v, ok, contratos, extra, detalle: partes.join(' · ') });
+    filas.push({ ...v, ok: r.ok, ...r, detalle: partes.join(' · ') });
   }
 
   const okN = filas.filter((f) => f.ok).length;
@@ -83,12 +81,11 @@ async function main() {
     'Página: https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-todas.html\n',
   );
 
-  // Datos A sigue fuera. Compra B/C ya cumplen en 0.5.0 / 0.4.18.
-  const debenFallar = ['datos-a'];
+  const debenFallar = [...FALLAN_BASE_ESPERADO, ...FALLAN_AT2_ESPERADO];
   const faltanFallos = debenFallar.filter((id) => !fail.some((f) => f.id === id));
   if (faltanFallos.length) {
     console.log(
-      `AVISO: se esperaba FAIL en ${faltanFallos.join(', ')} (¿ya arreglaron el tag?).`,
+      `AVISO: se esperaba FAIL en ${faltanFallos.join(', ')} (¿ya publicaron @2?).`,
     );
   }
 

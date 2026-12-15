@@ -13,12 +13,12 @@ Este repositorio lo mantiene el profesor. Los equipos de alumnos **no** tienen e
 Batería completa: Identidad A/B · Descubrimiento A/B/C · Compra A/B/C · Datos A/B.  
 Misma regla por rol (emite / escucha firmados). En Compra, además el criterio común A=B=C.
 
-| Pieza | Variantes | Resultado hoy (15/12) |
+| Pieza | Variantes | Resultado hoy (15/12 · con `@2`) |
 | --- | --- | --- |
-| Identidad | A · B | **OK** |
-| Descubrimiento | A · B · C | **OK** (A `0.2.34` · C `0.5.0` @2) |
-| Compra | A · B · C | **OK** (B `0.5.0` · C `0.4.18`) |
-| Datos | A · B | A **FAIL** (fuera) · B **OK** (`0.8.0` lista@2) |
+| Identidad | A · B | **OK** (B `0.6.0`) |
+| Descubrimiento | A · B · C | A/C **OK** · B **FAIL** (sin `@2`) |
+| Compra | A · B · C | B/C **OK** · A **FAIL** (sin `@2`) |
+| Datos | A · B | A **FAIL** (fuera) · B **OK** (`0.8.0`) |
 
 **Compra (mismo criterio A=B=C):** (1) `seleccion-cambiada@1` · (2) reemitir `carrito-cambiado@1` al cambiar moneda.  
 Solo Compra: [aula/test-compra-c.html](https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-compra-c.html) · índice [aula/](https://cesar-andress.github.io/tienda-ucjc-shell/aula/).
@@ -36,11 +36,11 @@ node scripts/test-fallos-encontrados.mjs   # PDF evaluación entre pares vs remo
 
 Cada punto del [PDF](https://cesar-andress.github.io/tienda-ucjc-shell/aula/Fallos-Encontrados.pdf) se comprueba contra el `remote.js` pinado (estático + DOM). Veredictos: REPRODUCIDO · NO_REPRODUCIDO · MATIZ · MANUAL. Lo reproducido no implica automáticamente fallo de contrato: varios ítems son UX.
 
-## Situación actual (15/12/2026) · tag shell `v0.3.21`
+## Situación actual (15/12/2026) · tag shell `v0.3.22`
 
 | Hecho | Estado |
 | --- | --- |
-| Tag / release del shell | **`v0.3.21`** — Id B `0.6.0` · Desc C `0.5.0` · Datos B `0.8.0` (@2) · **fuera** Datos A |
+| Tag / release del shell | **`v0.3.22`** — batería exige `@2` · Id B `0.6.0` · Desc C `0.5.0` · Datos B `0.8.0` · **fuera** Datos A |
 | Shell en GitHub Pages | **Activo** · push a `main` |
 | Repositorio del shell | **Público** |
 | Regla | Firmados de rol + campus en el tag HTTPS + release inmutable · contratos **`v0.2.17`** |
@@ -51,7 +51,7 @@ Cada punto del [PDF](https://cesar-andress.github.io/tienda-ucjc-shell/aula/Fall
 | Contratos | Tag **`v0.2.17`** · [`PRACTICA-FINAL.md`](https://github.com/cesar-andress/tienda-ucjc-contratos/blob/main/eventos/PRACTICA-FINAL.md) |
 | A/B multi | Query `?identidad=a\|b&descubrimiento=a\|b\|c&compra=a\|b\|c` (sin `datos=a`) |
 
-### Releases enchufadas ahora (`v0.3.21`)
+### Releases enchufadas ahora (`v0.3.22`)
 
 | Pieza | Variante | Versión | URL activa |
 | --- | --- | --- | --- |
@@ -86,11 +86,11 @@ Recargar al cambiar. Cada pieza con entrada en `ab` tiene su propio conmutador a
 
 Secuencia 16/12 en shell: `?identidad=b&descubrimiento=c&compra=c&datos=b` (también con `compra=b`).
 
-### Compra y Datos en `v0.3.21`
+### Compra y Datos en `v0.3.22`
 
-Compra A `0.3.1`, Compra B `0.5.0` y Compra C `0.4.18` cumplen el criterio común (selección + reemitir carrito).  
+Compra B/C cumplen permanencia + `@2` + criterio común. Compra A `0.3.1` y Desc B `0.2.1` **fallan `@2`** (deben actualizar Pages antes del 16/12).  
 Datos solo **B** `0.8.0` (lista `@1`+`@2`). Datos A sigue fuera.  
-Contratos **`v0.2.17`**: firmados de base + cinco del 09/12 + `@2` carrito/lista (deadline Pages 16/12).
+Contratos **`v0.2.17`**. Batería publicada: [test-todas](https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-todas.html) (permanencia + `@2`).
 
 El número del manifest es la **release** del micro-frontend. Los mensajes del bus usan el sufijo de contrato **`@1`** / **`@2`** (otro número).
 
@@ -154,11 +154,11 @@ Hay varias implementaciones de la misma pieza (Identidad A/B, Descubrimiento A/B
 
 Identidad A `0.3.2` escucha carrito/lista `@2`. Compra B/C OK. Datos **A** sigue fuera. Las «hojas A/B/C» de Semana 1 siguen siendo material de aula.
 
-## 4. Equipos y repositorios (15/12/2026 · `v0.3.21`)
+## 4. Equipos y repositorios (15/12/2026 · `v0.3.22`)
 
 Todos los repositorios de alumnos listados aquí son **públicos** (necesario para Pages).
 
-### Enchufados en el shell (`v0.3.21`)
+### Enchufados en el shell (`v0.3.22`)
 
 | Equipo / variante | Repositorio | Tag en shell | `remote.js` |
 | --- | --- | --- | --- |

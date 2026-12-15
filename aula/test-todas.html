@@ -129,10 +129,9 @@
   <main>
     <h1>Test todas las variantes A / B / C</h1>
     <p class="lead">
-      Misma batería para Identidad, Descubrimiento, Compra y Datos:
-      contratos firmados (emite / escucha).
-      En <strong>Compra</strong>, además el criterio común A=B=C:
-      selección + reemitir carrito al cambiar moneda.
+      Permanencia (@1) + contratos <code>@2</code> firmados 14/12
+      (<code>anadir@2</code> · <code>carrito@2</code> · <code>lista@2</code>, deadline Pages 16/12).
+      En <strong>Compra</strong>, además: selección + reemitir carrito al cambiar moneda.
     </p>
     <div class="resumen" id="resumen">
       <span class="pill">Cargando…</span>
@@ -158,7 +157,10 @@ node scripts/test-contratos-pages.mjs</pre>
       VARIANTES,
       EVT,
       CRITERIO_COMPRA,
+      FALLAN_AT2_ESPERADO,
+      FALLAN_BASE_ESPERADO,
       informeContratos,
+      informeAt2,
     } from './variantes.js';
 
     const bloques = document.getElementById('bloques');
@@ -274,6 +276,7 @@ node scripts/test-contratos-pages.mjs</pre>
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const codigo = await res.text();
         const contratos = informeContratos(v, codigo);
+        const at2 = informeAt2(v, codigo);
 
         let seleccion = null;
         let reemite = null;
@@ -285,11 +288,12 @@ node scripts/test-contratos-pages.mjs</pre>
 
         const ok =
           contratos.ok &&
+          at2.ok &&
           (v.rol !== 'compra' || (seleccion && reemite));
 
         const items = [];
         items.push(
-          `<li><span class="${contratos.ok ? 'si' : 'no'}">${contratos.ok ? 'OK' : 'FAIL'}</span> · contratos emite/escucha</li>`,
+          `<li><span class="${contratos.ok ? 'si' : 'no'}">${contratos.ok ? 'OK' : 'FAIL'}</span> · permanencia emite/escucha</li>`,
         );
         if (!contratos.ok) {
           for (const e of contratos.faltaEmite) {
@@ -297,6 +301,14 @@ node scripts/test-contratos-pages.mjs</pre>
           }
           for (const e of contratos.faltaEscucha) {
             items.push(`<li><span class="no">·</span> no escucha <code>${e}</code></li>`);
+          }
+        }
+        items.push(
+          `<li><span class="${at2.ok ? 'si' : 'no'}">${at2.ok ? 'OK' : 'FAIL'}</span> · contratos <code>@2</code></li>`,
+        );
+        if (!at2.ok) {
+          for (const e of [...at2.faltaEmite, ...at2.faltaEscucha]) {
+            items.push(`<li><span class="no">·</span> falta <code>${e}</code></li>`);
           }
         }
         if (v.rol === 'compra') {
@@ -322,24 +334,29 @@ node scripts/test-contratos-pages.mjs</pre>
 
     const okN = resultados.filter((r) => r.ok).length;
     const fail = resultados.filter((r) => !r.ok);
+    const esperados = new Set([...FALLAN_BASE_ESPERADO, ...FALLAN_AT2_ESPERADO]);
     resumen.innerHTML = `
       <span class="pill"><b class="ok">${okN}</b> OK</span>
       <span class="pill"><b class="fail">${fail.length}</b> FAIL</span>
       <span class="pill">${VARIANTES.length} variantes</span>`;
 
     veredicto.hidden = false;
-    if (fail.length === 1 && fail[0].id === 'datos-a') {
-      veredicto.className = 'veredicto';
-      veredicto.innerHTML =
-        '<strong>FAIL · datos-a</strong> (fuera del shell: no emite lista-pedidos). ' +
-        'El resto de variantes en el manifest cumplen.';
-    } else if (fail.length) {
-      veredicto.className = 'veredicto';
-      veredicto.innerHTML =
-        '<strong>FAIL · ' + fail.map((f) => f.id).join(', ') + '</strong>.';
-    } else {
+    const idsFail = fail.map((f) => f.id);
+    const soloEsperados =
+      fail.length && idsFail.every((id) => esperados.has(id));
+    if (!fail.length) {
       veredicto.className = 'veredicto ok';
-      veredicto.innerHTML = '<strong>OK · todas las variantes cumplen.</strong>';
+      veredicto.innerHTML = '<strong>OK · todas las variantes cumplen permanencia + @2.</strong>';
+    } else if (soloEsperados) {
+      veredicto.className = 'veredicto';
+      veredicto.innerHTML =
+        '<strong>FAIL esperado · ' +
+        idsFail.join(', ') +
+        '</strong>. Actualizar Pages con <code>@2</code> antes del 16/12. Datos A sigue fuera.';
+    } else {
+      veredicto.className = 'veredicto';
+      veredicto.innerHTML =
+        '<strong>FAIL · ' + idsFail.join(', ') + '</strong>.';
     }
   </script>
 </body>

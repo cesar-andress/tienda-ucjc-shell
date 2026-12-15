@@ -1,23 +1,29 @@
 /**
- * Catálogo único de variantes A/B/C (corte shell v0.3.21 · 15/12).
+ * Catálogo único de variantes A/B/C (corte shell v0.3.22 · 15/12).
  * Usado por test-contratos-pages, test-todas-variantes y la página de aula.
+ *
+ * Comprueba permanencia (@1 + cinco 09/12) y contratos @2 firmados 14/12
+ * (deadline Pages 16/12): anadir@2 · carrito@2 · lista@2.
  */
 
 export const EVT = {
   sesion: 'ucjc:identidad:sesion-cambiada@1',
   anadir: 'ucjc:descubrimiento:anadir-al-carrito@1',
+  anadir2: 'ucjc:descubrimiento:anadir-al-carrito@2',
   pedido1: 'ucjc:compra:pedido-confirmado@1',
   pedido2: 'ucjc:compra:pedido-confirmado@2',
   campana: 'ucjc:descubrimiento:campana-cambiada@1',
   moneda: 'ucjc:descubrimiento:moneda-cambiada@1',
   carrito: 'ucjc:compra:carrito-cambiado@1',
+  carrito2: 'ucjc:compra:carrito-cambiado@2',
   preferencias: 'ucjc:identidad:preferencias-cambiadas@1',
   seleccion: 'ucjc:descubrimiento:seleccion-cambiada@1',
   checkout: 'ucjc:compra:checkout-iniciado@1',
   lista: 'ucjc:datos:lista-pedidos-cambiada@1',
+  lista2: 'ucjc:datos:lista-pedidos-cambiada@2',
 };
 
-/** Emite / escucha obligatorios por rol (PRACTICA-FINAL). */
+/** Permanencia: emite / escucha @1 (+ pedido@2 en Compra/Datos). */
 export const ROL = {
   identidad: {
     emite: [EVT.sesion, EVT.preferencias],
@@ -54,6 +60,35 @@ export const ROL = {
     ],
   },
 };
+
+/**
+ * Contratos @2 firmados 14/12 (PRACTICA-FINAL · deadline Pages 16/12).
+ * Se exigen además de ROL para la nota completa.
+ */
+export const ROL_AT2 = {
+  identidad: {
+    emite: [],
+    escucha: [EVT.carrito2, EVT.lista2],
+  },
+  descubrimiento: {
+    emite: [EVT.anadir2],
+    escucha: [EVT.carrito2, EVT.lista2],
+  },
+  compra: {
+    emite: [EVT.carrito2],
+    escucha: [EVT.anadir2, EVT.lista2],
+  },
+  datos: {
+    emite: [EVT.lista2],
+    escucha: [EVT.carrito2],
+  },
+};
+
+/** Variantes en shell que aún no tienen @2 (deben actualizar Pages antes del 16/12). */
+export const FALLAN_AT2_ESPERADO = ['descubrimiento-b', 'compra-a'];
+
+/** Fuera del shell / huecos conocidos. */
+export const FALLAN_BASE_ESPERADO = ['datos-a'];
 
 /**
  * Reemite carrito al cambiar moneda (estático sobre remote.js minificado):
@@ -171,6 +206,25 @@ export function informeContratos(v, codigo) {
   const faltaEscucha = faltan(codigo, rol.escucha);
   const ok = faltaEmite.length === 0 && faltaEscucha.length === 0;
   return { ok, faltaEmite, faltaEscucha, bytes: codigo.length };
+}
+
+/** Contratos @2 (anadir / carrito / lista). */
+export function informeAt2(v, codigo) {
+  const rol = ROL_AT2[v.rol];
+  const faltaEmite = faltan(codigo, rol.emite);
+  const faltaEscucha = faltan(codigo, rol.escucha);
+  const ok = faltaEmite.length === 0 && faltaEscucha.length === 0;
+  return { ok, faltaEmite, faltaEscucha };
+}
+
+/** Permanencia + @2 (+ criterio Compra si aplica). */
+export function informeCompleto(v, codigo) {
+  const contratos = informeContratos(v, codigo);
+  const at2 = informeAt2(v, codigo);
+  const compra =
+    v.rol === 'compra' ? informeCompraExtra(codigo) : { ok: true, detalle: '' };
+  const ok = contratos.ok && at2.ok && compra.ok;
+  return { contratos, at2, compra, ok, bytes: codigo.length };
 }
 
 /** Criterio Compra A/B/C (estático sobre remote.js). */
