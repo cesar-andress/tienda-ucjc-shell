@@ -86,15 +86,15 @@ async function main() {
   const faltanFallos = debenFallar.filter((id) => !fail.some((f) => f.id === id));
   if (faltanFallos.length) {
     console.log(
-      `AVISO: se esperaba FAIL en ${faltanFallos.join(', ')} (¿ya publicaron @2?).`,
+      `AVISO: se esperaba no conforme en ${faltanFallos.join(', ')} (revisar tags publicados).`,
     );
   }
 
-  const inesperados = fail
+  const noPrevistos = fail
     .map((f) => f.id)
     .filter((id) => !debenFallar.includes(id));
-  if (inesperados.length) {
-    console.log(`FAIL inesperado: ${inesperados.join(', ')}`);
+  if (noPrevistos.length) {
+    console.log(`FAIL no previsto: ${noPrevistos.join(', ')}`);
     process.exitCode = 1;
     return;
   }

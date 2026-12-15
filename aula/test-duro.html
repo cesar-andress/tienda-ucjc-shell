@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Batería DURA · sitios + secuencia 16/12 · Tienda UCJC</title>
+  <title>Batería de integración · sitios + secuencia 16/12 · Tienda UCJC</title>
   <style>
     :root { --ink:#1a242c; --ok:#1b6b3a; --fail:#9b1c1c; --line:#d9d2c5; --muted:#5c6570; }
     * { box-sizing: border-box; }
@@ -38,12 +38,13 @@
 </head>
 <body>
   <main>
-    <h1>Batería DURA · sitios + secuencia 16/12</h1>
+    <h1>Batería de integración · sitios + secuencia 16/12</h1>
     <p class="lead">
-      Cada <strong>sitio</strong> es una tienda distinta (combo A/B/C).
-      Se montan las 4 piezas con su <em>versión testeada</em>, se dispara la secuencia
-      del 16/12 por el bus y se exige Opción A (1 línea · qty) + <code>lista@2</code> con <code>causa</code>.
-      Sitios con hueco <code>@2</code> (G3) deben fallar hasta que publiquen.
+      Cada sitio es una combinación A/B/C del shell.
+      Se cargan las cuatro piezas (versión testeada indicada), se ejecuta la secuencia
+      del 16/12 sobre el bus de eventos y se comprueba Opción A (una línea, cantidad agregada)
+      y <code>lista-pedidos-cambiada@2</code> con campo <code>causa</code>.
+      Los sitios con contratos <code>@2</code> pendientes se registran como no conformes.
     </p>
     <div class="resumen" id="resumen"><span class="pill">Cargando…</span></div>
     <div id="bloques"></div>
@@ -151,7 +152,7 @@ node scripts/test-todas-variantes.mjs</pre>
                 window.dispatchEvent(new CustomEvent(EVT.sesion, {
                   detail: {
                     autenticado: true,
-                    usuario: { id: 'u-duro', email: 'duro@ucjc.edu', nombre: 'Duro Test' },
+                    usuario: { id: 'u-integ', email: 'integ@ucjc.edu', nombre: 'Usuario integración' },
                     momento: momento(),
                   },
                 }));
@@ -161,7 +162,7 @@ node scripts/test-todas-variantes.mjs</pre>
               if (ses.length) ok('login · sesion-cambiada@1');
               else fail('login · no hubo sesion-cambiada@1 autenticado');
 
-              const uid = ses.at(-1)?.detail?.usuario?.id || 'u-duro';
+              const uid = ses.at(-1)?.detail?.usuario?.id || 'u-integ';
 
               // 2–3) Opción A: EUR add → USD add → 1 línea
               const anadir = (moneda, precio) => {
@@ -266,7 +267,7 @@ node scripts/test-todas-variantes.mjs</pre>
                 window.dispatchEvent(new CustomEvent(EVT.sesion, {
                   detail: {
                     autenticado: true,
-                    usuario: { id: uid, email: 'duro@ucjc.edu', nombre: 'Duro Test' },
+                    usuario: { id: uid, email: 'integ@ucjc.edu', nombre: 'Usuario integración' },
                     momento: momento(),
                   },
                 }));
@@ -399,12 +400,12 @@ node scripts/test-todas-variantes.mjs</pre>
         }
       } else {
         items.push(
-          `<li><span class="no">—</span> · secuencia 16/12 omitida (hay pieza sin permanencia/@2)</li>`,
+          `<li><span class="no">—</span> · secuencia 16/12 no ejecutada: alguna pieza no cumple permanencia o @2</li>`,
         );
       }
 
       const okLive = todosListos ? Boolean(live?.ok) : false;
-      const ok = sitio.esperaHuecoAt2 ? !todosListos : okLive;
+      const ok = sitio.pendienteAt2 ? !todosListos : okLive;
       const badge = el.querySelector('.badge');
       badge.className = `badge ${ok ? 'ok' : 'fail'}`;
       badge.textContent = ok ? 'OK' : 'FAIL';
@@ -416,9 +417,8 @@ node scripts/test-todas-variantes.mjs</pre>
       resultados.push({ id: sitio.id, ok, todosListos, okLive });
     }
 
-    // Variantes sueltas: checklist duro de presencia
     const h2 = document.createElement('h2');
-    h2.textContent = 'Variantes sueltas (permanencia + @2)';
+    h2.textContent = 'Variantes (permanencia + @2)';
     bloques.appendChild(h2);
     for (const v of VARIANTES) {
       const el = document.createElement('div');
@@ -428,7 +428,7 @@ node scripts/test-todas-variantes.mjs</pre>
       const base = informeContratos(v, codigo);
       const at2 = informeAt2(v, codigo);
       const ok = base.ok && at2.ok;
-      const esperadoFail = FALLAN_AT2_ESPERADO.includes(v.id) || v.id === 'datos-a';
+      const pendiente = FALLAN_AT2_ESPERADO.includes(v.id) || v.id === 'datos-a';
       el.innerHTML = `
         <div class="row">
           <div>
@@ -441,7 +441,7 @@ node scripts/test-todas-variantes.mjs</pre>
         <ul class="checks">
           <li><span class="${base.ok ? 'si' : 'no'}">${base.ok ? 'OK' : 'FAIL'}</span> · permanencia</li>
           <li><span class="${at2.ok ? 'si' : 'no'}">${at2.ok ? 'OK' : 'FAIL'}</span> · @2</li>
-          ${esperadoFail && !ok ? '<li>FAIL esperado hasta 16/12</li>' : ''}
+          ${pendiente && !ok ? '<li>Pendiente de contratos @2 (deadline Pages 16/12)</li>' : ''}
         </ul>`;
       bloques.appendChild(el);
     }

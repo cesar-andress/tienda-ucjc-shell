@@ -125,15 +125,14 @@
   <main>
     <h1>Fallos-Encontrados · comprobación</h1>
     <p class="lead">
-      Cada punto del PDF de evaluación entre pares se monta contra el
-      <code>remote.js</code> pinado en el shell. No es prosa: es el
-      resultado de cargar la pieza y mirar el DOM / los eventos.
+      Comprobación automática de cada afirmación del PDF de evaluación entre pares
+      frente al <code>remote.js</code> pinado en el shell (carga de la pieza, DOM y eventos).
     </p>
     <p class="leyenda">
-      <b style="color:var(--fail)">REPRODUCIDO</b> = la pareja acertó el síntoma ·
-      <b style="color:var(--ok)">NO_REPRODUCIDO</b> = el remote no hace eso ·
-      <b style="color:var(--matiz)">MATIZ</b> = parte sí / parte no ·
-      <b style="color:var(--manual)">MANUAL</b> = hay que mirarlo a ojo.
+      <b style="color:var(--fail)">REPRODUCIDO</b> = el comportamiento descrito se observa ·
+      <b style="color:var(--ok)">NO_REPRODUCIDO</b> = no se observa en el remote ·
+      <b style="color:var(--matiz)">MATIZ</b> = parcialmente cierto ·
+      <b style="color:var(--manual)">MANUAL</b> = requiere inspección visual.
       PDF:
       <a href="./Fallos-Encontrados.pdf">Fallos-Encontrados.pdf</a>.
     </p>

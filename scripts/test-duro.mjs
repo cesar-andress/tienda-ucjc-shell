@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * Batería DURA (shell v0.3.22+):
+ * Batería de integración (shell v0.3.22+):
  *  1) Cada variante: permanencia + @2 + campos del detail + campus + Compra extra
- *  2) Cada SITIO (combo A/B/C): ¿todas las piezas listas? ¿hueco @2 esperado?
+ *  2) Cada sitio (combo A/B/C): conformidad de las cuatro piezas
  *
  *   node scripts/test-duro.mjs
  *
- * DOM + secuencia 16/12 en varios sitios:
+ * DOM + secuencia 16/12:
  *   https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-duro.html
  */
 import {
@@ -22,17 +22,15 @@ import {
 } from './variantes-catalogo.mjs';
 
 async function main() {
-  console.log('test-duro · contratos a fondo + sitios (combos)\n');
+  console.log('test-duro · integración (contratos + sitios)\n');
 
-  const cache = new Map();
   const filas = [];
 
-  console.log('——— 1) Variantes (versión testeada + campos @2) ———\n');
+  console.log('——— 1) Variantes ———\n');
   for (const v of VARIANTES) {
     let codigo;
     try {
       codigo = await bajar(v.url);
-      cache.set(v.id, codigo);
     } catch (err) {
       console.log(`FAIL ${v.id} · versión testeada v${v.version} · ${err.message}`);
       filas.push({ ...v, ok: false });
@@ -62,7 +60,7 @@ async function main() {
     filas.push({ ...v, ok, r, campos });
   }
 
-  console.log('\n——— 2) Sitios (tiendas distintas) ———\n');
+  console.log('\n——— 2) Sitios ———\n');
   const sitioFilas = [];
   for (const s of SITIOS) {
     const p = piezasDeSitio(s);
@@ -75,16 +73,15 @@ async function main() {
       return Boolean(f?.ok);
     });
     const todosOk = listos.every(Boolean);
-    const ok = s.esperaHuecoAt2 ? !todosOk : todosOk;
-    const marca = ok ? 'OK  ' : 'FAIL';
-    console.log(`${marca} ${s.id} · ${s.nombre}`);
+    const ok = s.pendienteAt2 ? !todosOk : todosOk;
+    console.log(`${ok ? 'OK  ' : 'FAIL'} ${s.id} · ${s.nombre}`);
     console.log(`     · query ${s.query || '(vacía)'}`);
     console.log(`     · versiones testeadas: ${versiones}`);
     console.log(
-      `     · piezas: ${ids.join(', ')} → ${todosOk ? 'todas OK' : 'hay huecos'}`,
+      `     · piezas: ${ids.join(', ')} → ${todosOk ? 'conformes' : 'no conformes'}`,
     );
-    if (s.esperaHuecoAt2) {
-      console.log('     · esperado: falla @2 (G3) hasta que publiquen');
+    if (s.pendienteAt2) {
+      console.log('     · estado: pendiente de @2 (registro previsto como no conforme)');
     }
     sitioFilas.push({ ...s, ok, todosOk, ids, versiones });
   }
@@ -101,24 +98,22 @@ async function main() {
     'DOM+secuencia: https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-duro.html\n',
   );
 
-  // Eventos firmados que deben aparecer en el bus (checklist)
-  console.log('Contratos cubiertos en esta batería:');
-  for (const [k, nombre] of Object.entries(EVT)) {
+  console.log('Contratos comprobados:');
+  for (const nombre of Object.values(EVT)) {
     console.log(`  · ${nombre}`);
   }
 
   const deben = new Set([...FALLAN_BASE_ESPERADO, ...FALLAN_AT2_ESPERADO]);
-  const inesperados = failV.map((f) => f.id).filter((id) => !deben.has(id));
-  // Campos @2 pueden fallar campus en algún remote → no sorpresa si está en deben
-  if (inesperados.length) {
-    console.log(`FAIL inesperado (variantes): ${inesperados.join(', ')}`);
+  const noPrevistos = failV.map((f) => f.id).filter((id) => !deben.has(id));
+  if (noPrevistos.length) {
+    console.log(`FAIL no previsto (variantes): ${noPrevistos.join(', ')}`);
     process.exitCode = 1;
     return;
   }
-  if (failS.filter((f) => !f.esperaHuecoAt2).length) {
+  if (failS.filter((f) => !f.pendienteAt2).length) {
     console.log(
-      `FAIL inesperado (sitios): ${failS
-        .filter((f) => !f.esperaHuecoAt2)
+      `FAIL no previsto (sitios): ${failS
+        .filter((f) => !f.pendienteAt2)
         .map((f) => f.id)
         .join(', ')}`,
     );

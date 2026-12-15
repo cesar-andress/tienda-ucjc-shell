@@ -353,17 +353,17 @@ node scripts/test-contratos-pages.mjs</pre>
       fail.length && idsFail.every((id) => esperados.has(id));
     if (!fail.length) {
       veredicto.className = 'veredicto ok';
-      veredicto.innerHTML = '<strong>OK · todas las variantes cumplen permanencia + @2.</strong>';
+      veredicto.innerHTML = '<strong>OK · permanencia y contratos @2 conformes en todas las variantes.</strong>';
     } else if (soloEsperados) {
       veredicto.className = 'veredicto';
       veredicto.innerHTML =
-        '<strong>FAIL esperado · ' +
+        '<strong>No conforme · ' +
         idsFail.join(', ') +
-        '</strong>. Actualizar Pages con <code>@2</code> antes del 16/12. Datos A sigue fuera.';
+        '</strong>. Pendiente de <code>@2</code> en Pages (deadline 16/12). Datos A permanece fuera del shell.';
     } else {
       veredicto.className = 'veredicto';
       veredicto.innerHTML =
-        '<strong>FAIL · ' + idsFail.join(', ') + '</strong>.';
+        '<strong>No conforme · ' + idsFail.join(', ') + '</strong>.';
     }
   </script>
 </body>

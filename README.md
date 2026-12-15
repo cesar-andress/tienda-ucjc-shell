@@ -28,14 +28,14 @@ node scripts/test-todas-variantes.mjs      # todas; exit 1 solo si falla Datos A
 node scripts/test-compra-c-seleccion.mjs   # solo Compra A/B/C (hoy exit 0)
 node scripts/test-contratos-pages.mjs      # solo nombres emite/escucha
 node scripts/test-fallos-encontrados.mjs   # PDF evaluación entre pares vs remotes
-node scripts/test-duro.mjs                 # DURA: campos @2 + sitios (combos)
+node scripts/test-duro.mjs                 # integración: campos @2 + sitios (combos)
 ```
 
-### Batería DURA · sitios + secuencia 16/12
+### Batería de integración · sitios + secuencia 16/12
 
 **https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-duro.html**
 
-Varias «tiendas» (combos A/B/C). En cada sitio listo monta las 4 piezas (versión testeada visible) y corre la secuencia del 16/12: login → Opción A (EUR/USD) → pedido → logout/login con `lista@2`/`causa`. Sitios con Compra A o Desc B = FAIL esperado hasta que publiquen `@2`.
+Combinaciones A/B/C del shell. En cada sitio conforme se cargan las cuatro piezas (versión testeada) y se ejecuta la secuencia del 16/12: login → Opción A (EUR/USD) → pedido → logout/login con `lista@2` y `causa`. Los sitios con Compra A o Descubrimiento B pendientes de `@2` se registran como no conformes.
 
 ### Fallos-Encontrados (evaluación entre pares)
 

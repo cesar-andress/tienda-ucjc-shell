@@ -64,15 +64,15 @@ async function main() {
     `\nResumen: ${VARIANTES.length - fallos.length} OK · ${fallos.length} FAIL`,
   );
   console.log(
-    `FAIL esperado hasta 16/12: ${debenFallar.join(', ')} (actualizar Pages con @2)`,
+    `No conforme (pendiente @2 / fuera): ${debenFallar.join(', ')} · deadline Pages 16/12`,
   );
   console.log(
     'Página: https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-todas.html\n',
   );
 
-  const inesperados = fallos.filter((id) => !debenFallar.includes(id));
-  if (inesperados.length) {
-    console.log(`FAIL inesperado: ${inesperados.join(', ')}`);
+  const noPrevistos = fallos.filter((id) => !debenFallar.includes(id));
+  if (noPrevistos.length) {
+    console.log(`FAIL no previsto: ${noPrevistos.join(', ')}`);
     process.exitCode = 1;
     return;
   }

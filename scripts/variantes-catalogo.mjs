@@ -108,44 +108,44 @@ export const SITIOS = [
     nombre: 'Defecto (A·A·A·B)',
     query: '',
     piezas: { identidad: 'a', descubrimiento: 'a', compra: 'a', datos: 'b' },
-    esperaHuecoAt2: true, // Compra A aún sin @2
+    pendienteAt2: true,
   },
   {
     id: 'sitio-16-juan-c',
-    nombre: 'Secuencia 16/12 Juan (B·C·C·B)',
+    nombre: 'Integración 16/12 (B·C·C·B)',
     query: '?identidad=b&descubrimiento=c&compra=c&datos=b',
     piezas: { identidad: 'b', descubrimiento: 'c', compra: 'c', datos: 'b' },
   },
   {
     id: 'sitio-16-juan-b',
-    nombre: 'Secuencia 16/12 Juan (B·C·B·B)',
+    nombre: 'Integración 16/12 (B·C·B·B)',
     query: '?identidad=b&descubrimiento=c&compra=b&datos=b',
     piezas: { identidad: 'b', descubrimiento: 'c', compra: 'b', datos: 'b' },
   },
   {
     id: 'sitio-g1',
-    nombre: 'G1 Compra B (A·A·B·B)',
+    nombre: 'Identidad A · Descubrimiento A · Compra B · Datos B',
     query: '?identidad=a&descubrimiento=a&compra=b&datos=b',
     piezas: { identidad: 'a', descubrimiento: 'a', compra: 'b', datos: 'b' },
   },
   {
     id: 'sitio-g2',
-    nombre: 'G2 Desc/Compra C (A·C·C·B)',
+    nombre: 'Identidad A · Descubrimiento C · Compra C · Datos B',
     query: '?identidad=a&descubrimiento=c&compra=c&datos=b',
     piezas: { identidad: 'a', descubrimiento: 'c', compra: 'c', datos: 'b' },
   },
   {
     id: 'sitio-at2-mix',
-    nombre: 'Mix @2 (B·A·B·B)',
+    nombre: 'Identidad B · Descubrimiento A · Compra B · Datos B',
     query: '?identidad=b&descubrimiento=a&compra=b&datos=b',
     piezas: { identidad: 'b', descubrimiento: 'a', compra: 'b', datos: 'b' },
   },
   {
     id: 'sitio-g3',
-    nombre: 'G3 sin @2 (A·B·A·B)',
+    nombre: 'Identidad A · Descubrimiento B · Compra A · Datos B',
     query: '?identidad=a&descubrimiento=b&compra=a&datos=b',
     piezas: { identidad: 'a', descubrimiento: 'b', compra: 'a', datos: 'b' },
-    esperaHuecoAt2: true,
+    pendienteAt2: true,
   },
 ];
 
