@@ -149,7 +149,7 @@ export const FALLOS = [
           variante: 'datos-b',
           veredicto: filtra ? 'NO_REPRODUCIDO' : 'REPRODUCIDO',
           evidencia: filtra
-            ? 'Hay filtro por usuarioId / pedidosDeUsuario y escucha sesion-cambiada@1. La afirmación de la pareja no se sostiene en el remote v0.7.0.'
+            ? 'Hay filtro por usuarioId / pedidosDeUsuario y escucha sesion-cambiada@1. La afirmación de la pareja no se sostiene en el remote v0.8.0.'
             : 'No aparece filtro por usuario en el remote.',
         },
       ];

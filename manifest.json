@@ -12,8 +12,8 @@
     "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.3.1/remote.js"
   },
   "datos": {
-    "version": "0.7.0",
-    "url": "https://juampee.github.io/ucjc-datos-alt2/v0.7.0/remote.js"
+    "version": "0.8.0",
+    "url": "https://juampee.github.io/ucjc-datos-alt2/v0.8.0/remote.js"
   },
   "ab": {
     "identidad": {
@@ -24,8 +24,8 @@
           "url": "https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-identidad/v0.3.2/remote.js"
         },
         "b": {
-          "version": "0.5.0",
-          "url": "https://juampee.github.io/ucjc-identidad-plus/v0.5.0/remote.js"
+          "version": "0.6.0",
+          "url": "https://juampee.github.io/ucjc-identidad-plus/v0.6.0/remote.js"
         }
       }
     },
@@ -41,8 +41,8 @@
           "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.2.1/remote.js"
         },
         "c": {
-          "version": "0.4.0",
-          "url": "https://juampee.github.io/descubrimiento-muy-mejorado/v0.4.0/remote.js"
+          "version": "0.5.0",
+          "url": "https://juampee.github.io/descubrimiento-muy-mejorado/v0.5.0/remote.js"
         }
       }
     },
@@ -50,8 +50,8 @@
       "defecto": "b",
       "variantes": {
         "b": {
-          "version": "0.7.0",
-          "url": "https://juampee.github.io/ucjc-datos-alt2/v0.7.0/remote.js"
+          "version": "0.8.0",
+          "url": "https://juampee.github.io/ucjc-datos-alt2/v0.8.0/remote.js"
         }
       }
     },

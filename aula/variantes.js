@@ -66,9 +66,9 @@ export const VARIANTES = [
     id: 'identidad-b',
     rol: 'identidad',
     letra: 'B',
-    version: '0.5.0',
+    version: '0.6.0',
     enShell: true,
-    url: 'https://juampee.github.io/ucjc-identidad-plus/v0.5.0/remote.js',
+    url: 'https://juampee.github.io/ucjc-identidad-plus/v0.6.0/remote.js',
   },
   {
     id: 'descubrimiento-a',
@@ -90,9 +90,9 @@ export const VARIANTES = [
     id: 'descubrimiento-c',
     rol: 'descubrimiento',
     letra: 'C',
-    version: '0.4.0',
+    version: '0.5.0',
     enShell: true,
-    url: 'https://juampee.github.io/descubrimiento-muy-mejorado/v0.4.0/remote.js',
+    url: 'https://juampee.github.io/descubrimiento-muy-mejorado/v0.5.0/remote.js',
   },
   {
     id: 'compra-a',
@@ -130,9 +130,9 @@ export const VARIANTES = [
     id: 'datos-b',
     rol: 'datos',
     letra: 'B',
-    version: '0.7.0',
+    version: '0.8.0',
     enShell: true,
-    url: 'https://juampee.github.io/ucjc-datos-alt2/v0.7.0/remote.js',
+    url: 'https://juampee.github.io/ucjc-datos-alt2/v0.8.0/remote.js',
   },
 ];
 
