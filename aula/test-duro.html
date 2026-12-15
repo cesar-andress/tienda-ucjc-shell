@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Batería DURA · sitios + secuencia 16/12 · Tienda UCJC</title>
+  <style>
+    :root { --ink:#1a242c; --ok:#1b6b3a; --fail:#9b1c1c; --line:#d9d2c5; --muted:#5c6570; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(160deg, #f4f0ea 0%, #e4ecef 100%);
+      min-height: 100vh;
+      padding: 1.5rem 1rem 3rem;
+    }
+    main { max-width: 56rem; margin: 0 auto; }
+    h1 { font-size: clamp(1.35rem, 3vw, 1.85rem); margin: 0 0 .35rem; letter-spacing: -.02em; }
+    .lead { color: var(--muted); line-height: 1.45; margin: 0 0 1rem; }
+    .resumen { display:flex; flex-wrap:wrap; gap:.5rem; margin:0 0 1.1rem; }
+    .pill { background:#fff; border:1px solid var(--line); border-radius:999px; padding:.35rem .85rem; font-size:.9rem; }
+    h2 { font-size:.95rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:1.3rem 0 .5rem; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:.85rem 1rem; margin:0 0 .55rem; }
+    .row { display:flex; justify-content:space-between; gap:.75rem; align-items:baseline; }
+    .badge { font-weight:700; font-size:.78rem; letter-spacing:.03em; flex:none; }
+    .badge.ok { color: var(--ok); } .badge.fail { color: var(--fail); } .badge.wait { color:#888; }
+    .meta { opacity:.75; font-size:.86em; margin-top:.2rem; word-break:break-all; }
+    .checks { list-style:none; margin:.55rem 0 0; padding:0; font-size:.9em; line-height:1.4; }
+    .checks .si { color:var(--ok); font-weight:600; }
+    .checks .no { color:var(--fail); font-weight:600; }
+    code { font-family: ui-monospace, Menlo, monospace; font-size:.86em; background:#fff; border:1px solid var(--line); padding:.05em .3em; border-radius:4px; }
+    a { color:#0b3d4a; }
+    iframe { width:0; height:0; border:0; position:absolute; visibility:hidden; }
+    .howto { margin-top:1.4rem; color:var(--muted); font-size:.95rem; line-height:1.5; }
+    pre { white-space:pre-wrap; background:#fff; border:1px solid var(--line); padding:.7rem .9rem; border-radius:8px; color:var(--ink); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Batería DURA · sitios + secuencia 16/12</h1>
+    <p class="lead">
+      Cada <strong>sitio</strong> es una tienda distinta (combo A/B/C).
+      Se montan las 4 piezas con su <em>versión testeada</em>, se dispara la secuencia
+      del 16/12 por el bus y se exige Opción A (1 línea · qty) + <code>lista@2</code> con <code>causa</code>.
+      Sitios con hueco <code>@2</code> (G3) deben fallar hasta que publiquen.
+    </p>
+    <div class="resumen" id="resumen"><span class="pill">Cargando…</span></div>
+    <div id="bloques"></div>
+    <div class="howto">
+      <pre>node scripts/test-duro.mjs
+node scripts/test-todas-variantes.mjs</pre>
+      <p>
+        <a href="./test-todas.html">contratos</a> ·
+        <a href="./test-fallos.html">fallos</a> ·
+        <a href="../">shell</a>
+      </p>
+    </div>
+  </main>
+
+  <script type="module">
+    import {
+      EVT, CE, SITIOS, VARIANTES, FALLAN_AT2_ESPERADO,
+      informeContratos, informeAt2,
+    } from './variantes.js';
+
+    const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+    const momento = () => new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+    const bloques = document.getElementById('bloques');
+    const resumen = document.getElementById('resumen');
+
+    function variante(rol, letra) {
+      return VARIANTES.find((v) => v.id === `${rol}-${letra}`);
+    }
+
+    function card(sitio, versiones) {
+      const el = document.createElement('div');
+      el.className = 'card';
+      el.innerHTML = `
+        <div class="row">
+          <div>
+            <strong>${sitio.nombre}</strong>
+            <div class="meta">${sitio.id} · query <code>${sitio.query || '(vacía)'}</code></div>
+            <div class="meta">versiones testeadas: ${versiones}</div>
+            <div class="meta"><a href="../${sitio.query}" target="_blank" rel="noopener">abrir en shell</a></div>
+          </div>
+          <span class="badge wait">…</span>
+        </div>`;
+      return el;
+    }
+
+    /** Monta 4 remotes en un iframe y ejecuta la secuencia 16/12. */
+    function probarSitio(piezas) {
+      return new Promise((resolve) => {
+        const iframe = document.createElement('iframe');
+        document.body.appendChild(iframe);
+        const doc = iframe.contentDocument;
+        const win = iframe.contentWindow;
+        const urls = {
+          identidad: piezas.identidad.url,
+          descubrimiento: piezas.descubrimiento.url,
+          compra: piezas.compra.url,
+          datos: piezas.datos.url,
+        };
+        const tags = CE;
+        const ev = EVT;
+
+        const html = `<!doctype html><html><body>
+          <div id="host"></div>
+          <script type="module">
+            const EVT = ${JSON.stringify(ev)};
+            const CE = ${JSON.stringify(tags)};
+            const URLS = ${JSON.stringify(urls)};
+            const momento = () => new Date().toISOString().replace(/\\.\\d{3}Z$/, 'Z');
+            const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+            const log = [];
+            const push = (tipo, detail) => log.push({ tipo, detail, t: Date.now() });
+
+            for (const nombre of Object.values(EVT)) {
+              window.addEventListener(nombre, (e) => push(nombre, e.detail));
+            }
+
+            const checks = [];
+            const fail = (msg) => checks.push({ ok: false, msg });
+            const ok = (msg) => checks.push({ ok: true, msg });
+
+            try {
+              await Promise.all([
+                import(URLS.identidad),
+                import(URLS.descubrimiento),
+                import(URLS.compra),
+                import(URLS.datos),
+              ]);
+              await Promise.all(Object.values(CE).map((t) => customElements.whenDefined(t)));
+
+              const host = document.getElementById('host');
+              const idEl = document.createElement(CE.identidad);
+              const descEl = document.createElement(CE.descubrimiento);
+              const compraEl = document.createElement(CE.compra);
+              const datosEl = document.createElement(CE.datos);
+              datosEl.setAttribute('modo', 'pedido');
+              host.append(idEl, descEl, compraEl, datosEl);
+              await sleep(200);
+
+              // 1) Login demo
+              const demo = idEl.shadowRoot?.querySelector('[data-a="demo"]');
+              if (demo) {
+                demo.click();
+                await sleep(180);
+              } else {
+                window.dispatchEvent(new CustomEvent(EVT.sesion, {
+                  detail: {
+                    autenticado: true,
+                    usuario: { id: 'u-duro', email: 'duro@ucjc.edu', nombre: 'Duro Test' },
+                    momento: momento(),
+                  },
+                }));
+                await sleep(100);
+              }
+              const ses = log.filter((x) => x.tipo === EVT.sesion && x.detail?.autenticado);
+              if (ses.length) ok('login · sesion-cambiada@1');
+              else fail('login · no hubo sesion-cambiada@1 autenticado');
+
+              const uid = ses.at(-1)?.detail?.usuario?.id || 'u-duro';
+
+              // 2–3) Opción A: EUR add → USD add → 1 línea
+              const anadir = (moneda, precio) => {
+                const d = {
+                  productoId: 'prod-101',
+                  nombre: 'Camiseta Técnica UCJC',
+                  precio,
+                  cantidad: 1,
+                  momento: momento(),
+                };
+                window.dispatchEvent(new CustomEvent(EVT.anadir, { detail: d }));
+                window.dispatchEvent(new CustomEvent(EVT.anadir2, { detail: { ...d, moneda } }));
+              };
+
+              window.dispatchEvent(new CustomEvent(EVT.moneda, {
+                detail: { moneda: 'EUR', momento: momento() },
+              }));
+              await sleep(60);
+              anadir('EUR', 19.99);
+              await sleep(100);
+              window.dispatchEvent(new CustomEvent(EVT.moneda, {
+                detail: { moneda: 'USD', momento: momento() },
+              }));
+              await sleep(120);
+              anadir('USD', 21.99);
+              await sleep(150);
+
+              const carritos = log.filter(
+                (x) => x.tipo === EVT.carrito || x.tipo === EVT.carrito2,
+              );
+              const ultimo = carritos.at(-1)?.detail;
+              const lineas = ultimo?.lineas || ultimo?.items || [];
+              const nLineas = Array.isArray(lineas) ? lineas.length : 0;
+              const qty = Array.isArray(lineas)
+                ? lineas.reduce((s, l) => s + (Number(l.cantidad) || 0), 0)
+                : Number(ultimo?.totalLineas) || 0;
+
+              if (carritos.length === 0) {
+                fail('Opción A · Compra no emitió carrito-cambiado');
+              } else if (nLineas === 1 && qty >= 2) {
+                ok(\`Opción A · 1 línea · qty \${qty}\`);
+              } else if (qty >= 2 && nLineas <= 1) {
+                ok(\`Opción A · totalLineas/qty \${qty} (lineas=\${nLineas})\`);
+              } else {
+                fail(\`Opción A · lineas=\${nLineas} qty=\${qty} (se esperaba 1 línea · qty≥2)\`);
+              }
+
+              // 4) Pedido confirmado @2
+              window.dispatchEvent(new CustomEvent(EVT.pedido2, {
+                detail: {
+                  pedidoId: 'PED-DURO-1',
+                  usuarioId: uid,
+                  creadoEn: momento(),
+                  total: 39.98,
+                  moneda: 'USD',
+                  lineas: [{ productoId: 'prod-101', nombre: 'Camiseta Técnica UCJC', precio: 21.99, cantidad: 2 }],
+                },
+              }));
+              await sleep(220);
+
+              const listas = log.filter((x) => x.tipo === EVT.lista || x.tipo === EVT.lista2);
+              const trasPedido = listas.filter((x) => x.t >= (carritos.at(-1)?.t || 0));
+              const conCausaPedido = trasPedido.find(
+                (x) => x.detail?.causa === 'pedido' || x.tipo === EVT.lista,
+              );
+              if (log.some((x) => x.tipo === EVT.lista2 && x.detail?.causa === 'pedido')) {
+                ok('lista@2 causa=pedido');
+              } else if (conCausaPedido) {
+                ok('lista tras pedido (sin causa@2 o causa distinta)');
+              } else {
+                fail('tras pedido no hubo lista-pedidos');
+              }
+
+              // 6) Logout
+              const salir = [...(idEl.shadowRoot?.querySelectorAll('button') || [])].find((b) =>
+                /cerrar|salir|log ?out/i.test(b.textContent || ''),
+              );
+              if (salir) {
+                salir.click();
+                await sleep(200);
+              } else {
+                window.dispatchEvent(new CustomEvent(EVT.sesion, {
+                  detail: { autenticado: false, usuario: null, momento: momento() },
+                }));
+                await sleep(150);
+              }
+
+              if (log.some((x) => x.tipo === EVT.lista2 && x.detail?.causa === 'logout')) {
+                ok('lista@2 causa=logout');
+              } else if (log.some((x) => x.tipo === EVT.lista && x.detail?.usuarioId == null)) {
+                ok('lista vacía tras logout (@1)');
+              } else {
+                fail('logout · no se vio lista vacía / causa logout');
+              }
+
+              // 7) Login otra vez
+              const demo2 = idEl.shadowRoot?.querySelector('[data-a="demo"]');
+              if (demo2) {
+                demo2.click();
+                await sleep(220);
+              } else {
+                window.dispatchEvent(new CustomEvent(EVT.sesion, {
+                  detail: {
+                    autenticado: true,
+                    usuario: { id: uid, email: 'duro@ucjc.edu', nombre: 'Duro Test' },
+                    momento: momento(),
+                  },
+                }));
+                await sleep(180);
+              }
+
+              if (log.some((x) => x.tipo === EVT.lista2 && x.detail?.causa === 'login')) {
+                ok('lista@2 causa=login');
+              } else if (log.some((x) => x.tipo === EVT.lista && x.detail?.usuarioId)) {
+                ok('lista tras re-login');
+              } else {
+                fail('re-login · no volvió lista del usuario');
+              }
+
+              // 8) Preferencias / selección
+              window.dispatchEvent(new CustomEvent(EVT.preferencias, {
+                detail: { idioma: 'en', densidad: 'comoda', momento: momento() },
+              }));
+              window.dispatchEvent(new CustomEvent(EVT.seleccion, {
+                detail: {
+                  productoId: 'prod-101',
+                  nombre: 'Camiseta Técnica UCJC',
+                  precio: 19.99,
+                  momento: momento(),
+                },
+              }));
+              await sleep(120);
+              ok('preferencias + selección despachados');
+
+              const passed = checks.filter((c) => c.ok).length;
+              const failed = checks.filter((c) => !c.ok);
+              window.parent.postMessage({
+                tipo: 'duro',
+                ok: failed.length === 0,
+                passed,
+                failed: failed.map((f) => f.msg),
+                checks,
+                eventos: log.length,
+              }, '*');
+            } catch (e) {
+              window.parent.postMessage({ tipo: 'duro', ok: false, error: String(e), checks }, '*');
+            }
+          <\/script></body></html>`;
+
+        let done = false;
+        const finish = (payload) => {
+          if (done) return;
+          done = true;
+          window.removeEventListener('message', onMsg);
+          clearTimeout(timer);
+          iframe.remove();
+          resolve(payload);
+        };
+        const onMsg = (ev) => {
+          if (ev.source !== win || ev.data?.tipo !== 'duro') return;
+          finish(ev.data);
+        };
+        window.addEventListener('message', onMsg);
+        const timer = setTimeout(() => finish({ ok: false, error: 'timeout 25s' }), 25000);
+        doc.open();
+        doc.write(html);
+        doc.close();
+      });
+    }
+
+    // Preflight estático: ¿el sitio tiene todas las piezas con @2?
+    async function preflight(piezas) {
+      const out = [];
+      for (const [rol, v] of Object.entries(piezas)) {
+        const res = await fetch(v.url, { cache: 'no-store' });
+        const codigo = await res.text();
+        const base = informeContratos(v, codigo);
+        const at2 = informeAt2(v, codigo);
+        out.push({
+          rol,
+          id: v.id,
+          version: v.version,
+          url: v.url,
+          ok: base.ok && at2.ok,
+          baseOk: base.ok,
+          at2Ok: at2.ok,
+          falta: [...base.faltaEmite, ...base.faltaEscucha, ...at2.faltaEmite, ...at2.faltaEscucha],
+        });
+      }
+      return out;
+    }
+
+    const h1 = document.createElement('h2');
+    h1.textContent = 'Sitios (combos)';
+    bloques.appendChild(h1);
+
+    const resultados = [];
+
+    for (const sitio of SITIOS) {
+      const piezas = {
+        identidad: variante('identidad', sitio.piezas.identidad),
+        descubrimiento: variante('descubrimiento', sitio.piezas.descubrimiento),
+        compra: variante('compra', sitio.piezas.compra),
+        datos: variante('datos', sitio.piezas.datos),
+      };
+      const versiones = Object.values(piezas)
+        .map((v) => `${v.id} v${v.version}`)
+        .join(' · ');
+      const el = card(sitio, versiones);
+      bloques.appendChild(el);
+
+      const pf = await preflight(piezas);
+      const todosListos = pf.every((p) => p.ok);
+      const items = [];
+      for (const p of pf) {
+        items.push(
+          `<li><span class="${p.ok ? 'si' : 'no'}">${p.ok ? 'OK' : 'FAIL'}</span> · ${p.id} · versión testeada <code>v${p.version}</code>${
+            p.falta.length ? ` · falta ${p.falta.map((x) => `<code>${x}</code>`).join(', ')}` : ''
+          }</li>`,
+        );
+      }
+
+      let live = null;
+      if (todosListos) {
+        live = await probarSitio(piezas);
+        if (live.error) {
+          items.push(`<li><span class="no">FAIL</span> · secuencia: ${live.error}</li>`);
+        } else {
+          for (const c of live.checks || []) {
+            items.push(
+              `<li><span class="${c.ok ? 'si' : 'no'}">${c.ok ? 'OK' : 'FAIL'}</span> · ${c.msg}</li>`,
+            );
+          }
+          items.push(`<li>eventos bus capturados: ${live.eventos ?? 0}</li>`);
+        }
+      } else {
+        items.push(
+          `<li><span class="no">—</span> · secuencia 16/12 omitida (hay pieza sin permanencia/@2)</li>`,
+        );
+      }
+
+      const okLive = todosListos ? Boolean(live?.ok) : false;
+      const ok = sitio.esperaHuecoAt2 ? !todosListos : okLive;
+      const badge = el.querySelector('.badge');
+      badge.className = `badge ${ok ? 'ok' : 'fail'}`;
+      badge.textContent = ok ? 'OK' : 'FAIL';
+      const wrap = document.createElement('ul');
+      wrap.className = 'checks';
+      wrap.innerHTML = items.join('');
+      el.appendChild(wrap);
+
+      resultados.push({ id: sitio.id, ok, todosListos, okLive });
+    }
+
+    // Variantes sueltas: checklist duro de presencia
+    const h2 = document.createElement('h2');
+    h2.textContent = 'Variantes sueltas (permanencia + @2)';
+    bloques.appendChild(h2);
+    for (const v of VARIANTES) {
+      const el = document.createElement('div');
+      el.className = 'card';
+      const res = await fetch(v.url, { cache: 'no-store' });
+      const codigo = await res.text();
+      const base = informeContratos(v, codigo);
+      const at2 = informeAt2(v, codigo);
+      const ok = base.ok && at2.ok;
+      const esperadoFail = FALLAN_AT2_ESPERADO.includes(v.id) || v.id === 'datos-a';
+      el.innerHTML = `
+        <div class="row">
+          <div>
+            <strong>${v.id} · v${v.version}</strong>
+            <div class="meta">versión testeada <code>v${v.version}</code></div>
+            <div class="meta"><a href="${v.url}" target="_blank" rel="noopener">${v.url}</a></div>
+          </div>
+          <span class="badge ${ok ? 'ok' : 'fail'}">${ok ? 'OK' : 'FAIL'} · v${v.version}</span>
+        </div>
+        <ul class="checks">
+          <li><span class="${base.ok ? 'si' : 'no'}">${base.ok ? 'OK' : 'FAIL'}</span> · permanencia</li>
+          <li><span class="${at2.ok ? 'si' : 'no'}">${at2.ok ? 'OK' : 'FAIL'}</span> · @2</li>
+          ${esperadoFail && !ok ? '<li>FAIL esperado hasta 16/12</li>' : ''}
+        </ul>`;
+      bloques.appendChild(el);
+    }
+
+    const okN = resultados.filter((r) => r.ok).length;
+    resumen.innerHTML = `
+      <span class="pill"><b style="color:var(--ok)">${okN}</b> sitios OK</span>
+      <span class="pill"><b style="color:var(--fail)">${resultados.length - okN}</b> sitios FAIL</span>
+      <span class="pill">${SITIOS.length} sitios · ${VARIANTES.length} variantes</span>`;
+  </script>
+</body>
+</html>

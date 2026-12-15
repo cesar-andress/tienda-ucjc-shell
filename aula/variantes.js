@@ -15,7 +15,6 @@ export const EVT = {
   "lista": "ucjc:datos:lista-pedidos-cambiada@1",
   "lista2": "ucjc:datos:lista-pedidos-cambiada@2"
 };
-
 export const ROL = {
   "identidad": {
     "emite": [
@@ -76,7 +75,6 @@ export const ROL = {
     ]
   }
 };
-
 export const ROL_AT2 = {
   "identidad": {
     "emite": [],
@@ -112,12 +110,96 @@ export const ROL_AT2 = {
     ]
   }
 };
-
+export const CE = {
+  "identidad": "ucjc-identidad",
+  "descubrimiento": "ucjc-descubrimiento",
+  "compra": "ucjc-compra",
+  "datos": "ucjc-pedidos"
+};
+export const SITIOS = [
+  {
+    "id": "sitio-defecto",
+    "nombre": "Defecto (A·A·A·B)",
+    "query": "",
+    "piezas": {
+      "identidad": "a",
+      "descubrimiento": "a",
+      "compra": "a",
+      "datos": "b"
+    },
+    "esperaHuecoAt2": true
+  },
+  {
+    "id": "sitio-16-juan-c",
+    "nombre": "Secuencia 16/12 Juan (B·C·C·B)",
+    "query": "?identidad=b&descubrimiento=c&compra=c&datos=b",
+    "piezas": {
+      "identidad": "b",
+      "descubrimiento": "c",
+      "compra": "c",
+      "datos": "b"
+    }
+  },
+  {
+    "id": "sitio-16-juan-b",
+    "nombre": "Secuencia 16/12 Juan (B·C·B·B)",
+    "query": "?identidad=b&descubrimiento=c&compra=b&datos=b",
+    "piezas": {
+      "identidad": "b",
+      "descubrimiento": "c",
+      "compra": "b",
+      "datos": "b"
+    }
+  },
+  {
+    "id": "sitio-g1",
+    "nombre": "G1 Compra B (A·A·B·B)",
+    "query": "?identidad=a&descubrimiento=a&compra=b&datos=b",
+    "piezas": {
+      "identidad": "a",
+      "descubrimiento": "a",
+      "compra": "b",
+      "datos": "b"
+    }
+  },
+  {
+    "id": "sitio-g2",
+    "nombre": "G2 Desc/Compra C (A·C·C·B)",
+    "query": "?identidad=a&descubrimiento=c&compra=c&datos=b",
+    "piezas": {
+      "identidad": "a",
+      "descubrimiento": "c",
+      "compra": "c",
+      "datos": "b"
+    }
+  },
+  {
+    "id": "sitio-at2-mix",
+    "nombre": "Mix @2 (B·A·B·B)",
+    "query": "?identidad=b&descubrimiento=a&compra=b&datos=b",
+    "piezas": {
+      "identidad": "b",
+      "descubrimiento": "a",
+      "compra": "b",
+      "datos": "b"
+    }
+  },
+  {
+    "id": "sitio-g3",
+    "nombre": "G3 sin @2 (A·B·A·B)",
+    "query": "?identidad=a&descubrimiento=b&compra=a&datos=b",
+    "piezas": {
+      "identidad": "a",
+      "descubrimiento": "b",
+      "compra": "a",
+      "datos": "b"
+    },
+    "esperaHuecoAt2": true
+  }
+];
 export const FALLAN_AT2_ESPERADO = ["descubrimiento-b","compra-a"];
 export const FALLAN_BASE_ESPERADO = ["datos-a"];
-
 export const CRITERIO_COMPRA = "1) escucha seleccion-cambiada@1 · 2) reemite carrito-cambiado@1 al cambiar moneda";
-
 export const VARIANTES = [
   {
     "id": "identidad-a",
@@ -200,29 +282,18 @@ export const VARIANTES = [
     "url": "https://juampee.github.io/ucjc-datos-alt2/v0.8.0/remote.js"
   }
 ];
-
 export function faltan(texto, nombres) {
   return nombres.filter((n) => !texto.includes(n));
 }
-
 export function informeContratos(v, codigo) {
   const rol = ROL[v.rol];
   const faltaEmite = faltan(codigo, rol.emite);
   const faltaEscucha = faltan(codigo, rol.escucha);
-  return {
-    ok: faltaEmite.length === 0 && faltaEscucha.length === 0,
-    faltaEmite,
-    faltaEscucha,
-  };
+  return { ok: faltaEmite.length === 0 && faltaEscucha.length === 0, faltaEmite, faltaEscucha };
 }
-
 export function informeAt2(v, codigo) {
   const rol = ROL_AT2[v.rol];
   const faltaEmite = faltan(codigo, rol.emite);
   const faltaEscucha = faltan(codigo, rol.escucha);
-  return {
-    ok: faltaEmite.length === 0 && faltaEscucha.length === 0,
-    faltaEmite,
-    faltaEscucha,
-  };
+  return { ok: faltaEmite.length === 0 && faltaEscucha.length === 0, faltaEmite, faltaEscucha };
 }

@@ -90,6 +90,114 @@ export const FALLAN_AT2_ESPERADO = ['descubrimiento-b', 'compra-a'];
 /** Fuera del shell / huecos conocidos. */
 export const FALLAN_BASE_ESPERADO = ['datos-a'];
 
+/** Custom elements por rol (contrato de carga). */
+export const CE = {
+  identidad: 'ucjc-identidad',
+  descubrimiento: 'ucjc-descubrimiento',
+  compra: 'ucjc-compra',
+  datos: 'ucjc-pedidos',
+};
+
+/**
+ * Sitios = combinaciones A/B/C distintas (query del shell).
+ * Cada uno se prueba como tienda completa (4 piezas).
+ */
+export const SITIOS = [
+  {
+    id: 'sitio-defecto',
+    nombre: 'Defecto (A·A·A·B)',
+    query: '',
+    piezas: { identidad: 'a', descubrimiento: 'a', compra: 'a', datos: 'b' },
+    esperaHuecoAt2: true, // Compra A aún sin @2
+  },
+  {
+    id: 'sitio-16-juan-c',
+    nombre: 'Secuencia 16/12 Juan (B·C·C·B)',
+    query: '?identidad=b&descubrimiento=c&compra=c&datos=b',
+    piezas: { identidad: 'b', descubrimiento: 'c', compra: 'c', datos: 'b' },
+  },
+  {
+    id: 'sitio-16-juan-b',
+    nombre: 'Secuencia 16/12 Juan (B·C·B·B)',
+    query: '?identidad=b&descubrimiento=c&compra=b&datos=b',
+    piezas: { identidad: 'b', descubrimiento: 'c', compra: 'b', datos: 'b' },
+  },
+  {
+    id: 'sitio-g1',
+    nombre: 'G1 Compra B (A·A·B·B)',
+    query: '?identidad=a&descubrimiento=a&compra=b&datos=b',
+    piezas: { identidad: 'a', descubrimiento: 'a', compra: 'b', datos: 'b' },
+  },
+  {
+    id: 'sitio-g2',
+    nombre: 'G2 Desc/Compra C (A·C·C·B)',
+    query: '?identidad=a&descubrimiento=c&compra=c&datos=b',
+    piezas: { identidad: 'a', descubrimiento: 'c', compra: 'c', datos: 'b' },
+  },
+  {
+    id: 'sitio-at2-mix',
+    nombre: 'Mix @2 (B·A·B·B)',
+    query: '?identidad=b&descubrimiento=a&compra=b&datos=b',
+    piezas: { identidad: 'b', descubrimiento: 'a', compra: 'b', datos: 'b' },
+  },
+  {
+    id: 'sitio-g3',
+    nombre: 'G3 sin @2 (A·B·A·B)',
+    query: '?identidad=a&descubrimiento=b&compra=a&datos=b',
+    piezas: { identidad: 'a', descubrimiento: 'b', compra: 'a', datos: 'b' },
+    esperaHuecoAt2: true,
+  },
+];
+
+export function varianteDe(rol, letra) {
+  const id = `${rol}-${String(letra).toLowerCase()}`;
+  return VARIANTES.find((v) => v.id === id);
+}
+
+export function piezasDeSitio(sitio) {
+  return {
+    identidad: varianteDe('identidad', sitio.piezas.identidad),
+    descubrimiento: varianteDe('descubrimiento', sitio.piezas.descubrimiento),
+    compra: varianteDe('compra', sitio.piezas.compra),
+    datos: varianteDe('datos', sitio.piezas.datos),
+  };
+}
+
+/**
+ * Campos / literales que el remote debe llevar si emite @2
+ * (evidencia estática del detail firmado).
+ */
+export function informeCamposAt2(v, codigo) {
+  const fallos = [];
+  if (v.rol === 'descubrimiento' && codigo.includes(EVT.anadir2)) {
+    if (!/"moneda"|moneda:/.test(codigo)) {
+      fallos.push('anadir@2 sin rastro de campo moneda');
+    }
+  }
+  if (v.rol === 'compra' && codigo.includes(EVT.carrito2)) {
+    if (!/"moneda"|moneda:/.test(codigo)) {
+      fallos.push('carrito@2 sin rastro de campo moneda');
+    }
+  }
+  if (v.rol === 'datos' && codigo.includes(EVT.lista2)) {
+    for (const campo of ['causa', 'revision']) {
+      if (!codigo.includes(campo)) fallos.push(`lista@2 sin «${campo}»`);
+    }
+    for (const causa of ['carga', 'pedido', 'logout', 'login']) {
+      if (!codigo.includes(`"${causa}"`) && !codigo.includes(`'${causa}'`)) {
+        fallos.push(`lista@2 sin causa «${causa}»`);
+      }
+    }
+  }
+  // Campus (presentacion-campus@1) — todas
+  const campus =
+    codigo.includes('ucjcCampus') ||
+    codigo.includes('--ucjc-') ||
+    codigo.includes('adoptar');
+  if (!campus) fallos.push('sin rastro presentacion-campus (ucjcCampus/--ucjc-)');
+
+  return { ok: fallos.length === 0, fallos };
+}
 /**
  * Reemite carrito al cambiar moneda (estático sobre remote.js minificado):
  * - Compra A / B≥0.5.0: Object.hasOwn(...) && m !== this.#x && (this.#x = m, this.#fn())
