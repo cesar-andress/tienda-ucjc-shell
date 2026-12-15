@@ -56,12 +56,17 @@ export const ROL = {
 };
 
 /**
- * Compra A: al cambiar moneda llama al método que reemite el carrito.
- * Compra B: solo pinta.
+ * Reemite carrito al cambiar moneda (estático sobre remote.js minificado):
+ * - Compra A / B≥0.5.0: Object.hasOwn(...) && m !== this.#x && (this.#x = m, this.#fn())
+ * - Compra C≥0.4.18: m in MONEDAS ? m !== this.#x && (this.#x = m, this.#pintar(), this.#notificar())
  */
-export const RE_MONEDA_REEMITE =
-  /Object\.hasOwn\([^)]+\)\s*&&\s*\w+\s*!==\s*this\.#\w+\s*&&\s*\(this\.#\w+\s*=\s*\w+,\s*this\.#\w+\(\)\)/;
+export const RE_MONEDA_REEMITE = new RegExp(
+  String.raw`Object\.hasOwn\([^)]+\)\s*&&\s*\w+\s*!==\s*this\.#\w+\s*&&\s*\(this\.#\w+\s*=\s*\w+,\s*this\.#\w+\(\)` +
+    String.raw`|` +
+    String.raw`\w+\s+in\s+\w+\s*\?\s*\w+\s*!==\s*this\.#\w+\s*&&\s*\(this\.#\w+\s*=\s*\w+,\s*this\.#\w+\(\)(?:,\s*this\.#\w+\(\))+`,
+);
 
+/** Compra B v0.4.1 (histórico): al cambiar moneda solo pinta. */
 export const RE_MONEDA_SOLO_PINTA =
   /Object\.hasOwn\([^)]+\)\s*\?\s*\(this\.#\w+\s*=\s*\w+,\s*this\.#\w+\(\)\)\s*:\s*console\.warn\(`\[compra\]/;
 
@@ -94,9 +99,9 @@ export const VARIANTES = [
     id: 'descubrimiento-a',
     rol: 'descubrimiento',
     letra: 'A',
-    version: '0.2.31',
+    version: '0.2.34',
     enShell: true,
-    url: 'https://dani84mol.github.io/tienda-ucjc-descubrimiento/v0.2.31/remote.js',
+    url: 'https://dani84mol.github.io/tienda-ucjc-descubrimiento/v0.2.34/remote.js',
   },
   {
     id: 'descubrimiento-b',
@@ -126,19 +131,17 @@ export const VARIANTES = [
     id: 'compra-b',
     rol: 'compra',
     letra: 'B',
-    version: '0.4.1',
+    version: '0.5.0',
     enShell: true,
-    hueco: true,
-    url: 'https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.4.1/remote.js',
+    url: 'https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.5.0/remote.js',
   },
   {
     id: 'compra-c',
     rol: 'compra',
     letra: 'C',
-    version: '0.4.15',
+    version: '0.4.18',
     enShell: true,
-    hueco: true,
-    url: 'https://dani84mol.github.io/tienda-ucjc-compra/v0.4.15/remote.js',
+    url: 'https://dani84mol.github.io/tienda-ucjc-compra/v0.4.18/remote.js',
   },
   {
     id: 'datos-a',

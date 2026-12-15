@@ -174,5 +174,6 @@ Cada viernes a las 14:00 se revisan las versiones etiquetadas. El historial de `
 | 09/12 (corrección) | A `0.2.21` · B `0.1.7` · C `0.3.0` | A `0.2.2` · B `0.3.2` · C `0.4.9` | A `0.2.11` · B plus `0.4.0` | A `0.3.0` · B `0.6.0` | Shell **`v0.3.16`** · vuelve Desc B (cumple desde 09:51); Compra C `0.4.9` (`0.4.7` reescrita y rota) · contratos **`v0.2.14`** (carrito vuelve a propuesto) |
 | 14/12 (mañana) | A `0.2.31` · B `0.2.1` · C `0.4.0` | A `0.3.1` · B `0.4.1` · **sin C** | A `0.3.1` · B plus `0.5.0` | B `0.7.0` (**sin A**) | Shell **`v0.3.17`** · fuera Compra C y Datos A |
 | 14/12 (tarde) | = | A `0.3.1` · B `0.4.1` · **C `0.4.15`** | = | B `0.7.0` (**sin A**) | Shell **`v0.3.18`** · Compra C reentra (`?compra=c`); sigue sin `seleccion-cambiada@1` |
+| 15/12 | A `0.2.34` · B `0.2.1` · C `0.4.0` | A `0.3.1` · B **`0.5.0`** · C **`0.4.18`** | = | B `0.7.0` (**sin A**) | Shell **`v0.3.19`** · Compra B/C cumplen criterio común |
 
 Las hojas A/B/C de Semana 1 son material de aula, no variantes del micro-frontend.

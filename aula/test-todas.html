@@ -328,13 +328,15 @@ node scripts/test-contratos-pages.mjs</pre>
       <span class="pill">${VARIANTES.length} variantes</span>`;
 
     veredicto.hidden = false;
-    if (fail.length) {
+    if (fail.length === 1 && fail[0].id === 'datos-a') {
       veredicto.className = 'veredicto';
       veredicto.innerHTML =
-        '<strong>FAIL · ' +
-        fail.map((f) => f.id).join(', ') +
-        '</strong>. ' +
-        'Compra B/C y Datos A son fallos esperados hoy.';
+        '<strong>FAIL · datos-a</strong> (fuera del shell: no emite lista-pedidos). ' +
+        'El resto de variantes en el manifest cumplen.';
+    } else if (fail.length) {
+      veredicto.className = 'veredicto';
+      veredicto.innerHTML =
+        '<strong>FAIL · ' + fail.map((f) => f.id).join(', ') + '</strong>.';
     } else {
       veredicto.className = 'veredicto ok';
       veredicto.innerHTML = '<strong>OK · todas las variantes cumplen.</strong>';

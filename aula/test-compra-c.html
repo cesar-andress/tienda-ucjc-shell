@@ -170,8 +170,8 @@ node scripts/test-todas-variantes.mjs</pre>
     const b = resultados.find((r) => r.letra === 'B')?.ok;
     const c = resultados.find((r) => r.letra === 'C')?.ok;
     veredicto.hidden = false;
-    veredicto.innerHTML = a && !b && !c
-      ? '<strong>FAIL · Parte B y Parte C</strong> (mismo criterio que A).'
+    veredicto.innerHTML = a && b && c
+      ? '<strong>OK · Compra A, B y C cumplen el mismo criterio.</strong>'
       : `<strong>Resultado:</strong> A=${a ? 'OK' : 'FAIL'} · B=${b ? 'OK' : 'FAIL'} · C=${c ? 'OK' : 'FAIL'}`;
   </script>
 </body>

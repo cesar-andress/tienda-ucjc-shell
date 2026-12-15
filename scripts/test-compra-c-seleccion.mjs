@@ -49,18 +49,13 @@ async function main() {
   const c = resultados.find((x) => x.letra === 'C');
 
   assert.ok(a?.ok, 'Parte A debería cumplir el criterio común');
+  assert.ok(b?.ok, `Parte B debería cumplir (tag actual): ${b?.detalle}`);
+  assert.ok(c?.ok, `Parte C debería cumplir (tag actual): ${c?.detalle}`);
 
-  if (b?.ok && c?.ok) {
-    console.log('Compra B y C ya cumplen. Actualizar este test.');
-    return;
-  }
-
-  if (!b?.ok) console.log(`Parte B FALLA: ${b?.detalle}`);
-  if (!c?.ok) console.log(`Parte C FALLA: ${c?.detalle}`);
+  console.log('Compra A, B y C cumplen el mismo criterio.');
   console.log(
     'Todas las piezas: https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-todas.html\n',
   );
-  process.exitCode = 1;
 }
 
 main().catch((err) => {

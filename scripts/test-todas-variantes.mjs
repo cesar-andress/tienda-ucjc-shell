@@ -83,8 +83,8 @@ async function main() {
     'Página: https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-todas.html\n',
   );
 
-  // Debe fallar mientras Compra B/C o Datos A no cumplan.
-  const debenFallar = ['compra-b', 'compra-c', 'datos-a'];
+  // Datos A sigue fuera. Compra B/C ya cumplen en 0.5.0 / 0.4.18.
+  const debenFallar = ['datos-a'];
   const faltanFallos = debenFallar.filter((id) => !fail.some((f) => f.id === id));
   if (faltanFallos.length) {
     console.log(

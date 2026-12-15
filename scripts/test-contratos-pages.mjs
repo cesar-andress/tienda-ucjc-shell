@@ -74,7 +74,7 @@ async function main() {
     );
   }
 
-  for (const id of ['datos-a', 'compra-c']) {
+  for (const id of ['datos-a']) {
     assert.ok(
       fallos.includes(id),
       `${id} debería fallar en contratos estáticos. Si pasa, revisar tag.`,
@@ -87,8 +87,7 @@ async function main() {
     }
   }
 
-  // compra-b no falla el estático de nombres; el FAIL está en criterio Compra.
-  const esperadosEstaticos = new Set(['compra-c', 'datos-a']);
+  const esperadosEstaticos = new Set(['datos-a']);
   const inesperados = fallos.filter((id) => !esperadosEstaticos.has(id));
 
   console.log(
