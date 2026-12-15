@@ -27,7 +27,14 @@ Solo Compra: [aula/test-compra-c.html](https://cesar-andress.github.io/tienda-uc
 node scripts/test-todas-variantes.mjs      # todas; exit 1 solo si falla Datos A (fuera)
 node scripts/test-compra-c-seleccion.mjs   # solo Compra A/B/C (hoy exit 0)
 node scripts/test-contratos-pages.mjs      # solo nombres emite/escucha
+node scripts/test-fallos-encontrados.mjs   # PDF evaluación entre pares vs remotes
 ```
+
+### Fallos-Encontrados (evaluación entre pares)
+
+**https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-fallos.html**
+
+Cada punto del [PDF](https://cesar-andress.github.io/tienda-ucjc-shell/aula/Fallos-Encontrados.pdf) se comprueba contra el `remote.js` pinado (estático + DOM). Veredictos: REPRODUCIDO · NO_REPRODUCIDO · MATIZ · MANUAL. Lo reproducido no implica automáticamente fallo de contrato: varios ítems son UX.
 
 ## Situación actual (15/12/2026) · tag shell `v0.3.20`
 

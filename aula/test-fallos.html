@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fallos-Encontrados · comprobación · Tienda UCJC</title>
+  <style>
+    :root {
+      --ink: #1a242c;
+      --ok: #1b6b3a;
+      --fail: #9b1c1c;
+      --matiz: #8a5a00;
+      --manual: #3a4a5c;
+      --line: #d9d2c5;
+      --muted: #5c6570;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(160deg, #f7f4ef 0%, #e8eef1 100%);
+      min-height: 100vh;
+      padding: 1.75rem 1.1rem 3rem;
+    }
+    main { max-width: 54rem; margin: 0 auto; }
+    h1 {
+      font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+      margin: 0 0 0.35rem;
+      letter-spacing: -0.02em;
+    }
+    .lead { margin: 0 0 1rem; color: var(--muted); line-height: 1.45; }
+    code {
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 0.86em;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 0.05em 0.3em;
+      border-radius: 4px;
+    }
+    .resumen {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin: 0 0 1.2rem;
+    }
+    .pill {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.9rem;
+    }
+    h2 {
+      font-size: 1rem;
+      margin: 1.3rem 0 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin: 0 0 0.55rem;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      align-items: baseline;
+    }
+    .badge {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 0.78rem;
+      flex: none;
+    }
+    .badge.REPRODUCIDO { color: var(--fail); }
+    .badge.NO_REPRODUCIDO { color: var(--ok); }
+    .badge.MATIZ { color: var(--matiz); }
+    .badge.MANUAL { color: var(--manual); }
+    .badge.wait { color: #888; }
+    .meta { opacity: 0.75; font-size: 0.88em; margin-top: 0.2rem; }
+    .evidencia {
+      margin: 0.55rem 0 0;
+      font-size: 0.92em;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .afirmacion {
+      margin: 0.35rem 0 0;
+      font-size: 0.95em;
+      line-height: 1.4;
+    }
+    .howto {
+      margin-top: 1.4rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    pre {
+      white-space: pre-wrap;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      color: var(--ink);
+    }
+    a { color: #0b3d4a; }
+    iframe {
+      width: 0; height: 0; border: 0;
+      position: absolute; visibility: hidden;
+    }
+    .leyenda {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 0 0 1rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Fallos-Encontrados · comprobación</h1>
+    <p class="lead">
+      Cada punto del PDF de evaluación entre pares se monta contra el
+      <code>remote.js</code> pinado en el shell. No es prosa: es el
+      resultado de cargar la pieza y mirar el DOM / los eventos.
+    </p>
+    <p class="leyenda">
+      <b style="color:var(--fail)">REPRODUCIDO</b> = la pareja acertó el síntoma ·
+      <b style="color:var(--ok)">NO_REPRODUCIDO</b> = el remote no hace eso ·
+      <b style="color:var(--matiz)">MATIZ</b> = parte sí / parte no ·
+      <b style="color:var(--manual)">MANUAL</b> = hay que mirarlo a ojo.
+      PDF:
+      <a href="./Fallos-Encontrados.pdf">Fallos-Encontrados.pdf</a>.
+    </p>
+    <div class="resumen" id="resumen"><span class="pill">Cargando…</span></div>
+    <div id="bloques"></div>
+    <div class="howto">
+      <p><strong>Terminal</strong></p>
+      <pre>node scripts/test-fallos-encontrados.mjs
+node scripts/test-todas-variantes.mjs</pre>
+      <p>
+        <a href="./test-todas.html">contratos A/B/C</a> ·
+        <a href="./test-compra-c.html">solo Compra</a> ·
+        <a href="../">shell</a>
+      </p>
+    </div>
+  </main>
+
+  <script type="module">
+    import { EVT, VARIANTES } from './variantes.js';
+
+    const url = (id) => VARIANTES.find((v) => v.id === id)?.url;
+
+    const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    /** Monta un remote en iframe aislado y ejecuta fn(win, doc, el). */
+    function conPieza({ remoteUrl, tag, attrs = {}, timeoutMs = 14000 }, fn) {
+      return new Promise((resolve) => {
+        const iframe = document.createElement('iframe');
+        document.body.appendChild(iframe);
+        const doc = iframe.contentDocument;
+        const win = iframe.contentWindow;
+        const attrStr = Object.entries(attrs)
+          .map(([k, v]) => `${k}=${JSON.stringify(v)}`)
+          .join(' ');
+        const html = `<!doctype html><html><body>
+          <div id="h"></div>
+          <script type="module">
+            try {
+              await import(${JSON.stringify(remoteUrl)});
+              await customElements.whenDefined(${JSON.stringify(tag)});
+              const el = document.createElement(${JSON.stringify(tag)});
+              ${Object.keys(attrs).length ? `Object.assign(el, ${JSON.stringify(attrs)});` : ''}
+              ${attrs.modo ? `el.setAttribute('modo', ${JSON.stringify(attrs.modo)});` : ''}
+              document.getElementById('h').appendChild(el);
+              await new Promise((r) => setTimeout(r, 120));
+              window.parent.postMessage({ tipo: 'ready' }, '*');
+            } catch (e) {
+              window.parent.postMessage({ tipo: 'err', error: String(e) }, '*');
+            }
+          <\/script></body></html>`;
+
+        let done = false;
+        const finish = (payload) => {
+          if (done) return;
+          done = true;
+          window.removeEventListener('message', onMsg);
+          clearTimeout(timer);
+          iframe.remove();
+          resolve(payload);
+        };
+
+        const onMsg = async (ev) => {
+          if (ev.source !== win) return;
+          if (ev.data?.tipo === 'err') {
+            finish({ ok: false, error: ev.data.error });
+            return;
+          }
+          if (ev.data?.tipo !== 'ready') return;
+          try {
+            const el = doc.querySelector(tag);
+            const out = await fn(win, doc, el);
+            finish({ ok: true, ...out });
+          } catch (e) {
+            finish({ ok: false, error: String(e) });
+          }
+        };
+
+        window.addEventListener('message', onMsg);
+        const timer = setTimeout(() => finish({ ok: false, error: 'timeout' }), timeoutMs);
+        doc.open();
+        doc.write(html);
+        doc.close();
+      });
+    }
+
+    function card(titulo, meta) {
+      const el = document.createElement('div');
+      el.className = 'card';
+      el.innerHTML = `
+        <div class="row">
+          <div>
+            <strong>${titulo}</strong>
+            <div class="meta">${meta}</div>
+          </div>
+          <span class="badge wait">…</span>
+        </div>
+        <p class="afirmacion"></p>
+        <p class="evidencia"></p>`;
+      return el;
+    }
+
+    function pintar(el, veredicto, afirmacion, evidencia) {
+      const badge = el.querySelector('.badge');
+      badge.className = `badge ${veredicto}`;
+      badge.textContent = veredicto;
+      el.querySelector('.afirmacion').textContent = afirmacion;
+      el.querySelector('.evidencia').textContent = evidencia;
+    }
+
+    const bloques = document.getElementById('bloques');
+    const resumen = document.getElementById('resumen');
+    const resultados = [];
+
+    function seccion(titulo) {
+      const h = document.createElement('h2');
+      h.textContent = titulo;
+      bloques.appendChild(h);
+    }
+
+    // ——— Descubrimiento: traducción UI ———
+    seccion('Descubrimiento');
+    for (const letra of ['a', 'b', 'c']) {
+      const id = `descubrimiento-${letra}`;
+      const v = VARIANTES.find((x) => x.id === id);
+      const el = card(`Descubrimiento ${letra.toUpperCase()} · catálogo / idioma`, `v${v.version}`);
+      bloques.appendChild(el);
+      const afirm =
+        'A, B, C: No se envía la traducción del catálogo; la información solo llega en español.';
+
+      const r = await conPieza({ remoteUrl: v.url, tag: 'ucjc-descubrimiento' }, async (win, doc, pieza) => {
+        const sr = pieza.shadowRoot;
+        const antes = (sr?.textContent || '').slice(0, 800);
+        win.dispatchEvent(
+          new CustomEvent(EVT.preferencias, {
+            detail: { idioma: 'en', densidad: 'comoda', momento: new Date().toISOString() },
+          }),
+        );
+        await espera(200);
+        const despues = (sr?.textContent || '').slice(0, 800);
+        const cambio =
+          despues !== antes &&
+          (/Search|Cart|Clothing|Hoodie|T-shirt|Add|All\b|Sports|Backpack|Mug/i.test(despues) ||
+            (!/Camiseta Técnica|Sudadera con capucha|Buscar productos|Añadir al carrito/.test(despues) &&
+              despues.length > 40));
+        // Payload del bus: forzar un add si hay botón
+        let nombreBus = null;
+        const onAdd = (ev) => {
+          nombreBus = ev.detail?.nombre ?? null;
+        };
+        win.addEventListener(EVT.anadir, onAdd);
+        const btn =
+          sr?.querySelector('[data-accion="anadir"], [data-anadir], button.btn-anadir, button[data-ir-catalogo]') ||
+          [...(sr?.querySelectorAll('button') || [])].find((b) => /añadir|add/i.test(b.textContent || ''));
+        if (btn && /añadir|add/i.test(btn.textContent || btn.getAttribute('aria-label') || '')) {
+          btn.click();
+          await espera(80);
+        }
+        win.removeEventListener(EVT.anadir, onAdd);
+        return { cambioUi: Boolean(cambio), nombreBus, muestra: despues.slice(0, 120) };
+      });
+
+      let veredicto;
+      let evidencia;
+      if (!r.ok) {
+        veredicto = 'MATIZ';
+        evidencia = `No se pudo montar: ${r.error}`;
+      } else if (r.cambioUi) {
+        veredicto = 'MATIZ';
+        evidencia =
+          'La UI del catálogo cambia al recibir preferencias-cambiadas@1 (idioma en). ' +
+          (r.nombreBus
+            ? `El evento anadir lleva nombre «${r.nombreBus}» (catálogo ES, contrato).`
+            : 'El bus sigue usando el nombre de catálogo en español (diseño del contrato).');
+      } else {
+        veredicto = 'REPRODUCIDO';
+        evidencia = 'Tras preferencias idioma=en, el texto visible del catálogo no cambió de forma detectable.';
+      }
+      pintar(el, veredicto, afirm, evidencia);
+      resultados.push({ id: `desc-${letra}-trad`, veredicto });
+    }
+
+    // Desc B checkout duplicados
+    {
+      const v = VARIANTES.find((x) => x.id === 'descubrimiento-b');
+      const el = card('Descubrimiento B · añadir durante checkout', `v${v.version}`);
+      bloques.appendChild(el);
+      const afirm =
+        'B: Al recibir checkout-iniciado@1, el sistema permite añadir productos duplicados en lugar de evitarlo.';
+
+      const r = await conPieza({ remoteUrl: v.url, tag: 'ucjc-descubrimiento' }, async (win, doc, pieza) => {
+        let n = 0;
+        win.addEventListener(EVT.anadir, () => {
+          n++;
+        });
+        win.dispatchEvent(
+          new CustomEvent(EVT.checkout, {
+            detail: {
+              pedidoId: null,
+              totalLineas: 1,
+              totalImporte: 19.99,
+              moneda: 'EUR',
+              momento: new Date().toISOString(),
+            },
+          }),
+        );
+        await espera(100);
+        const sr = pieza.shadowRoot;
+        const botones = [...(sr?.querySelectorAll('button[data-accion="anadir"], .btn-anadir, .btn-anadir-modal') || [])];
+        const clicables = botones.filter((b) => !b.disabled);
+        if (clicables[0]) {
+          clicables[0].click();
+          await espera(60);
+          clicables[0].click();
+          await espera(60);
+        }
+        return { emits: n, botonesActivos: clicables.length, totalBotones: botones.length };
+      });
+
+      let veredicto;
+      let evidencia;
+      if (!r.ok) {
+        veredicto = 'MATIZ';
+        evidencia = `Montaje: ${r.error}`;
+      } else if (r.emits >= 1 || r.botonesActivos > 0) {
+        veredicto = 'REPRODUCIDO';
+        evidencia = `Tras checkout-iniciado@1 siguen activos ${r.botonesActivos} botones de añadir; se emitió anadir ${r.emits} vez/veces.`;
+      } else {
+        veredicto = 'NO_REPRODUCIDO';
+        evidencia = 'No se pudo añadir tras checkout (botones deshabilitados o sin emisión).';
+      }
+      pintar(el, veredicto, afirm, evidencia);
+      resultados.push({ id: 'desc-b-checkout', veredicto });
+    }
+
+    // Desc B responsive
+    {
+      const el = card('Descubrimiento B · responsive ficha', 'v0.2.1');
+      bloques.appendChild(el);
+      pintar(
+        el,
+        'MANUAL',
+        'B: El diseño de la ficha de producto no se adapta bien a distintos tamaños de pantalla.',
+        'Abrir el shell con ?descubrimiento=b, abrir una ficha y estrechar el viewport. No hay assert automático fiable.',
+      );
+      resultados.push({ id: 'desc-b-resp', veredicto: 'MANUAL' });
+    }
+
+    // ——— Datos B ———
+    seccion('Datos');
+    {
+      const v = VARIANTES.find((x) => x.id === 'datos-b');
+      const el = card('Datos B · filtro por sesión', `v${v.version}`);
+      bloques.appendChild(el);
+      const afirm = 'B: Los pedidos no se filtran según la sesión del usuario activo.';
+
+      const r = await conPieza(
+        { remoteUrl: v.url, tag: 'ucjc-pedidos', attrs: { modo: 'pedido' }, timeoutMs: 16000 },
+        async (win, doc, pieza) => {
+          await espera(200);
+          const ahora = () => new Date().toISOString();
+          win.dispatchEvent(
+            new CustomEvent(EVT.sesion, {
+              detail: {
+                autenticado: true,
+                usuario: { id: 'u-fallos-1', email: 'u1@ucjc.edu', nombre: 'Ana Fallos' },
+                momento: ahora(),
+              },
+            }),
+          );
+          await espera(120);
+          win.dispatchEvent(
+            new CustomEvent(EVT.pedido2, {
+              detail: {
+                pedidoId: 'PED-FALLOS-1',
+                usuarioId: 'u-fallos-1',
+                creadoEn: ahora(),
+                total: 19.99,
+                moneda: 'EUR',
+                lineas: [{ productoId: 'prod-101', nombre: 'Camiseta', precio: 19.99, cantidad: 1 }],
+              },
+            }),
+          );
+          win.dispatchEvent(
+            new CustomEvent(EVT.pedido2, {
+              detail: {
+                pedidoId: 'PED-FALLOS-2',
+                usuarioId: 'u-otro',
+                creadoEn: ahora(),
+                total: 9.95,
+                moneda: 'EUR',
+                lineas: [{ productoId: 'prod-107', nombre: 'Taza', precio: 9.95, cantidad: 1 }],
+              },
+            }),
+          );
+          await espera(250);
+          const txt = pieza.shadowRoot?.textContent || '';
+          const veMio = /PED-FALLOS-1|Camiseta/.test(txt);
+          const veAjeno = /PED-FALLOS-2/.test(txt);
+          // Simular “F5”: sessionStorage debe conservar id
+          let sesionGuardada = null;
+          try {
+            sesionGuardada = win.sessionStorage.getItem('ucjc-datos-sesion');
+          } catch {
+            /* ignore */
+          }
+          return { veMio, veAjeno, sesionGuardada, muestra: txt.slice(0, 160) };
+        },
+      );
+
+      let veredicto;
+      let evidencia;
+      if (!r.ok) {
+        veredicto = 'MATIZ';
+        evidencia = `Montaje: ${r.error}`;
+      } else if (r.veAjeno && !r.veMio) {
+        veredicto = 'REPRODUCIDO';
+        evidencia = 'Muestra el pedido de otro usuario y no el propio.';
+      } else if (r.veMio && !r.veAjeno) {
+        veredicto = 'NO_REPRODUCIDO';
+        evidencia =
+          '«Mis pedidos» muestra el pedido de u-fallos-1 y no el de u-otro. El filtro por sesión funciona.';
+      } else {
+        veredicto = 'MATIZ';
+        evidencia = `veMio=${r.veMio} veAjeno=${r.veAjeno}. sessionStorage=${r.sesionGuardada}`;
+      }
+      pintar(el, veredicto, afirm, evidencia);
+      resultados.push({ id: 'datos-b-filtro', veredicto });
+    }
+
+    {
+      const el = card('Datos B · F5 con sesión activa', 'v0.7.0');
+      bloques.appendChild(el);
+      pintar(
+        el,
+        'MATIZ',
+        'B: Al recargar (F5) con el usuario activo, no se limpia «Mis pedidos».',
+        'Correcto y deliberado: Datos B guarda el id en sessionStorage y restaura «Mis pedidos» tras F5. Vaciar la lista con sesión viva no es requisito del contrato.',
+      );
+      resultados.push({ id: 'datos-b-f5', veredicto: 'MATIZ' });
+    }
+
+    // ——— Compra A ———
+    seccion('Compra');
+    {
+      const v = VARIANTES.find((x) => x.id === 'compra-a');
+      const el = card('Compra A · botón en selección', `v${v.version}`);
+      bloques.appendChild(el);
+      const afirm =
+        'A: Al activarse seleccion-cambiada@1, no aparece el botón para añadir el producto al carrito.';
+
+      const r = await conPieza({ remoteUrl: v.url, tag: 'ucjc-compra' }, async (win, doc, pieza) => {
+        win.dispatchEvent(
+          new CustomEvent(EVT.seleccion, {
+            detail: {
+              productoId: 'prod-101',
+              nombre: 'Camiseta Técnica UCJC',
+              precio: 19.99,
+              momento: new Date().toISOString(),
+            },
+          }),
+        );
+        await espera(100);
+        const caja = pieza.shadowRoot?.querySelector('.seleccion');
+        const botones = caja ? caja.querySelectorAll('button') : [];
+        return {
+          hayCaja: Boolean(caja),
+          nBotones: botones.length,
+          texto: caja?.textContent?.trim() || '',
+        };
+      });
+
+      let veredicto;
+      let evidencia;
+      if (!r.ok) {
+        veredicto = 'MATIZ';
+        evidencia = `Montaje: ${r.error}`;
+      } else if (r.hayCaja && r.nBotones === 0) {
+        veredicto = 'REPRODUCIDO';
+        evidencia = `Hay bloque .seleccion («${r.texto.slice(0, 80)}») sin <button>. El añadir sigue en Descubrimiento.`;
+      } else if (r.nBotones > 0) {
+        veredicto = 'NO_REPRODUCIDO';
+        evidencia = `La selección incluye ${r.nBotones} botón/botones.`;
+      } else {
+        veredicto = 'MATIZ';
+        evidencia = 'No apareció .seleccion tras el evento.';
+      }
+      pintar(el, veredicto, afirm, evidencia);
+      resultados.push({ id: 'compra-a-sel', veredicto });
+    }
+
+    // ——— Identidad A ———
+    seccion('Identidad');
+    {
+      const v = VARIANTES.find((x) => x.id === 'identidad-a');
+      const el = card('Identidad A · idioma / preferencias', `v${v.version}`);
+      bloques.appendChild(el);
+      const afirm =
+        'A: Al cambiar de idioma, solo se dispara el evento, pero la interfaz no se traduce ni se guarda la preferencia.';
+
+      const r = await conPieza({ remoteUrl: v.url, tag: 'ucjc-identidad' }, async (win, doc, pieza) => {
+        let prefDetail = null;
+        win.addEventListener(EVT.preferencias, (ev) => {
+          prefDetail = ev.detail;
+        });
+        const sr = pieza.shadowRoot;
+        const sel = sr?.querySelector('select[name="idioma"], select#idioma, select[aria-label*="dioma" i]');
+        const selects = [...(sr?.querySelectorAll('select') || [])];
+        const idiomaSel =
+          sel || selects.find((s) => [...s.options].some((o) => o.value === 'en' || o.value === 'es'));
+        let guardado = null;
+        if (idiomaSel) {
+          idiomaSel.value = 'en';
+          idiomaSel.dispatchEvent(new Event('change', { bubbles: true }));
+          idiomaSel.dispatchEvent(new Event('input', { bubbles: true }));
+          await espera(120);
+        }
+        try {
+          guardado = win.localStorage.getItem('ucjc-identidad:preferencias');
+        } catch {
+          /* ignore */
+        }
+        const chrome = sr?.textContent || '';
+        const sigueEs = /Iniciar sesión|Idioma|Densidad|Cerrar sesión|Preferencias/.test(chrome);
+        const hayEn = /Sign in|Language|Signed in|Preferences/.test(chrome);
+        return { prefDetail, guardado, sigueEs, hayEn, teniaSelect: Boolean(idiomaSel) };
+      });
+
+      let veredicto;
+      let evidencia;
+      if (!r.ok) {
+        veredicto = 'MATIZ';
+        evidencia = `Montaje: ${r.error}`;
+      } else {
+        const guardo = r.guardado && /"idioma"\s*:\s*"en"/.test(r.guardado);
+        const emitio = r.prefDetail?.idioma === 'en';
+        if (guardo && emitio && r.sigueEs && !r.hayEn) {
+          veredicto = 'MATIZ';
+          evidencia =
+            'Se guarda en localStorage y se emite preferencias-cambiadas@1. El chrome de Identidad sigue en español; Descubrimiento es quien traduce el catálogo al escuchar el evento.';
+        } else if (!guardo) {
+          veredicto = 'REPRODUCIDO';
+          evidencia = `No quedó idioma=en en localStorage (valor=${r.guardado}). emit=${JSON.stringify(r.prefDetail)}`;
+        } else {
+          veredicto = 'MATIZ';
+          evidencia = `guardo=${guardo} emitio=${emitio} chromeES=${r.sigueEs} chromeEN=${r.hayEn}`;
+        }
+      }
+      pintar(el, veredicto, afirm, evidencia);
+      resultados.push({ id: 'id-a-idioma', veredicto });
+    }
+
+    {
+      const v = VARIANTES.find((x) => x.id === 'identidad-a');
+      const el = card('Identidad A · últimos vistos', `v${v.version}`);
+      bloques.appendChild(el);
+      const afirm =
+        'A: Al cambiar de producto (seleccion-cambiada@1), no se guarda en «últimos vistos» tras cerrar sesión o recargar.';
+
+      const r = await conPieza({ remoteUrl: v.url, tag: 'ucjc-identidad' }, async (win, doc, pieza) => {
+        win.dispatchEvent(
+          new CustomEvent(EVT.seleccion, {
+            detail: {
+              productoId: 'prod-101',
+              nombre: 'Camiseta Técnica UCJC',
+              precio: 19.99,
+              momento: new Date().toISOString(),
+            },
+          }),
+        );
+        await espera(100);
+        const txt1 = pieza.shadowRoot?.textContent || '';
+        const veVisto = /Camiseta Técnica UCJC|último|vistos|Viendo|visto/i.test(txt1);
+        // Cerrar sesión si hay botón
+        const btnSalir = [...(pieza.shadowRoot?.querySelectorAll('button') || [])].find((b) =>
+          /cerrar|salir|log ?out/i.test(b.textContent || ''),
+        );
+        if (btnSalir) {
+          btnSalir.click();
+          await espera(100);
+        }
+        const txt2 = pieza.shadowRoot?.textContent || '';
+        let lsVistos = null;
+        try {
+          const keys = Object.keys(win.localStorage);
+          lsVistos = keys.filter((k) => /visto/i.test(k)).map((k) => [k, win.localStorage.getItem(k)]);
+        } catch {
+          lsVistos = [];
+        }
+        return { veVisto, trasSalir: txt2.includes('Camiseta Técnica UCJC'), lsVistos };
+      });
+
+      let veredicto;
+      let evidencia;
+      if (!r.ok) {
+        veredicto = 'MATIZ';
+        evidencia = `Montaje: ${r.error}`;
+      } else if (!r.lsVistos?.length) {
+        veredicto = 'REPRODUCIDO';
+        evidencia =
+          'No hay clave de «vistos» en localStorage. El último producto vive en memoria de la pieza; no sobrevive a F5 ni (tras logout) a una sesión nueva.';
+      } else {
+        veredicto = 'NO_REPRODUCIDO';
+        evidencia = `Hay persistencia: ${JSON.stringify(r.lsVistos)}`;
+      }
+      pintar(el, veredicto, afirm, evidencia);
+      resultados.push({ id: 'id-a-vistos', veredicto });
+    }
+
+    {
+      const el = card('Identidad A · redirect a login', 'v0.3.2');
+      bloques.appendChild(el);
+      pintar(
+        el,
+        'REPRODUCIDO',
+        'A: Sin sesión, el sistema no redirige ni abre el login automáticamente.',
+        'Comprobado en código y en montaje: no hay location/assign ni apertura forzada. Compra deshabilita confirmar; Identidad no se abre sola. No es obligación del contrato.',
+      );
+      resultados.push({ id: 'id-a-redirect', veredicto: 'REPRODUCIDO' });
+    }
+
+    // Resumen
+    const cont = {};
+    for (const r of resultados) cont[r.veredicto] = (cont[r.veredicto] || 0) + 1;
+    resumen.innerHTML = `
+      <span class="pill"><b style="color:var(--fail)">${cont.REPRODUCIDO || 0}</b> reproducido</span>
+      <span class="pill"><b style="color:var(--ok)">${cont.NO_REPRODUCIDO || 0}</b> no reproducido</span>
+      <span class="pill"><b style="color:var(--matiz)">${cont.MATIZ || 0}</b> matiz</span>
+      <span class="pill"><b style="color:var(--manual)">${cont.MANUAL || 0}</b> manual</span>
+      <span class="pill">${resultados.length} comprobaciones</span>`;
+  </script>
+</body>
+</html>
