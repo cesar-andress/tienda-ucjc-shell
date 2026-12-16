@@ -1,7 +1,7 @@
 {
   "identidad": {
-    "version": "0.3.2",
-    "url": "https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-identidad/v0.3.2/remote.js"
+    "version": "0.3.3",
+    "url": "https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-identidad/v0.3.3/remote.js"
   },
   "descubrimiento": {
     "version": "0.2.34",
@@ -20,8 +20,8 @@
       "defecto": "a",
       "variantes": {
         "a": {
-          "version": "0.3.2",
-          "url": "https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-identidad/v0.3.2/remote.js"
+          "version": "0.3.3",
+          "url": "https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-identidad/v0.3.3/remote.js"
         },
         "b": {
           "version": "0.6.0",
@@ -37,8 +37,8 @@
           "url": "https://dani84mol.github.io/tienda-ucjc-descubrimiento/v0.2.34/remote.js"
         },
         "b": {
-          "version": "0.2.1",
-          "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.2.1/remote.js"
+          "version": "0.2.3",
+          "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.2.3/remote.js"
         },
         "c": {
           "version": "0.5.0",
@@ -49,6 +49,10 @@
     "datos": {
       "defecto": "b",
       "variantes": {
+        "a": {
+          "version": "0.5.0",
+          "url": "https://hansjeffas.github.io/tienda-ucjc-datos/v0.5.0/remote.js"
+        },
         "b": {
           "version": "0.8.0",
           "url": "https://juampee.github.io/ucjc-datos-alt2/v0.8.0/remote.js"

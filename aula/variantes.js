@@ -186,21 +186,31 @@ export const SITIOS = [
       "descubrimiento": "b",
       "compra": "a",
       "datos": "b"
-    },
-    "pendienteAt2": true
+    }
+  },
+  {
+    "id": "sitio-g4",
+    "nombre": "Identidad A · Descubrimiento A · Compra A · Datos A",
+    "query": "?identidad=a&descubrimiento=a&compra=a&datos=a",
+    "piezas": {
+      "identidad": "a",
+      "descubrimiento": "a",
+      "compra": "a",
+      "datos": "a"
+    }
   }
 ];
-export const FALLAN_AT2_ESPERADO = ["descubrimiento-b"];
-export const FALLAN_BASE_ESPERADO = ["datos-a"];
+export const FALLAN_AT2_ESPERADO = [];
+export const FALLAN_BASE_ESPERADO = [];
 export const CRITERIO_COMPRA = "1) escucha seleccion-cambiada@1 · 2) reemite carrito-cambiado@1 al cambiar moneda";
 export const VARIANTES = [
   {
     "id": "identidad-a",
     "rol": "identidad",
     "letra": "A",
-    "version": "0.3.2",
+    "version": "0.3.3",
     "enShell": true,
-    "url": "https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-identidad/v0.3.2/remote.js"
+    "url": "https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-identidad/v0.3.3/remote.js"
   },
   {
     "id": "identidad-b",
@@ -222,9 +232,9 @@ export const VARIANTES = [
     "id": "descubrimiento-b",
     "rol": "descubrimiento",
     "letra": "B",
-    "version": "0.2.1",
+    "version": "0.2.3",
     "enShell": true,
-    "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.2.1/remote.js"
+    "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.2.3/remote.js"
   },
   {
     "id": "descubrimiento-c",
@@ -262,9 +272,9 @@ export const VARIANTES = [
     "id": "datos-a",
     "rol": "datos",
     "letra": "A",
-    "version": "0.4.0",
-    "enShell": false,
-    "url": "https://hansjeffas.github.io/tienda-ucjc-datos/v0.4.0/remote.js"
+    "version": "0.5.0",
+    "enShell": true,
+    "url": "https://hansjeffas.github.io/tienda-ucjc-datos/v0.5.0/remote.js"
   },
   {
     "id": "datos-b",

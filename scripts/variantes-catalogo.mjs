@@ -1,5 +1,5 @@
 /**
- * Catálogo único de variantes A/B/C (corte shell v0.3.23 · 15/12 noche).
+ * Catálogo único de variantes A/B/C (corte shell v0.3.24 · 16/12).
  * Usado por test-contratos-pages, test-todas-variantes y la página de aula.
  *
  * Comprueba permanencia (@1 + cinco 09/12) y contratos @2 firmados 14/12
@@ -84,11 +84,11 @@ export const ROL_AT2 = {
   },
 };
 
-/** Variantes en shell que aún no tienen @2 (deben actualizar Pages antes del 16/12). */
-export const FALLAN_AT2_ESPERADO = ['descubrimiento-b'];
+/** Variantes en shell que aún no tienen @2 (deadline Pages 16/12). */
+export const FALLAN_AT2_ESPERADO = [];
 
 /** Fuera del shell / huecos conocidos. */
-export const FALLAN_BASE_ESPERADO = ['datos-a'];
+export const FALLAN_BASE_ESPERADO = [];
 
 /** Custom elements por rol (contrato de carga). */
 export const CE = {
@@ -144,7 +144,12 @@ export const SITIOS = [
     nombre: 'Identidad A · Descubrimiento B · Compra A · Datos B',
     query: '?identidad=a&descubrimiento=b&compra=a&datos=b',
     piezas: { identidad: 'a', descubrimiento: 'b', compra: 'a', datos: 'b' },
-    pendienteAt2: true,
+  },
+  {
+    id: 'sitio-g4',
+    nombre: 'Identidad A · Descubrimiento A · Compra A · Datos A',
+    query: '?identidad=a&descubrimiento=a&compra=a&datos=a',
+    piezas: { identidad: 'a', descubrimiento: 'a', compra: 'a', datos: 'a' },
   },
 ];
 
@@ -225,9 +230,9 @@ export const VARIANTES = [
     id: 'identidad-a',
     rol: 'identidad',
     letra: 'A',
-    version: '0.3.2',
+    version: '0.3.3',
     enShell: true,
-    url: 'https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-identidad/v0.3.2/remote.js',
+    url: 'https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-identidad/v0.3.3/remote.js',
   },
   {
     id: 'identidad-b',
@@ -249,9 +254,9 @@ export const VARIANTES = [
     id: 'descubrimiento-b',
     rol: 'descubrimiento',
     letra: 'B',
-    version: '0.2.1',
+    version: '0.2.3',
     enShell: true,
-    url: 'https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.2.1/remote.js',
+    url: 'https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.2.3/remote.js',
   },
   {
     id: 'descubrimiento-c',
@@ -289,9 +294,9 @@ export const VARIANTES = [
     id: 'datos-a',
     rol: 'datos',
     letra: 'A',
-    version: '0.4.0',
-    enShell: false,
-    url: 'https://hansjeffas.github.io/tienda-ucjc-datos/v0.4.0/remote.js',
+    version: '0.5.0',
+    enShell: true,
+    url: 'https://hansjeffas.github.io/tienda-ucjc-datos/v0.5.0/remote.js',
   },
   {
     id: 'datos-b',

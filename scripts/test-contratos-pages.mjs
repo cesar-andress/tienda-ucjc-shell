@@ -64,7 +64,9 @@ async function main() {
     `\nResumen: ${VARIANTES.length - fallos.length} OK · ${fallos.length} FAIL`,
   );
   console.log(
-    `No conforme (pendiente @2 / fuera): ${debenFallar.join(', ')} · deadline Pages 16/12`,
+    debenFallar.length
+      ? `No conforme (pendiente @2 / fuera): ${debenFallar.join(', ')} · deadline Pages 16/12`
+      : 'Todas las variantes conformes (permanencia + @2).',
   );
   console.log(
     'Página: https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-todas.html\n',
