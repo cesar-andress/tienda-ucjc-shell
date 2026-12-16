@@ -161,11 +161,11 @@ Cada viernes a las 14:00 se revisan las versiones etiquetadas. El historial de `
 | 28/10 | — | — | — | — | Arranque |
 | 04/11 | relleno | relleno | relleno | relleno | Shell + Pages; candidatos HTTPS aún no enchufados |
 | 11/11 | `0.2.0` (raíz Pages) | `0.2.0` | `0.2.2` | A `0.2.0` | Tag shell **`v0.2.0`**; contratos **`v0.2.0`**; B en reserva |
-| 18/11 | `0.2.3` | `0.2.0` | `0.2.3` | B `0.2.1` (defecto) · A `0.2.0` | Slot A/B genérico (una pieza); reto auditoría |
-| 23/11 | `0.2.3` | A `0.2.0` · B `compra-b` `0.2.0` | `0.2.3` | A `0.2.4` · B `0.2.1` (defecto) | Shell **`v0.3.0`** · A/B multi · contratos **`v0.2.4`** (BF `propuesto`) |
-| 23/11 (tarde) | `0.2.3` | A `0.2.0` · B `0.2.0` | A `0.2.3` · B plus `0.3.0` | A `0.2.4` · B `0.2.1` | Shell **`v0.3.1`** · Identidad B vía jsDelivr (Pages demo vs `gh-pages`) |
-| 23/11 (noche) | `0.2.3` | A `0.2.0` · B `0.2.0` | A `0.2.5` · B plus `0.3.0` | A `0.2.4` · B `0.2.1` | Shell **`v0.3.2`** · Identidad A rediseño; Desc `0.2.5` sigue fuera (aula) |
-| 23/11 (noche+) | A `0.2.3` · B `0.1.1` · C `0.1.0` | A `0.2.0` · B `0.2.0` | A `0.2.5` · B plus `0.3.0` | A `0.2.4` · B `0.2.1` | Shell **`v0.3.3`** · `ab.descubrimiento` A/B/C; Compra C sigue fuera |
+| 18/11 | `0.2.4` | `0.2.0` | `0.2.4` | B `0.2.1` (defecto) · A `0.2.0` | Slot A/B genérico (una pieza); reto auditoría |
+| 23/11 | `0.2.4` | A `0.2.0` · B `compra-b` `0.2.0` | `0.2.4` | A `0.2.4` · B `0.2.1` (defecto) | Shell **`v0.3.0`** · A/B multi · contratos **`v0.2.4`** (BF `propuesto`) |
+| 23/11 (tarde) | `0.2.4` | A `0.2.0` · B `0.2.0` | A `0.2.4` · B plus `0.3.0` | A `0.2.4` · B `0.2.1` | Shell **`v0.3.1`** · Identidad B vía jsDelivr (Pages demo vs `gh-pages`) |
+| 23/11 (noche) | `0.2.4` | A `0.2.0` · B `0.2.0` | A `0.2.5` · B plus `0.3.0` | A `0.2.4` · B `0.2.1` | Shell **`v0.3.2`** · Identidad A rediseño; Desc `0.2.5` sigue fuera (aula) |
+| 23/11 (noche+) | A `0.2.4` · B `0.1.1` · C `0.1.0` | A `0.2.0` · B `0.2.0` | A `0.2.5` · B plus `0.3.0` | A `0.2.4` · B `0.2.1` | Shell **`v0.3.3`** · `ab.descubrimiento` A/B/C; Compra C sigue fuera |
 | 23/11 (UI) | = | = | = | = | Shell **`v0.3.4`** · Pages scroll continuo (mismo manifest) |
 | 25/11 | A `0.2.7` · B `0.1.3` · C `0.1.0` | A `0.2.0` · B `0.3.0` · C `0.2.0` | A `0.2.7` · B plus `0.3.1` | A `0.2.5` · B `0.4.0` | Shell **`v0.3.5`** · entrega + lienzo único + Compra C |
 | 30/11 | A `0.2.21` · B `0.1.5` · C `0.2.0` | A `0.2.1` · B `0.3.1` · C `0.4.7` | A `0.2.10` · B plus `0.3.1` | A `0.3.0` · B `0.4.1` | Shell **`v0.3.13`** · Compra A BF etiquetada; `presentacion-campus@1` propuesto |
@@ -182,4 +182,4 @@ Las hojas A/B/C de Semana 1 son material de aula, no variantes del micro-fronten
 | 15/12 (tarde) | A `0.2.34` · B `0.2.1` · **C `0.5.0`** | A `0.3.1` · B `0.5.0` · C `0.4.18` | A `0.3.2` · B plus **`0.6.0`** | B **`0.8.0`** (**sin A**) | Shell **`v0.3.21`** · Id B / Desc C / Datos B con `@2` (Juan Pedro) |
 | 15/12 (noche) | = | = | = | = | Shell **`v0.3.22`** · batería exige `@2` (no conformes previstos: Desc B, Compra A, Datos A) |
 | 15/12 (noche+) | = | A **`0.3.3`** · B **`0.5.1`** · C `0.4.18` | = | = | Shell **`v0.3.23`** · Compra A/B con `@2`; no conformes: Desc B, Datos A |
-| 16/12 | A `0.2.34` · B **`0.2.3`** · C `0.5.0` | = | A **`0.3.3`** · B `0.6.0` | A **`0.5.0`** · B `0.8.0` | Shell **`v0.3.24`** · todas las variantes conformes (Datos A reentra) |
+| 16/12 | A `0.2.34` · B **`0.2.4`** · C `0.5.0` | = | A **`0.3.3`** · B `0.6.0` | A **`0.5.0`** · B `0.8.0` | Shell **`v0.3.25`** · todas las variantes conformes (Datos A reentra) |

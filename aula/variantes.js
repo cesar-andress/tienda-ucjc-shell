@@ -232,9 +232,9 @@ export const VARIANTES = [
     "id": "descubrimiento-b",
     "rol": "descubrimiento",
     "letra": "B",
-    "version": "0.2.3",
+    "version": "0.2.4",
     "enShell": true,
-    "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.2.3/remote.js"
+    "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.2.4/remote.js"
   },
   {
     "id": "descubrimiento-c",

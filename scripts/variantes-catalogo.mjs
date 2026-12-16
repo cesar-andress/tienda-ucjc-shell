@@ -1,5 +1,5 @@
 /**
- * Catálogo único de variantes A/B/C (corte shell v0.3.24 · 16/12).
+ * Catálogo único de variantes A/B/C (corte shell v0.3.25 · 16/12).
  * Usado por test-contratos-pages, test-todas-variantes y la página de aula.
  *
  * Comprueba permanencia (@1 + cinco 09/12) y contratos @2 firmados 14/12
@@ -254,9 +254,9 @@ export const VARIANTES = [
     id: 'descubrimiento-b',
     rol: 'descubrimiento',
     letra: 'B',
-    version: '0.2.3',
+    version: '0.2.4',
     enShell: true,
-    url: 'https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.2.3/remote.js',
+    url: 'https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.2.4/remote.js',
   },
   {
     id: 'descubrimiento-c',

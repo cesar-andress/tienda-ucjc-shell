@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Batería de integración (shell v0.3.24+):
+ * Batería de integración (shell v0.3.25+):
  *  1) Cada variante: permanencia + @2 + campos del detail + campus + Compra extra
  *  2) Cada sitio (combo A/B/C): conformidad de las cuatro piezas
  *

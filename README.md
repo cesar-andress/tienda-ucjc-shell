@@ -43,11 +43,11 @@ Combinaciones A/B/C del shell. En cada sitio conforme se cargan las cuatro pieza
 
 Cada punto del [PDF](https://cesar-andress.github.io/tienda-ucjc-shell/aula/Fallos-Encontrados.pdf) se comprueba contra el `remote.js` pinado (estático + DOM). Veredictos: REPRODUCIDO · NO_REPRODUCIDO · MATIZ · MANUAL. Lo reproducido no implica automáticamente fallo de contrato: varios ítems son UX.
 
-## Situación actual (15/12/2026) · tag shell `v0.3.24`
+## Situación actual (15/12/2026) · tag shell `v0.3.25`
 
 | Hecho | Estado |
 | --- | --- |
-| Tag / release del shell | **`v0.3.24`** — todas las variantes conformes · Datos A `0.5.0` reentra · Desc B `0.2.3` · Id A `0.3.3` |
+| Tag / release del shell | **`v0.3.25`** — todas las variantes conformes · Datos A `0.5.0` reentra · Desc B `0.2.4` · Id A `0.3.3` |
 | Shell en GitHub Pages | **Activo** · push a `main` |
 | Repositorio del shell | **Público** |
 | Regla | Firmados de rol + campus en el tag HTTPS + release inmutable · contratos **`v0.2.17`** |
@@ -58,14 +58,14 @@ Cada punto del [PDF](https://cesar-andress.github.io/tienda-ucjc-shell/aula/Fall
 | Contratos | Tag **`v0.2.17`** · [`PRACTICA-FINAL.md`](https://github.com/cesar-andress/tienda-ucjc-contratos/blob/main/eventos/PRACTICA-FINAL.md) |
 | A/B multi | Query `?identidad=a\|b&descubrimiento=a\|b\|c&compra=a\|b\|c` (sin `datos=a`) |
 
-### Releases enchufadas ahora (`v0.3.24`)
+### Releases enchufadas ahora (`v0.3.25`)
 
 | Pieza | Variante | Versión | URL activa |
 | --- | --- | --- | --- |
 | Identidad | **A** (defecto) | `0.3.3` | https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-identidad/v0.3.3/remote.js |
 | Identidad | **B** | `0.6.0` | https://juampee.github.io/ucjc-identidad-plus/v0.6.0/remote.js |
 | Descubrimiento | **A** (defecto) | `0.2.34` | https://dani84mol.github.io/tienda-ucjc-descubrimiento/v0.2.34/remote.js |
-| Descubrimiento | **B** | `0.2.3` | https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.2.3/remote.js |
+| Descubrimiento | **B** | `0.2.4` | https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.2.4/remote.js |
 | Descubrimiento | **C** | `0.5.0` | https://juampee.github.io/descubrimiento-muy-mejorado/v0.5.0/remote.js |
 | Compra | **A** (defecto) | `0.3.3` | https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.3.3/remote.js |
 | Compra | **B** | `0.5.1` | https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.5.1/remote.js |
@@ -93,10 +93,10 @@ Recargar al cambiar. Cada pieza con entrada en `ab` tiene su propio conmutador a
 
 Secuencia 16/12 en shell: `?identidad=b&descubrimiento=c&compra=c&datos=b` (también con `compra=b`).
 
-### Compra y Datos en `v0.3.24`
+### Compra y Datos en `v0.3.25`
 
 Compra A/B/C y Datos A/B cumplen permanencia + `@2` (+ criterio Compra).  
-Desc B `0.2.3` conforme. Datos A `0.5.0` reentra; defecto Datos **B**.  
+Desc B `0.2.4` conforme. Datos A `0.5.0` reentra; defecto Datos **B**.  
 Contratos **`v0.2.17`**. Batería: [test-todas](https://cesar-andress.github.io/tienda-ucjc-shell/aula/test-todas.html).
 
 El número del manifest es la **release** del micro-frontend. Los mensajes del bus usan el sufijo de contrato **`@1`** / **`@2`** (otro número).
@@ -116,7 +116,7 @@ El número del manifest es la **release** del micro-frontend. Los mensajes del b
     "defecto": "a",
     "variantes": {
       "a": { "version": "0.2.34", "url": "https://dani84mol.github.io/tienda-ucjc-descubrimiento/v0.2.34/remote.js" },
-      "b": { "version": "0.2.3", "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.2.3/remote.js" },
+      "b": { "version": "0.2.4", "url": "https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.2.4/remote.js" },
       "c": { "version": "0.5.0", "url": "https://juampee.github.io/descubrimiento-muy-mejorado/v0.5.0/remote.js" }
     }
   },
@@ -161,18 +161,18 @@ Hay varias implementaciones de la misma pieza (Identidad A/B, Descubrimiento A/B
 
 Identidad A `0.3.2` escucha carrito/lista `@2`. Compra B/C OK. Datos **A** sigue fuera. Las «hojas A/B/C» de Semana 1 siguen siendo material de aula.
 
-## 4. Equipos y repositorios (16/12/2026 · `v0.3.24`)
+## 4. Equipos y repositorios (16/12/2026 · `v0.3.25`)
 
 Todos los repositorios de alumnos listados aquí son **públicos** (necesario para Pages).
 
-### Enchufados en el shell (`v0.3.24`)
+### Enchufados en el shell (`v0.3.25`)
 
 | Equipo / variante | Repositorio | Tag en shell | `remote.js` |
 | --- | --- | --- | --- |
 | Identidad A | https://github.com/ucjc-ecommerce-identidad/tienda-ucjc-identidad | `v0.3.3` | https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-identidad/v0.3.3/remote.js |
 | Identidad B | https://github.com/Juampee/ucjc-identidad-plus | `v0.6.0` | https://juampee.github.io/ucjc-identidad-plus/v0.6.0/remote.js |
 | Descubrimiento A | https://github.com/dani84mol/tienda-ucjc-descubrimiento | `v0.2.34` | https://dani84mol.github.io/tienda-ucjc-descubrimiento/v0.2.34/remote.js |
-| Descubrimiento B | https://github.com/tienda-ucjc-compra/tienda-ucjc-descubrimiento-B | `v0.2.3` | https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.2.3/remote.js |
+| Descubrimiento B | https://github.com/tienda-ucjc-compra/tienda-ucjc-descubrimiento-B | `v0.2.4` | https://tienda-ucjc-compra.github.io/tienda-ucjc-descubrimiento-B/v0.2.4/remote.js |
 | Descubrimiento C | https://github.com/Juampee/descubrimiento-muy-mejorado | `v0.5.0` | https://juampee.github.io/descubrimiento-muy-mejorado/v0.5.0/remote.js |
 | Compra A | https://github.com/tienda-ucjc-compra/tienda-ucjc-compra | `v0.3.3` | https://tienda-ucjc-compra.github.io/tienda-ucjc-compra/v0.3.3/remote.js |
 | Compra B | https://github.com/ucjc-ecommerce-identidad/tienda-ucjc-compra-b | `v0.5.1` | https://ucjc-ecommerce-identidad.github.io/tienda-ucjc-compra-b/v0.5.1/remote.js |
